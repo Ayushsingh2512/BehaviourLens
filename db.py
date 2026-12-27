@@ -74,9 +74,12 @@ class ArchivedBatch(Base):
 
 
 @contextmanager
-def tenant_session(project: str) -> Iterator[DatabaseSession]:
+def tenant_session(project: str, *, write: bool = False) -> Iterator[DatabaseSession]:
     with Session.begin() as session:
-        if session.get_bind().dialect.name == "postgresql":
+        dialect = session.get_bind().dialect.name
+        if dialect == "sqlite" and write:
+            session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        if dialect == "postgresql":
             session.execute(text("SET LOCAL ROLE behaviourlens_tenant"))
             session.execute(
                 text("SELECT set_config('behaviourlens.project', :project, true)"),
