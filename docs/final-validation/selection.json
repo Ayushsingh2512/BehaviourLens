@@ -1,0 +1,5 @@
+{
+  "source": "a371a871e74f4d188a7b7d4a23f7f446758871ea92c526827736445e748c151b",
+  "selected": "sensitive",
+  "rule": "Substantial recall and false-positive gates, then all-shift F1, then call cost"
+}
