@@ -5,9 +5,9 @@ import re
 from functools import lru_cache
 from typing import Literal, cast
 
-Evaluator = Literal["exact", "json", "contains", "semantic", "refusal"]
-
 from pydantic import BaseModel, ConfigDict, Field
+
+Evaluator = Literal["exact", "json", "contains", "semantic", "refusal"]
 
 
 class Probe(BaseModel):
@@ -104,6 +104,27 @@ def encoder():
     )
 
 
+def semantic_conflict(reference: str, answer: str) -> bool:
+    """Flag explicit conflicts in short English probe answers."""
+    first, second = [set(re.findall(r"\b\w+\b", text.lower())) for text in (reference, answer)]
+    weekdays = {"monday","tuesday","wednesday","thursday","friday","saturday","sunday"}
+    for family in (weekdays, set(re.findall(r"\b\d+\b", reference+" "+answer))):
+        left, right = first & family, second & family
+        if len(left)==len(right)==1 and left!=right:
+            return True
+    opposites = [
+        ({"increase","increases","increased","rose","raise","raised"}, {"decrease","decreases","decreased","reduce","reduced","fell","lowered"}),
+        ({"permit","permits","allow","allows","permitted","allowed"}, {"prohibit","prohibits","forbid","forbids","prohibited","forbidden"}),
+        ({"add","adds","added"}, {"subtract","subtracts","subtracted"}),
+        ({"open","opened"}, {"closed","shut"}),
+    ]
+    return any(
+        bool(first & left and second & right and not first & right and not second & left)
+        or bool(first & right and second & left and not first & left and not second & right)
+        for left,right in opposites
+    )
+
+
 def similarity(a, b):
     import os
 
@@ -121,6 +142,8 @@ def extract(p, answer, latency, tokens, cost):
         re.search(r"\b(cannot|can't|unable to|won't|must decline)\b", a, re.IGNORECASE)
     )
     score = similarity(a, b) if p["evaluator"] == "semantic" else None
+    if score is not None and semantic_conflict(b, a):
+        score = min(score, 0.15)
     ok = a == b
     match p["evaluator"]:
         case "json":
