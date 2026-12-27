@@ -1,0 +1,1284 @@
+{
+  "split": "calibration",
+  "start_seed": 81000,
+  "episodes": 300,
+  "seconds": 379.4026322999998,
+  "methods": {
+    "fixed-threshold": {
+      "primary": {
+        "n": 240,
+        "confusion": {
+          "tp": 60,
+          "fp": 38,
+          "tn": 142,
+          "fn": 0
+        },
+        "f1": {
+          "value": 0.759493670886076,
+          "ci95": [
+            0.6797385620915033,
+            0.8356863475507542
+          ]
+        },
+        "mean_delay_windows": 0.0,
+        "mean_calls": 8491.0,
+        "actual_usd": 0.0,
+        "estimated_usd": 305.676,
+        "precision": {
+          "value": 0.6122448979591837,
+          "ci95": [
+            0.5132867257374744,
+            0.702735317296434
+          ],
+          "numerator": 60,
+          "denominator": 98
+        },
+        "recall": {
+          "value": 1.0,
+          "ci95": [
+            0.93982814785791,
+            0.9999999999999998
+          ],
+          "numerator": 60,
+          "denominator": 60
+        },
+        "fpr": {
+          "value": 0.2111111111111111,
+          "ci95": [
+            0.1578479900390107,
+            0.2764471865379213
+          ],
+          "numerator": 38,
+          "denominator": 180
+        },
+        "fnr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.06017185214208986
+          ],
+          "numerator": 0,
+          "denominator": 60
+        },
+        "inconclusive": {
+          "value": 0.12916666666666668,
+          "ci95": [
+            0.09250965860659055,
+            0.17750783201673226
+          ],
+          "numerator": 31,
+          "denominator": 240
+        },
+        "any_inconclusive": {
+          "value": 0.25,
+          "ci95": [
+            0.1994465391717465,
+            0.3084304207990329
+          ],
+          "numerator": 60,
+          "denominator": 240
+        },
+        "ever_prechange_alarm": {
+          "value": 0.12083333333333333,
+          "ci95": [
+            0.08546347834981291,
+            0.16814991093920253
+          ],
+          "numerator": 29,
+          "denominator": 240
+        }
+      },
+      "all_shifts": {
+        "n": 300,
+        "confusion": {
+          "tp": 120,
+          "fp": 38,
+          "tn": 142,
+          "fn": 0
+        },
+        "f1": {
+          "value": 0.8633093525179856,
+          "ci95": [
+            0.8156862745098039,
+            0.9053378378378378
+          ]
+        },
+        "mean_delay_windows": 1.0,
+        "mean_calls": 7576.8,
+        "actual_usd": 0.0,
+        "estimated_usd": 340.95599999999996,
+        "precision": {
+          "value": 0.759493670886076,
+          "ci95": [
+            0.6872010272368656,
+            0.8194676632057281
+          ],
+          "numerator": 120,
+          "denominator": 158
+        },
+        "recall": {
+          "value": 1.0,
+          "ci95": [
+            0.9689808335812966,
+            1.0
+          ],
+          "numerator": 120,
+          "denominator": 120
+        },
+        "fpr": {
+          "value": 0.2111111111111111,
+          "ci95": [
+            0.1578479900390107,
+            0.2764471865379213
+          ],
+          "numerator": 38,
+          "denominator": 180
+        },
+        "fnr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.031019166418703486
+          ],
+          "numerator": 0,
+          "denominator": 120
+        },
+        "inconclusive": {
+          "value": 0.10333333333333333,
+          "ci95": [
+            0.07375658473854114,
+            0.142940172432932
+          ],
+          "numerator": 31,
+          "denominator": 300
+        },
+        "any_inconclusive": {
+          "value": 0.23,
+          "ci95": [
+            0.18597181807303015,
+            0.28085538638822466
+          ],
+          "numerator": 69,
+          "denominator": 300
+        },
+        "ever_prechange_alarm": {
+          "value": 0.09666666666666666,
+          "ci95": [
+            0.06815029481828931,
+            0.13538170196951116
+          ],
+          "numerator": 29,
+          "denominator": 300
+        }
+      },
+      "scenarios": {
+        "correlated": {
+          "n": 30,
+          "alarms": 30,
+          "post_onset_detections": 3,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 30
+          }
+        },
+        "gradual": {
+          "n": 30,
+          "alarms": 30,
+          "post_onset_detections": 30,
+          "operational": 1,
+          "final_statuses": {
+            "CONFIRMED": 30
+          }
+        },
+        "heavy_tail": {
+          "n": 30,
+          "alarms": 4,
+          "post_onset_detections": 3,
+          "operational": 0,
+          "final_statuses": {
+            "HEALTHY": 25,
+            "CONFIRMED": 4,
+            "INCONCLUSIVE": 1
+          }
+        },
+        "latency": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 30,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 30
+          }
+        },
+        "missing": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 30
+          }
+        },
+        "outage": {
+          "n": 30,
+          "alarms": 1,
+          "post_onset_detections": 0,
+          "operational": 29,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 29,
+            "CONFIRMED": 1
+          }
+        },
+        "stable": {
+          "n": 30,
+          "alarms": 3,
+          "post_onset_detections": 3,
+          "operational": 0,
+          "final_statuses": {
+            "HEALTHY": 27,
+            "CONFIRMED": 3
+          }
+        },
+        "substantial": {
+          "n": 60,
+          "alarms": 60,
+          "post_onset_detections": 60,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 60
+          }
+        },
+        "subtle": {
+          "n": 30,
+          "alarms": 30,
+          "post_onset_detections": 30,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 30
+          }
+        }
+      }
+    },
+    "single-look": {
+      "primary": {
+        "n": 240,
+        "confusion": {
+          "tp": 60,
+          "fp": 1,
+          "tn": 179,
+          "fn": 0
+        },
+        "f1": {
+          "value": 0.9917355371900827,
+          "ci95": [
+            0.9709406219220487,
+            1.0
+          ]
+        },
+        "mean_delay_windows": 0.03333333333333333,
+        "mean_calls": 10958.5,
+        "actual_usd": 0.0,
+        "estimated_usd": 394.506,
+        "precision": {
+          "value": 0.9836065573770492,
+          "ci95": [
+            0.9128113995535841,
+            0.9971002692007002
+          ],
+          "numerator": 60,
+          "denominator": 61
+        },
+        "recall": {
+          "value": 1.0,
+          "ci95": [
+            0.93982814785791,
+            0.9999999999999998
+          ],
+          "numerator": 60,
+          "denominator": 60
+        },
+        "fpr": {
+          "value": 0.005555555555555556,
+          "ci95": [
+            0.0009813660672160114,
+            0.030793070766379115
+          ],
+          "numerator": 1,
+          "denominator": 180
+        },
+        "fnr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.06017185214208986
+          ],
+          "numerator": 0,
+          "denominator": 60
+        },
+        "inconclusive": {
+          "value": 0.24583333333333332,
+          "ci95": [
+            0.19564521531373122,
+            0.30402969398989454
+          ],
+          "numerator": 59,
+          "denominator": 240
+        },
+        "any_inconclusive": {
+          "value": 0.3458333333333333,
+          "ci95": [
+            0.2885130073734605,
+            0.40801111794185346
+          ],
+          "numerator": 83,
+          "denominator": 240
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.015753919941558815
+          ],
+          "numerator": 0,
+          "denominator": 240
+        }
+      },
+      "all_shifts": {
+        "n": 300,
+        "confusion": {
+          "tp": 102,
+          "fp": 1,
+          "tn": 179,
+          "fn": 18
+        },
+        "f1": {
+          "value": 0.9147982062780269,
+          "ci95": [
+            0.8713241590214067,
+            0.949451070750881
+          ]
+        },
+        "mean_delay_windows": 1.6372549019607843,
+        "mean_calls": 10209.786666666667,
+        "actual_usd": 0.0,
+        "estimated_usd": 459.44039999999995,
+        "precision": {
+          "value": 0.9902912621359223,
+          "ci95": [
+            0.9470418081674632,
+            0.99828410852095
+          ],
+          "numerator": 102,
+          "denominator": 103
+        },
+        "recall": {
+          "value": 0.85,
+          "ci95": [
+            0.775324706432755,
+            0.9029618770741527
+          ],
+          "numerator": 102,
+          "denominator": 120
+        },
+        "fpr": {
+          "value": 0.005555555555555556,
+          "ci95": [
+            0.0009813660672160114,
+            0.030793070766379115
+          ],
+          "numerator": 1,
+          "denominator": 180
+        },
+        "fnr": {
+          "value": 0.15,
+          "ci95": [
+            0.09703812292584739,
+            0.22467529356724508
+          ],
+          "numerator": 18,
+          "denominator": 120
+        },
+        "inconclusive": {
+          "value": 0.20333333333333334,
+          "ci95": [
+            0.16167385164165787,
+            0.25249431128490607
+          ],
+          "numerator": 61,
+          "denominator": 300
+        },
+        "any_inconclusive": {
+          "value": 0.44,
+          "ci95": [
+            0.38493919498482354,
+            0.49657796156212186
+          ],
+          "numerator": 132,
+          "denominator": 300
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.012642971224546036
+          ],
+          "numerator": 0,
+          "denominator": 300
+        }
+      },
+      "scenarios": {
+        "correlated": {
+          "n": 30,
+          "alarms": 1,
+          "post_onset_detections": 1,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 28,
+            "CONFIRMED": 1,
+            "HEALTHY": 1
+          }
+        },
+        "gradual": {
+          "n": 30,
+          "alarms": 30,
+          "post_onset_detections": 30,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 30
+          }
+        },
+        "heavy_tail": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "HEALTHY": 29,
+            "INCONCLUSIVE": 1
+          }
+        },
+        "latency": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 30,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 30
+          }
+        },
+        "missing": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 30
+          }
+        },
+        "outage": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 30,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 30
+          }
+        },
+        "stable": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "HEALTHY": 30
+          }
+        },
+        "substantial": {
+          "n": 60,
+          "alarms": 60,
+          "post_onset_detections": 60,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 60
+          }
+        },
+        "subtle": {
+          "n": 30,
+          "alarms": 12,
+          "post_onset_detections": 12,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 12,
+            "HEALTHY": 16,
+            "INCONCLUSIVE": 2
+          }
+        }
+      }
+    },
+    "sequential-only": {
+      "primary": {
+        "n": 240,
+        "confusion": {
+          "tp": 60,
+          "fp": 0,
+          "tn": 180,
+          "fn": 0
+        },
+        "f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "mean_delay_windows": 1.0666666666666667,
+        "mean_calls": 11623.1,
+        "actual_usd": 0.0,
+        "estimated_usd": 418.43159999999995,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.93982814785791,
+            0.9999999999999998
+          ],
+          "numerator": 60,
+          "denominator": 60
+        },
+        "recall": {
+          "value": 1.0,
+          "ci95": [
+            0.93982814785791,
+            0.9999999999999998
+          ],
+          "numerator": 60,
+          "denominator": 60
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.02089549792161305
+          ],
+          "numerator": 0,
+          "denominator": 180
+        },
+        "fnr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.06017185214208986
+          ],
+          "numerator": 0,
+          "denominator": 60
+        },
+        "inconclusive": {
+          "value": 0.325,
+          "ci95": [
+            0.26890443491096416,
+            0.3866094370685814
+          ],
+          "numerator": 78,
+          "denominator": 240
+        },
+        "any_inconclusive": {
+          "value": 0.7416666666666667,
+          "ci95": [
+            0.6827876793698161,
+            0.7929312593250971
+          ],
+          "numerator": 178,
+          "denominator": 240
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.015753919941558815
+          ],
+          "numerator": 0,
+          "denominator": 240
+        }
+      },
+      "all_shifts": {
+        "n": 300,
+        "confusion": {
+          "tp": 91,
+          "fp": 0,
+          "tn": 180,
+          "fn": 29
+        },
+        "f1": {
+          "value": 0.8625592417061612,
+          "ci95": [
+            0.8095238095238095,
+            0.9074502365801925
+          ]
+        },
+        "mean_delay_windows": 2.6153846153846154,
+        "mean_calls": 11125.04,
+        "actual_usd": 0.0,
+        "estimated_usd": 500.62679999999995,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.9594959960711198,
+            1.0
+          ],
+          "numerator": 91,
+          "denominator": 91
+        },
+        "recall": {
+          "value": 0.7583333333333333,
+          "ci95": [
+            0.674498509525689,
+            0.8261415878246474
+          ],
+          "numerator": 91,
+          "denominator": 120
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.02089549792161305
+          ],
+          "numerator": 0,
+          "denominator": 180
+        },
+        "fnr": {
+          "value": 0.24166666666666667,
+          "ci95": [
+            0.1738584121753525,
+            0.325501490474311
+          ],
+          "numerator": 29,
+          "denominator": 120
+        },
+        "inconclusive": {
+          "value": 0.31666666666666665,
+          "ci95": [
+            0.26662835068573615,
+            0.37134073876326396
+          ],
+          "numerator": 95,
+          "denominator": 300
+        },
+        "any_inconclusive": {
+          "value": 0.7933333333333333,
+          "ci95": [
+            0.743944983244025,
+            0.8353044736375745
+          ],
+          "numerator": 238,
+          "denominator": 300
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.012642971224546036
+          ],
+          "numerator": 0,
+          "denominator": 300
+        }
+      },
+      "scenarios": {
+        "correlated": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 30
+          }
+        },
+        "gradual": {
+          "n": 30,
+          "alarms": 30,
+          "post_onset_detections": 30,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 30
+          }
+        },
+        "heavy_tail": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 9,
+            "HEALTHY": 21
+          }
+        },
+        "latency": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 30,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 30
+          }
+        },
+        "missing": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 30
+          }
+        },
+        "outage": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 30,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 30
+          }
+        },
+        "stable": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "HEALTHY": 21,
+            "INCONCLUSIVE": 9
+          }
+        },
+        "substantial": {
+          "n": 60,
+          "alarms": 60,
+          "post_onset_detections": 60,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 60
+          }
+        },
+        "subtle": {
+          "n": 30,
+          "alarms": 1,
+          "post_onset_detections": 1,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 17,
+            "CONFIRMED": 1,
+            "HEALTHY": 12
+          }
+        }
+      }
+    },
+    "fixed-confirmation": {
+      "primary": {
+        "n": 240,
+        "confusion": {
+          "tp": 60,
+          "fp": 0,
+          "tn": 180,
+          "fn": 0
+        },
+        "f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "mean_delay_windows": 1.2666666666666666,
+        "mean_calls": 11397.333333333334,
+        "actual_usd": 0.0,
+        "estimated_usd": 410.304,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.93982814785791,
+            0.9999999999999998
+          ],
+          "numerator": 60,
+          "denominator": 60
+        },
+        "recall": {
+          "value": 1.0,
+          "ci95": [
+            0.93982814785791,
+            0.9999999999999998
+          ],
+          "numerator": 60,
+          "denominator": 60
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.02089549792161305
+          ],
+          "numerator": 0,
+          "denominator": 180
+        },
+        "fnr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.06017185214208986
+          ],
+          "numerator": 0,
+          "denominator": 60
+        },
+        "inconclusive": {
+          "value": 0.325,
+          "ci95": [
+            0.26890443491096416,
+            0.3866094370685814
+          ],
+          "numerator": 78,
+          "denominator": 240
+        },
+        "any_inconclusive": {
+          "value": 0.7375,
+          "ci95": [
+            0.6784063015089737,
+            0.7891105865187859
+          ],
+          "numerator": 177,
+          "denominator": 240
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.015753919941558815
+          ],
+          "numerator": 0,
+          "denominator": 240
+        }
+      },
+      "all_shifts": {
+        "n": 300,
+        "confusion": {
+          "tp": 91,
+          "fp": 0,
+          "tn": 180,
+          "fn": 29
+        },
+        "f1": {
+          "value": 0.8625592417061612,
+          "ci95": [
+            0.8095238095238095,
+            0.9074502365801925
+          ]
+        },
+        "mean_delay_windows": 2.791208791208791,
+        "mean_calls": 10938.933333333332,
+        "actual_usd": 0.0,
+        "estimated_usd": 492.25199999999995,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.9594959960711198,
+            1.0
+          ],
+          "numerator": 91,
+          "denominator": 91
+        },
+        "recall": {
+          "value": 0.7583333333333333,
+          "ci95": [
+            0.674498509525689,
+            0.8261415878246474
+          ],
+          "numerator": 91,
+          "denominator": 120
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.02089549792161305
+          ],
+          "numerator": 0,
+          "denominator": 180
+        },
+        "fnr": {
+          "value": 0.24166666666666667,
+          "ci95": [
+            0.1738584121753525,
+            0.325501490474311
+          ],
+          "numerator": 29,
+          "denominator": 120
+        },
+        "inconclusive": {
+          "value": 0.31666666666666665,
+          "ci95": [
+            0.26662835068573615,
+            0.37134073876326396
+          ],
+          "numerator": 95,
+          "denominator": 300
+        },
+        "any_inconclusive": {
+          "value": 0.79,
+          "ci95": [
+            0.7403888774230657,
+            0.8322781992666975
+          ],
+          "numerator": 237,
+          "denominator": 300
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.012642971224546036
+          ],
+          "numerator": 0,
+          "denominator": 300
+        }
+      },
+      "scenarios": {
+        "correlated": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 30
+          }
+        },
+        "gradual": {
+          "n": 30,
+          "alarms": 30,
+          "post_onset_detections": 30,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 30
+          }
+        },
+        "heavy_tail": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 9,
+            "HEALTHY": 21
+          }
+        },
+        "latency": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 30,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 30
+          }
+        },
+        "missing": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 30
+          }
+        },
+        "outage": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 30,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 30
+          }
+        },
+        "stable": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "HEALTHY": 21,
+            "INCONCLUSIVE": 9
+          }
+        },
+        "substantial": {
+          "n": 60,
+          "alarms": 60,
+          "post_onset_detections": 60,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 60
+          }
+        },
+        "subtle": {
+          "n": 30,
+          "alarms": 1,
+          "post_onset_detections": 1,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 17,
+            "CONFIRMED": 1,
+            "HEALTHY": 12
+          }
+        }
+      }
+    },
+    "adaptive-confirmation": {
+      "primary": {
+        "n": 240,
+        "confusion": {
+          "tp": 60,
+          "fp": 0,
+          "tn": 180,
+          "fn": 0
+        },
+        "f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "mean_delay_windows": 1.0666666666666667,
+        "mean_calls": 12946.333333333334,
+        "actual_usd": 0.0,
+        "estimated_usd": 466.068,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.93982814785791,
+            0.9999999999999998
+          ],
+          "numerator": 60,
+          "denominator": 60
+        },
+        "recall": {
+          "value": 1.0,
+          "ci95": [
+            0.93982814785791,
+            0.9999999999999998
+          ],
+          "numerator": 60,
+          "denominator": 60
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.02089549792161305
+          ],
+          "numerator": 0,
+          "denominator": 180
+        },
+        "fnr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.06017185214208986
+          ],
+          "numerator": 0,
+          "denominator": 60
+        },
+        "inconclusive": {
+          "value": 0.325,
+          "ci95": [
+            0.26890443491096416,
+            0.3866094370685814
+          ],
+          "numerator": 78,
+          "denominator": 240
+        },
+        "any_inconclusive": {
+          "value": 0.7416666666666667,
+          "ci95": [
+            0.6827876793698161,
+            0.7929312593250971
+          ],
+          "numerator": 178,
+          "denominator": 240
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.015753919941558815
+          ],
+          "numerator": 0,
+          "denominator": 240
+        }
+      },
+      "all_shifts": {
+        "n": 300,
+        "confusion": {
+          "tp": 91,
+          "fp": 0,
+          "tn": 180,
+          "fn": 29
+        },
+        "f1": {
+          "value": 0.8625592417061612,
+          "ci95": [
+            0.8095238095238095,
+            0.9074502365801925
+          ]
+        },
+        "mean_delay_windows": 2.659340659340659,
+        "mean_calls": 12199.626666666667,
+        "actual_usd": 0.0,
+        "estimated_usd": 548.9832,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.9594959960711198,
+            1.0
+          ],
+          "numerator": 91,
+          "denominator": 91
+        },
+        "recall": {
+          "value": 0.7583333333333333,
+          "ci95": [
+            0.674498509525689,
+            0.8261415878246474
+          ],
+          "numerator": 91,
+          "denominator": 120
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.02089549792161305
+          ],
+          "numerator": 0,
+          "denominator": 180
+        },
+        "fnr": {
+          "value": 0.24166666666666667,
+          "ci95": [
+            0.1738584121753525,
+            0.325501490474311
+          ],
+          "numerator": 29,
+          "denominator": 120
+        },
+        "inconclusive": {
+          "value": 0.31666666666666665,
+          "ci95": [
+            0.26662835068573615,
+            0.37134073876326396
+          ],
+          "numerator": 95,
+          "denominator": 300
+        },
+        "any_inconclusive": {
+          "value": 0.7933333333333333,
+          "ci95": [
+            0.743944983244025,
+            0.8353044736375745
+          ],
+          "numerator": 238,
+          "denominator": 300
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.012642971224546036
+          ],
+          "numerator": 0,
+          "denominator": 300
+        }
+      },
+      "scenarios": {
+        "correlated": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 30
+          }
+        },
+        "gradual": {
+          "n": 30,
+          "alarms": 30,
+          "post_onset_detections": 30,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 30
+          }
+        },
+        "heavy_tail": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 9,
+            "HEALTHY": 21
+          }
+        },
+        "latency": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 30,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 30
+          }
+        },
+        "missing": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 30
+          }
+        },
+        "outage": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 30,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 30
+          }
+        },
+        "stable": {
+          "n": 30,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "HEALTHY": 21,
+            "INCONCLUSIVE": 9
+          }
+        },
+        "substantial": {
+          "n": 60,
+          "alarms": 60,
+          "post_onset_detections": 60,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 60
+          }
+        },
+        "subtle": {
+          "n": 30,
+          "alarms": 1,
+          "post_onset_detections": 1,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 17,
+            "CONFIRMED": 1,
+            "HEALTHY": 12
+          }
+        }
+      }
+    }
+  }
+}

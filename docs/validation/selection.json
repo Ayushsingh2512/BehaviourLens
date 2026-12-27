@@ -1,0 +1,15 @@
+{
+  "selected": "fixed-confirmation",
+  "source_sha256": "c7252534a88100628624b4b813fc598be0eddf12e323f2b0149df0d2c20ba508",
+  "policy": {
+    "sequential": true,
+    "adaptive": false,
+    "confirm": true,
+    "floor_scale": 1.0
+  },
+  "eligible": [
+    "fixed-confirmation",
+    "adaptive-confirmation"
+  ],
+  "rule": "By recall and FPR gate, substantial F1, all-shift F1, fewer calls, then adaptive"
+}

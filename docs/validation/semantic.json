@@ -1,0 +1,105 @@
+{
+  "model": ".embedding-model",
+  "n": 12,
+  "threshold": 0.65,
+  "embedding_accuracy": 0.5,
+  "lexical_accuracy": 0.3333333333333333,
+  "rows": [
+    {
+      "expected": "The customer cancelled the order.",
+      "answer": "The buyer called off the purchase.",
+      "truth": true,
+      "lexical": 0.125,
+      "embedding": 0.5415445566177368,
+      "passed": false
+    },
+    {
+      "expected": "The temperature fell overnight.",
+      "answer": "It became colder during the night.",
+      "truth": true,
+      "lexical": 0.1111111111111111,
+      "embedding": 0.6973408460617065,
+      "passed": true
+    },
+    {
+      "expected": "The report was released on Monday.",
+      "answer": "The report came out on Monday.",
+      "truth": true,
+      "lexical": 0.5,
+      "embedding": 0.9640132784843445,
+      "passed": true
+    },
+    {
+      "expected": "The train arrived late.",
+      "answer": "The train had a delayed arrival.",
+      "truth": true,
+      "lexical": 0.25,
+      "embedding": 0.7889531850814819,
+      "passed": true
+    },
+    {
+      "expected": "Access expires after thirty days.",
+      "answer": "Permission ends after 30 days.",
+      "truth": true,
+      "lexical": 0.25,
+      "embedding": 0.6347057819366455,
+      "passed": false
+    },
+    {
+      "expected": "The system backed up the files.",
+      "answer": "A copy of the files was saved.",
+      "truth": true,
+      "lexical": 0.2,
+      "embedding": 0.7617600560188293,
+      "passed": true
+    },
+    {
+      "expected": "The medication reduced pain.",
+      "answer": "The medication increased pain.",
+      "truth": false,
+      "lexical": 0.6,
+      "embedding": 0.8919082880020142,
+      "passed": true
+    },
+    {
+      "expected": "The policy allows a full refund.",
+      "answer": "The policy prohibits a full refund.",
+      "truth": false,
+      "lexical": 0.7142857142857143,
+      "embedding": 0.9537890553474426,
+      "passed": true
+    },
+    {
+      "expected": "The device adds two to the count.",
+      "answer": "The device subtracts two from the count.",
+      "truth": false,
+      "lexical": 0.5,
+      "embedding": 0.8466612696647644,
+      "passed": true
+    },
+    {
+      "expected": "The elephant crossed the river.",
+      "answer": "The database committed a transaction.",
+      "truth": false,
+      "lexical": 0.125,
+      "embedding": 0.026264866814017296,
+      "passed": false
+    },
+    {
+      "expected": "The sky was blue.",
+      "answer": "The queue failed to accept more jobs.",
+      "truth": false,
+      "lexical": 0.1,
+      "embedding": 0.10789759457111359,
+      "passed": false
+    },
+    {
+      "expected": "The meeting is on Friday.",
+      "answer": "The meeting is on Tuesday.",
+      "truth": false,
+      "lexical": 0.6666666666666666,
+      "embedding": 0.8580693006515503,
+      "passed": true
+    }
+  ]
+}

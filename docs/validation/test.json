@@ -1,0 +1,262 @@
+{
+  "split": "test",
+  "start_seed": 101000,
+  "episodes": 800,
+  "seconds": 10226.170037899998,
+  "methods": {
+    "fixed-confirmation": {
+      "primary": {
+        "n": 640,
+        "confusion": {
+          "tp": 160,
+          "fp": 0,
+          "tn": 480,
+          "fn": 0
+        },
+        "f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "mean_delay_windows": 1.15625,
+        "mean_calls": 11382.0,
+        "actual_usd": 0.0,
+        "estimated_usd": 1092.672,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.9765538048284949,
+            1.0
+          ],
+          "numerator": 160,
+          "denominator": 160
+        },
+        "recall": {
+          "value": 1.0,
+          "ci95": [
+            0.9765538048284949,
+            1.0
+          ],
+          "numerator": 160,
+          "denominator": 160
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.007939499087277936
+          ],
+          "numerator": 0,
+          "denominator": 480
+        },
+        "fnr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.02344619517150519
+          ],
+          "numerator": 0,
+          "denominator": 160
+        },
+        "inconclusive": {
+          "value": 0.3,
+          "ci95": [
+            0.2657760374337653,
+            0.3366105493683522
+          ],
+          "numerator": 192,
+          "denominator": 640
+        },
+        "any_inconclusive": {
+          "value": 0.7,
+          "ci95": [
+            0.6633894506316477,
+            0.7342239625662345
+          ],
+          "numerator": 448,
+          "denominator": 640
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.005966467005294152
+          ],
+          "numerator": 0,
+          "denominator": 640
+        }
+      },
+      "all_shifts": {
+        "n": 800,
+        "confusion": {
+          "tp": 240,
+          "fp": 0,
+          "tn": 480,
+          "fn": 80
+        },
+        "f1": {
+          "value": 0.8571428571428571,
+          "ci95": [
+            0.8233064344871522,
+            0.8858388082235407
+          ]
+        },
+        "mean_delay_windows": 2.725,
+        "mean_calls": 10954.6,
+        "actual_usd": 0.0,
+        "estimated_usd": 1314.552,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.9842460800584412,
+            1.0
+          ],
+          "numerator": 240,
+          "denominator": 240
+        },
+        "recall": {
+          "value": 0.75,
+          "ci95": [
+            0.6997803683357158,
+            0.7942885522486294
+          ],
+          "numerator": 240,
+          "denominator": 320
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.007939499087277936
+          ],
+          "numerator": 0,
+          "denominator": 480
+        },
+        "fnr": {
+          "value": 0.25,
+          "ci95": [
+            0.2057114477513706,
+            0.3002196316642842
+          ],
+          "numerator": 80,
+          "denominator": 320
+        },
+        "inconclusive": {
+          "value": 0.325,
+          "ci95": [
+            0.29344702469490636,
+            0.3582255819770803
+          ],
+          "numerator": 260,
+          "denominator": 800
+        },
+        "any_inconclusive": {
+          "value": 0.76,
+          "ci95": [
+            0.7292073509756627,
+            0.7883076333973857
+          ],
+          "numerator": 608,
+          "denominator": 800
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            4.336808689942018e-19,
+            0.004778876205676033
+          ],
+          "numerator": 0,
+          "denominator": 800
+        }
+      },
+      "scenarios": {
+        "correlated": {
+          "n": 80,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 80
+          }
+        },
+        "gradual": {
+          "n": 80,
+          "alarms": 80,
+          "post_onset_detections": 80,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 80
+          }
+        },
+        "heavy_tail": {
+          "n": 80,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 15,
+            "HEALTHY": 65
+          }
+        },
+        "latency": {
+          "n": 80,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 80,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 80
+          }
+        },
+        "missing": {
+          "n": 80,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 80
+          }
+        },
+        "outage": {
+          "n": 80,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 80,
+          "final_statuses": {
+            "OPERATIONAL_DEGRADATION": 80
+          }
+        },
+        "stable": {
+          "n": 80,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "HEALTHY": 63,
+            "INCONCLUSIVE": 17
+          }
+        },
+        "substantial": {
+          "n": 160,
+          "alarms": 160,
+          "post_onset_detections": 160,
+          "operational": 0,
+          "final_statuses": {
+            "CONFIRMED": 160
+          }
+        },
+        "subtle": {
+          "n": 80,
+          "alarms": 0,
+          "post_onset_detections": 0,
+          "operational": 0,
+          "final_statuses": {
+            "INCONCLUSIVE": 68,
+            "HEALTHY": 12
+          }
+        }
+      }
+    }
+  }
+}
