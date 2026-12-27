@@ -50,3 +50,61 @@ def test_power_plan_and_insufficient_data():
         == "INCONCLUSIVE"
     )
     assert compare_groups(high, high)["status"] == "INCONCLUSIVE"
+
+
+def test_adaptive_plan_uses_variance_and_honors_caps(tmp_path):
+    from sqlalchemy import create_engine, select
+    from sqlalchemy.orm import sessionmaker
+
+    from db import Base, Batch, Record
+    from probes import standard
+    from workflow import fits, plan_for, sampling_plan
+
+    engine = create_engine("sqlite:///" + str(tmp_path / "adaptive.db"))
+    Base.metadata.create_all(engine)
+    factory = sessionmaker(engine)
+    probe = next(p for p in standard() if p["category"] == "JSON")
+    with factory.begin() as session:
+        session.add_all(
+            [
+                Record(
+                    id="suite", project="tenant", kind="suite", data={"probes": [probe]}
+                ),
+                Record(id="baseline", project="tenant", kind="run", data={}),
+                Record(
+                    id="r",
+                    project="tenant",
+                    kind="run",
+                    data={
+                        "suite": "suite",
+                        "config": {
+                            "limit": 30,
+                            "budget": 10,
+                            "price": 0,
+                            "adaptive_sampling": True,
+                        },
+                    },
+                ),
+                Batch(
+                    run="baseline",
+                    phase="initial",
+                    reserved=20,
+                    rows=[
+                        {
+                            "category": "JSON",
+                            "block": index,
+                            "passed": index % 2,
+                            "latency": 150,
+                        }
+                        for index in range(10)
+                    ],
+                ),
+            ]
+        )
+        run = session.scalars(select(Record).where(Record.id == "r")).one()
+        baseline = session.get(Record, "baseline")
+        sizes = sampling_plan(session, run, baseline)
+        assert sizes == {"JSON": 15}
+        assert fits(run.data["config"], plan_for(session, run, sizes))
+        run.data["config"]["limit"] = 10
+        assert sampling_plan(session, run, baseline) == {}
