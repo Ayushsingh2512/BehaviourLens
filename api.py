@@ -1,12 +1,14 @@
 import asyncio
 import hmac
 import json
+import logging
 import os
 import threading
 import time
 from collections import Counter
 from contextlib import asynccontextmanager
 
+import redis
 import yaml
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -18,6 +20,7 @@ from prometheus_client import Counter as Metric
 from prometheus_client import generate_latest
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import and_, or_, text
+from sqlalchemy.exc import SQLAlchemyError
 
 from archival import read_rows
 from benchmark import evaluate
@@ -26,6 +29,8 @@ from jobs import broker, tick
 from probes import MODES, Probe, digest, standard
 from providers import URLS, allowed, cipher
 from workflow import enqueue, save
+
+log = logging.getLogger(__name__)
 
 
 @asynccontextmanager
@@ -36,7 +41,12 @@ async def lifespan(app):
 
     async def poll():
         while True:
-            await asyncio.to_thread(tick.run)
+            try:
+                await asyncio.to_thread(tick.run)
+            except (SQLAlchemyError, redis.RedisError) as exc:
+                log.warning(
+                    "Offline scheduler dependency unavailable (%s)", type(exc).__name__
+                )
             await asyncio.sleep(2)
 
     task = None if broker else asyncio.create_task(poll())
@@ -109,12 +119,19 @@ def health():
 
 @app.get("/ready")
 def ready():
-    with engine.connect() as c:
-        c.execute(text("select id from records limit 1"))
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("select id from records limit 1"))
+    except SQLAlchemyError:
+        raise HTTPException(503, "Database unavailable") from None
     if broker:
-        import redis
-
-        redis.Redis.from_url(broker).ping()
+        try:
+            with redis.Redis.from_url(
+                broker, socket_timeout=1, socket_connect_timeout=1
+            ) as client:
+                client.ping()
+        except redis.RedisError:
+            raise HTTPException(503, "Queue unavailable") from None
     return health()
 
 
@@ -136,7 +153,7 @@ def public(x):
 
 @app.get("/state")
 def state(project=Depends(auth)):
-    with tenant_session(project) as s:
+    with tenant_session(project, write=True) as s:
         default = "core-" + digest(project)[:24]
         if not s.get(Record, default):
             s.add(
@@ -278,7 +295,7 @@ def action(op: str, a: Action, project=Depends(auth)):
         if not ok:
             raise HTTPException(422, why)
 
-    with tenant_session(project) as s:
+    with tenant_session(project, write=True) as s:
 
         def add(kind, data, secret=""):
             x = Record(
