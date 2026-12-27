@@ -3,6 +3,7 @@ import time
 
 from celery import Celery
 
+from archival import archive_due
 from db import Record, Session
 from operations import deliver, prune
 from workflow import enqueue, investigate
@@ -56,6 +57,7 @@ def tick():
             .limit(20)
         ]
         prune(s, now)
+        archive_due(s, now)
     for identifier in alerts:
         if broker:
             alert_task.delay(identifier)
