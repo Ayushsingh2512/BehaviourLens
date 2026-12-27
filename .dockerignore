@@ -1,0 +1,6 @@
+*
+!*.py
+!alembic.ini
+!migrations/**
+!pyproject.toml
+!uv.lock

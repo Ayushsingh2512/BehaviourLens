@@ -1,0 +1,46 @@
+x-runtime: &runtime
+  build: .
+  image: behaviourlens-runtime:local
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://lens:${POSTGRES_PASSWORD:?}@db/lens
+    REDIS_URL: redis://redis:6379/0
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: lens
+      POSTGRES_DB: lens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lens"]
+      interval: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+  migrate:
+    <<: *runtime
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+    command: alembic upgrade head
+  api:
+    <<: *runtime
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *runtime
+    command: celery -A jobs worker -c 2
+  beat:
+    <<: *runtime
+    command: celery -A jobs beat --schedule=/tmp/beat
+  web:
+    image: behaviourlens-dashboard:local
+    build: web
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  data:
+
+
