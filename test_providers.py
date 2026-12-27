@@ -54,3 +54,28 @@ def test_deny_internal(monkeypatch):
     )
     with pytest.raises(ValueError):
         allowed("https://example.org")
+
+
+def test_throttled_upstream_is_recorded_as_missing(monkeypatch):
+    import httpx
+
+    import providers
+
+    probe = providers_probe()
+    client_class = httpx.Client
+    transport = httpx.MockTransport(lambda _: httpx.Response(429))
+    monkeypatch.setattr(
+        providers.httpx, "Client", lambda **_: client_class(transport=transport)
+    )
+    monkeypatch.setattr(providers, "gates", {"OpenAI": providers.Gate()})
+    row = providers.execute(
+        {"provider": "OpenAI", "model": "mock", "price": 0}, None, [probe], "seed"
+    )
+    assert row == [{"id": probe["id"], "error": "upstream"}]
+    assert providers.gates["OpenAI"].failures == 1
+
+
+def providers_probe():
+    from probes import standard
+
+    return standard()[0]
