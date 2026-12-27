@@ -191,3 +191,28 @@ def test_configuration_and_incident_actions(client, monkeypatch):
     assert not client.get("/state").json()["hook"][0]["enabled"]
     assert post("resolve", id="missing").status_code == 404
     assert post("missing-action").status_code == 404
+
+
+def test_readiness_separates_dependency_failures(client, monkeypatch):
+    import redis
+    from sqlalchemy.exc import OperationalError
+
+    def database_unavailable(*args):
+        raise OperationalError("readiness", None, OSError("offline"))
+
+    with monkeypatch.context() as scoped:
+        scoped.setattr("api.engine.connect", database_unavailable)
+        assert client.get("/ready").status_code == 503
+        assert client.get("/health").status_code == 200
+    with monkeypatch.context() as scoped:
+        scoped.setattr("api.broker", "redis://example.invalid")
+
+        def broker_unavailable(*args, **kwargs):
+            raise redis.ConnectionError("offline")
+
+        scoped.setattr(redis.Redis, "from_url", broker_unavailable)
+        # The fixture rebinds the ORM, while readiness normally uses the configured engine.
+        scoped.setattr("api.engine", Session.kw["bind"])
+        reply = client.get("/ready")
+        assert reply.status_code == 503
+        assert reply.json()["detail"] == "Queue unavailable"
