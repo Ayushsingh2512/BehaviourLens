@@ -2,7 +2,7 @@
 
 The browser sends a project token. API role and project checks precede the tenant transaction. PostgreSQL uses policies on records, quota, batches and archives. RLS filters unscoped ORM queries and rejects incompatible project writes. The controller sets transaction-local role and tenant state. The internal worker still uses a privileged connection for cross-project scheduling and checkpointing. Isolation assumes the worker, application process and database owner are trusted. The app cannot protect against direct owner compromise.
 
-Fernet protects credentials stored in row payloads and alerts. The deployment operator owns key generation and distribution. Live secrets do not belong in screenshots, reports or repository configuration. Use managed key storage and planned rotation for production. Public outputs omit encrypted secrets as well as their plaintext.
+Fernet protects credentials stored in secret columns for endpoints and alerts. The deployment operator owns key generation and distribution. Live secrets do not belong in screenshots, reports or repository configuration. Use managed key storage and planned rotation for production. Public outputs omit encrypted secrets as well as their plaintext.
 
 Custom network endpoints must use approved HTTPS hosts. Resolution rejects non-public addresses, pins the chosen address for the outgoing connection, preserves hostname verification and disables redirects and proxy inheritance. The locally managed Ollama address is a trusted administrator configuration. Use network egress controls to limit the effect of a compromised service.
 
