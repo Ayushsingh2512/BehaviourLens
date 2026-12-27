@@ -1,5 +1,7 @@
 # Execution and evidence
 
+For release-current behavior and measured results, see [the engineering report](FINAL_ENGINEERING_REPORT.md) and [the decision book](SYSTEM_DESIGN_DECISIONS.md).
+
 An endpoint freezes its model, provider, price assumptions and per-investigation limits. Runs capture a copy of this configuration and a suite revision. A SHA-256 digest covers ordered probe definitions, provider, endpoint URL, model, semantic evaluator and extractor revision. The simulator intervention and seed are intentionally excluded. The detector receives rows of numeric features and a compatibility decision. Simulator controls never enter the tests.
 
 ## State transitions
