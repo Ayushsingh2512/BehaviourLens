@@ -1,6 +1,8 @@
 import os
 import time
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from typing import Any
 
 from dotenv import load_dotenv
@@ -8,13 +10,17 @@ from sqlalchemy import (
     JSON,
     BigInteger,
     Float,
+    ForeignKeyConstraint,
     Index,
     Integer,
+    LargeBinary,
     String,
     UniqueConstraint,
     create_engine,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
+from sqlalchemy.orm import Session as DatabaseSession
 
 load_dotenv()
 url = os.getenv("DATABASE_URL", "sqlite:///lens.db")
@@ -51,6 +57,32 @@ class Batch(Base):
     rows: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False)
     reserved: Mapped[int] = mapped_column(Integer, nullable=False)
     __table_args__ = (UniqueConstraint("run", "phase"),)
+
+
+class ArchivedBatch(Base):
+    __tablename__ = "observation_archive"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["run", "phase"], ["batches.run", "batches.phase"], ondelete="CASCADE"
+        ),
+    )
+    run: Mapped[str] = mapped_column(String, primary_key=True)
+    phase: Mapped[str] = mapped_column(String, primary_key=True)
+    payload: Mapped[bytes] = mapped_column(LargeBinary)
+    count: Mapped[int] = mapped_column(Integer)
+    archived: Mapped[float] = mapped_column(Float)
+
+
+@contextmanager
+def tenant_session(project: str) -> Iterator[DatabaseSession]:
+    with Session.begin() as session:
+        if session.get_bind().dialect.name == "postgresql":
+            session.execute(text("SET LOCAL ROLE behaviourlens_tenant"))
+            session.execute(
+                text("SELECT set_config('behaviourlens.project', :project, true)"),
+                {"project": project},
+            )
+        yield session
 
 
 class Quota(Base):
