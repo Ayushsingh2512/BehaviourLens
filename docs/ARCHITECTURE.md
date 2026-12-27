@@ -23,10 +23,13 @@ The API accepts scoped operations and writes an immediately due run. Beat delive
 | db.py and migrations | SQLAlchemy mappings, sessions and schema revisions |
 | probes.py | Versioned defaults, simulation and feature extraction |
 | providers.py | Network policy, protocol translation, resource limits |
-| detector.py | Pure comparison, classification and trend functions |
+| reliability.py | Current block-based comparisons, power planning and independent confirmation |
+| detector.py | Legacy comparator and descriptive trend functions |
+| archival.py | Transactional archival and read-through of observation payloads |
+| operations.py | Atomic reservations, signed delivery and retention |
 | workflow.py | Reservations, graph nodes, checkpointing, evidence and delivery |
 | jobs.py | Dispatch and periodic schedule processing |
-| benchmark.py | Seeded experiments and ground-truth evaluation |
+| benchmark.py and validate*.py | Quick simulator check, split experiments and semantic evaluation |
 | web | Client, charts, operator workflows and browser tests |
 
 SQLite mode removes the broker and runs the same sweep in a thread. It is a single-process development option. Separate production workers use Redis and PostgreSQL. Monitoring and investigation calls share the same per-run budget.
