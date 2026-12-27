@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.db*
+*.pyc
+.*_cache/
+node_modules/
+.next/
+test-results/
+*.tsbuildinfo
+celerybeat*
+web/next-env.d.ts
+.verification-*
+.embedding-*
+.coverage
+/*.log
+/load-results.json
