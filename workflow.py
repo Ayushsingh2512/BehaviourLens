@@ -19,7 +19,10 @@ from reliability import (
     BLOCK_SIZE,
     LOOKS,
     MIN_BLOCKS,
+    SENSITIVE_BLOCKS,
+    SENSITIVE_POLICY,
     VERSION,
+    Policy,
     classify,
     compare,
     desired_blocks,
@@ -39,6 +42,8 @@ class State(TypedDict, total=False):
 def enqueue(s, endpoint, suite, base=None):
     cfg = endpoint.data.copy()
     cfg["adaptive_sampling"] = os.getenv("BL_ADAPTIVE_SAMPLING", "0") == "1"
+    if os.getenv("BL_SENSITIVE_PROFILE", "0") == "1":
+        cfg["sensitive_profile"] = True
     cfg["step"] += 1
     endpoint.data = cfg
     fingerprint = digest(
@@ -48,11 +53,13 @@ def enqueue(s, endpoint, suite, base=None):
             cfg["provider"],
             cfg.get("url"),
             os.getenv("BL_ENCODER", "lexical"),
-            "extract-v1",
+            "extract-v2",
             VERSION,
             cfg["adaptive_sampling"],
         ]
     )
+    if cfg.get("sensitive_profile"):
+        fingerprint = digest([fingerprint, "sensitive-v2"])
     look = None
     if base:
         reference = s.get(Record, base)
@@ -115,10 +122,13 @@ def plan_for(s, r, sizes):
 def sampling_plan(s, r, base):
     probes = s.get(Record, r.data["suite"]).data["probes"]
     sizes: dict[str, int] = {}
+    starting = (
+        SENSITIVE_BLOCKS if r.data["config"].get("sensitive_profile") else BASE_BLOCKS
+    )
     for probe in probes:
         category = probe["category"]
         requested = (probe["repetitions"] + BLOCK_SIZE - 1) // BLOCK_SIZE
-        sizes[category] = max(sizes.get(category, BASE_BLOCKS), requested)
+        sizes[category] = max(sizes.get(category, starting), requested)
     if base and r.data["config"].get("adaptive_sampling", False):
         reference = s.get(Batch, (base.id, "initial"))
         for category, count in desired_blocks(observations(reference.rows)).items():
@@ -184,6 +194,9 @@ def node(name):
             if name not in r.data["trace"]:
                 save(r, trace=r.data["trace"] + [name])
             d = r.data
+            policy = (
+                SENSITIVE_POLICY if d["config"].get("sensitive_profile") else Policy()
+            )
             base = s.get(Record, d["base"]) if d["base"] else None
             if name == "monitor":
                 if base and d["hash"] != base.data["hash"]:
@@ -221,7 +234,9 @@ def node(name):
                         else "INCONCLUSIVE"
                     )
                     return {"status": status}
-                result = compare(s.get(Batch, (base.id, "initial")).rows, rows)
+                result = compare(
+                    s.get(Batch, (base.id, "initial")).rows, rows, policy=policy
+                )
                 history = [
                     x.data["score"]
                     for x in s.query(Record)
@@ -270,7 +285,7 @@ def node(name):
                 ]
                 save(
                     r,
-                    confirmation=compare(ref, rows, confirmation=True),
+                    confirmation=compare(ref, rows, confirmation=True, policy=policy),
                     extra=summarize(rows),
                 )
             if name == "classify":

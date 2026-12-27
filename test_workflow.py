@@ -135,7 +135,7 @@ def test_resume_and_budget(client, monkeypatch):
     rid = client.post("/actions/monitor", json={**args, "base": base}).json()["id"]
     with monkeypatch.context() as mp:
 
-        def interrupt(*args):
+        def interrupt(*args, **kwargs):
             raise InterruptedError()
 
         mp.setattr(workflow, "compare", interrupt)

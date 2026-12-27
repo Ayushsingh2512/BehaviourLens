@@ -29,6 +29,7 @@ FLOORS = {
 }
 SUBSTANTIAL = 0.40
 POWER = 0.90
+SENSITIVE_BLOCKS = 40
 
 Key = tuple[str, str]
 Rows = list[dict[str, Any]]
@@ -41,6 +42,9 @@ class Policy:
     adaptive: bool = True
     confirm: bool = True
     floor_scale: float = 1.0
+
+
+SENSITIVE_POLICY = Policy(floor_scale=0.5)
 
 
 def observations(rows: Rows) -> Groups:
@@ -169,7 +173,9 @@ def quality(rows: Rows) -> str:
     return "HEALTHY"
 
 
-def compare(base: Rows, now: Rows, *, confirmation: bool = False) -> dict[str, Any]:
+def compare(
+    base: Rows, now: Rows, *, confirmation: bool = False, policy: Policy = Policy()
+) -> dict[str, Any]:
     status = quality(now)
     if status != "HEALTHY" or quality(base) != "HEALTHY":
         return dict(
@@ -179,7 +185,10 @@ def compare(base: Rows, now: Rows, *, confirmation: bool = False) -> dict[str, A
         )
     return {
         **compare_groups(
-            observations(base), observations(now), confirmation=confirmation
+            observations(base),
+            observations(now),
+            confirmation=confirmation,
+            policy=policy,
         ),
         "missing": sum("error" in r for r in now),
     }

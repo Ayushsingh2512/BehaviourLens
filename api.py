@@ -19,8 +19,9 @@ from prometheus_client import generate_latest
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import and_, or_, text
 
+from archival import read_rows
 from benchmark import evaluate
-from db import Batch, Quota, Record, Session, engine
+from db import Batch, Quota, Record, engine, tenant_session
 from jobs import broker, tick
 from probes import MODES, Probe, digest, standard
 from providers import URLS, allowed, cipher
@@ -135,7 +136,7 @@ def public(x):
 
 @app.get("/state")
 def state(project=Depends(auth)):
-    with Session.begin() as s:
+    with tenant_session(project) as s:
         default = "core-" + digest(project)[:24]
         if not s.get(Record, default):
             s.add(
@@ -189,7 +190,7 @@ def state(project=Depends(auth)):
 @app.get("/diagnostics")
 def diagnostics(project=Depends(auth)):
     now = time.time()
-    with Session() as session:
+    with tenant_session(project) as session:
         ledger = session.get(Quota, (project, int(now // 86400)))
         runs = session.query(Record).filter_by(project=project, kind="run")
         alerts = session.query(Record).filter_by(project=project, kind="alert")
@@ -211,7 +212,7 @@ def history(
 ):
     if kind not in {"run", "incident", "audit", "benchmark"}:
         raise HTTPException(404)
-    with Session() as session:
+    with tenant_session(project) as session:
         query = session.query(Record).filter_by(project=project, kind=kind)
         if before:
             cursor = item(session, project, kind, before)
@@ -242,12 +243,12 @@ def history(
 
 @app.get("/runs/{rid}")
 def evidence(rid: str, project=Depends(auth)):
-    with Session() as s:
+    with tenant_session(project) as s:
         run = item(s, project, "run", rid)
         return {
             **public(run),
             "observations": {
-                b.phase: b.rows for b in s.query(Batch).filter_by(run=rid)
+                b.phase: read_rows(s, b) for b in s.query(Batch).filter_by(run=rid)
             },
         }
 
@@ -277,7 +278,7 @@ def action(op: str, a: Action, project=Depends(auth)):
         if not ok:
             raise HTTPException(422, why)
 
-    with Session.begin() as s:
+    with tenant_session(project) as s:
 
         def add(kind, data, secret=""):
             x = Record(
