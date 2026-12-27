@@ -38,6 +38,7 @@ class State(TypedDict, total=False):
 
 def enqueue(s, endpoint, suite, base=None):
     cfg = endpoint.data.copy()
+    cfg["adaptive_sampling"] = os.getenv("BL_ADAPTIVE_SAMPLING", "0") == "1"
     cfg["step"] += 1
     endpoint.data = cfg
     fingerprint = digest(
@@ -49,6 +50,7 @@ def enqueue(s, endpoint, suite, base=None):
             os.getenv("BL_ENCODER", "lexical"),
             "extract-v1",
             VERSION,
+            cfg["adaptive_sampling"],
         ]
     )
     look = None
@@ -112,11 +114,15 @@ def plan_for(s, r, sizes):
 
 def sampling_plan(s, r, base):
     probes = s.get(Record, r.data["suite"]).data["probes"]
-    sizes = {probe["category"]: BASE_BLOCKS for probe in probes}
-    if base:
-        sizes.update(
-            desired_blocks(observations(s.get(Batch, (base.id, "initial")).rows))
-        )
+    sizes: dict[str, int] = {}
+    for probe in probes:
+        category = probe["category"]
+        requested = (probe["repetitions"] + BLOCK_SIZE - 1) // BLOCK_SIZE
+        sizes[category] = max(sizes.get(category, BASE_BLOCKS), requested)
+    if base and r.data["config"].get("adaptive_sampling", False):
+        reference = s.get(Batch, (base.id, "initial"))
+        for category, count in desired_blocks(observations(reference.rows)).items():
+            sizes[category] = max(sizes[category], count)
     while sizes and not fits(
         r.data["config"], plan_for(s, r, sizes) * (1 if base else 2)
     ):

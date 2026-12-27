@@ -161,7 +161,8 @@ def test_resume_and_budget(client, monkeypatch):
 
 def test_configuration_and_incident_actions(client, monkeypatch):
     def post(action, **values):
-        return client.post("/actions/"+action, json=values)
+        return client.post("/actions/" + action, json=values)
+
     custom = """- id: check-four
   category: Reasoning
   prompt: Return four
@@ -170,15 +171,21 @@ def test_configuration_and_incident_actions(client, monkeypatch):
 """
     assert post("suite", name="Math", content=custom).status_code == 200
     assert post("suite", name="Math", content=custom).status_code == 200
-    assert post("suite", content=custom+"\n"+custom).status_code == 422
+    assert post("suite", content=custom + "\n" + custom).status_code == 422
     suites = client.get("/state").json()["suite"]
     assert {s["version"] for s in suites if s["name"] == "Math"} == {1, 2}
     assert post("register", provider="Claude").status_code == 422
-    assert post("register", provider="Claude", key="provider-key", price=10).status_code == 200
+    assert (
+        post("register", provider="Claude", key="provider-key", price=10).status_code
+        == 200
+    )
     assert "provider-key" not in client.get("/state").text
     monkeypatch.setattr("api.allowed", lambda url: url)
     assert post("hook", url="https://receiver.example").status_code == 422
-    assert post("hook", url="https://receiver.example", key="hook-key"*5).status_code == 200
+    assert (
+        post("hook", url="https://receiver.example", key="hook-key" * 5).status_code
+        == 200
+    )
     assert "receiver.example" not in client.get("/state").text
     assert post("hook", url="").status_code == 200
     assert not client.get("/state").json()["hook"][0]["enabled"]
