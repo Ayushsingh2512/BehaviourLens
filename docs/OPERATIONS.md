@@ -6,14 +6,14 @@
 2. Open Baselines. Select Core behaviors v1 and collect a baseline. The default reference measures 28 prompts in two separately collected batches of 20 calls per prompt. Review the estimated cost before collecting a live reference.
 3. When the baseline is HEALTHY, return to Baselines and save a monitoring interval. Set it to zero to pause. A schedule keeps its selected reference and suite until explicitly resaved.
 4. Apply the json intervention. Wait for the schedule or use Run now. Investigations retains the candidate timestamp even if the confirmation completes between polls.
-5. In Incidents, open the evidence. Check the effect direction and q values in both rounds. Expand the observation batches and compare probe IDs. Resolve the incident after triage. Apply recovery and run another check.
+5. In Incidents, open the evidence. Check the effect direction, corrected probabilities, and block counts in both rounds. Expand the observation batches and compare probe IDs. Resolve the incident after triage. Apply recovery and run another check.
 6. Repeat with outage and latency to exercise operational degradation. Create a new probe version to exercise incompatible configuration handling.
 
 ## Operation and recovery
 
 Run the API, worker and Beat against one database and broker. Only one Beat instance should dispatch schedules. Each task uses a conditional lease and thread ID. A crashed worker can resume after lease expiry. A reserved batch with no committed observations represents an ambiguous upstream dispatch. It fails closed after bounded retries to avoid repeating paid requests. Collect a new run after investigating the failure. A completed batch can be replayed without contacting the provider.
 
-Protect the database, backup files, broker and internal network. Store the encryption key separately from database backups. Restore them together. Test recovery in an isolated project. Never change the key without re-encrypting credentials first. Avoid concurrent deployments during migrations. Back up before downgrading since the first revision drops both tables on downgrade.
+Protect the database, backup files, broker and internal network. Store the encryption key separately from database backups. Restore them together. Test recovery in an isolated project. Never change the key without re-encrypting credentials first. Avoid concurrent deployments during migrations. Back up before downgrading. Revision 003 requires restoring archived payloads before the archive table can be removed.
 
 ## API access
 
