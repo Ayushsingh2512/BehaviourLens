@@ -64,6 +64,8 @@ The deployment is intended for trusted local operators. Read the [threat model](
 
 See the [validation report](docs/VALIDATION_REPORT.md) for measured accuracy, failures and coverage. See [statistical validation](docs/STATISTICAL_VALIDATION.md) for the versioned detector, reproducible split benchmark and operating limits. See [provider compatibility](docs/PROVIDER_VALIDATION.md) for live-model assumptions.
 
+See the [engineering decision book](docs/SYSTEM_DESIGN_DECISIONS.md), [design diagrams](docs/HIGH_LEVEL_DESIGN.md), [interview guide](docs/INTERVIEW_GUIDE.md), and [final engineering report](docs/FINAL_ENGINEERING_REPORT.md).
+
 MIT licensed.
 
 ## Simulator screenshots
