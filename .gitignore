@@ -12,6 +12,8 @@ celerybeat*
 web/next-env.d.ts
 .verification-*
 .embedding-*
-.coverage
+.coverage*
 /*.log
 /load-results.json
+/web/debug.log
+/load-steady.json
