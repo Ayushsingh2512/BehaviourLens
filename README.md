@@ -62,7 +62,7 @@ The default semantic evaluator uses lexical overlap. For local embedding-based s
 
 The deployment is intended for trusted local operators. Read the [threat model](docs/THREAT_MODEL.md) before connecting providers. See [design](docs/SYSTEM_DESIGN.md), [methodology](docs/EVALUATION_METHODOLOGY.md), [measured results](docs/results.json), [progress and limitations](docs/ROADMAP.md), and [original requirements](docs/SPECIFICATION.md).
 
-See [statistical validation](docs/STATISTICAL_VALIDATION.md) for the versioned detector, reproducible split benchmark and operating limits. See [provider compatibility](docs/PROVIDER_VALIDATION.md) for live-model assumptions.
+See the [validation report](docs/VALIDATION_REPORT.md) for measured accuracy, failures and coverage. See [statistical validation](docs/STATISTICAL_VALIDATION.md) for the versioned detector, reproducible split benchmark and operating limits. See [provider compatibility](docs/PROVIDER_VALIDATION.md) for live-model assumptions.
 
 MIT licensed.
 
