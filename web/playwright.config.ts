@@ -25,6 +25,7 @@ export default defineConfig({
         (existsSync(localShell) ? localShell : undefined),
     },
     baseURL: webAddress,
+    video: process.env.BL_DEMO_VIDEO === "1" ? { mode: "on", size: { width: 1280, height: 720 } } : "off",
   },
   webServer: [
     {
