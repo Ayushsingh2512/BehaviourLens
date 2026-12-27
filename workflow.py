@@ -44,6 +44,8 @@ def enqueue(s, endpoint, suite, base=None):
     cfg["adaptive_sampling"] = os.getenv("BL_ADAPTIVE_SAMPLING", "0") == "1"
     if os.getenv("BL_SENSITIVE_PROFILE", "0") == "1":
         cfg["sensitive_profile"] = True
+    else:
+        cfg.pop("sensitive_profile", None)
     cfg["step"] += 1
     endpoint.data = cfg
     fingerprint = digest(
@@ -430,7 +432,12 @@ def investigate(rid):
         run = s.get(Record, rid)
         if run.data["done"]:
             return
-        save(run, status="RUNNING", attempts=run.data.get("attempts", 0) + 1)
+        save(
+            run,
+            status="RUNNING",
+            attempts=run.data.get("attempts", 0) + 1,
+            started_at=run.data.get("started_at", time.time()),
+        )
     try:
         pg = url.startswith("postgres")
         ctx = (
