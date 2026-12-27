@@ -1,0 +1,11 @@
+# Security architecture
+
+The browser sends a project token. API role and project checks precede the tenant transaction. PostgreSQL uses policies on records, quota, batches and archives. RLS filters unscoped ORM queries and rejects incompatible project writes. The controller sets transaction-local role and tenant state. The internal worker still uses a privileged connection for cross-project scheduling and checkpointing. Isolation assumes the worker, application process and database owner are trusted. The app cannot protect against direct owner compromise.
+
+Fernet protects credentials stored in row payloads and alerts. The deployment operator owns key generation and distribution. Live secrets do not belong in screenshots, reports or repository configuration. Use managed key storage and planned rotation for production. Public outputs omit encrypted secrets as well as their plaintext.
+
+Custom network endpoints must use approved HTTPS hosts. Resolution rejects non-public addresses, pins the chosen address for the outgoing connection, preserves hostname verification and disables redirects and proxy inheritance. The locally managed Ollama address is a trusted administrator configuration. Use network egress controls to limit the effect of a compromised service.
+
+Webhook HMAC binds timestamp, event ID and raw body. Receivers must check expiration and deduplicate IDs. API workload admission is process-local. Project monetary and call limits are transactional reservations across workers, with only estimated pricing guarantees.
+
+No external penetration test was performed. See [threat model](THREAT_MODEL.md), [provider validation](PROVIDER_VALIDATION.md), [database](DATABASE_DESIGN.md) and [final engineering report](FINAL_ENGINEERING_REPORT.md).
