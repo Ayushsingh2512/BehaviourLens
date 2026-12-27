@@ -8,8 +8,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - uses: actions/setup-node@v4
         with: {node-version: 24}
-      - run: uv sync --locked && uv run alembic upgrade head && uv run pytest && uv run ruff check && uv run mypy detector.py
+      - run: uv sync --locked && uv run alembic upgrade head && uv run pytest && uv run ruff check && uv run mypy --check-untyped-defs $(find . -maxdepth 1 -name "*.py" ! -name "test_*.py") migrations
       - run: npm ci && npm run build && npx playwright install --with-deps chromium && npx playwright test
         working-directory: web
+      - run: uv run --with coverage==7.18.1 coverage run --branch --source=api,db,detector,jobs,operations,probes,providers,reliability,workflow -m pytest -q && uv run --with coverage==7.18.1 coverage report --fail-under=85
       - run: python init_env.py && docker compose build api web && docker compose up -d --no-build worker beat && docker compose run --rm --no-deps api python smoke.py
 
