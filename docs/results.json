@@ -1,0 +1,308 @@
+[
+  {
+    "split": "calibration",
+    "seed": 77,
+    "trials": 5,
+    "methods": {
+      "threshold": {
+        "n": 45,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.04,
+        "inconclusive": 0.0,
+        "monitor": 5796,
+        "confirmation": 0,
+        "usd": 0
+      },
+      "statistical": {
+        "n": 45,
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1": 0.9090909090909091,
+        "fpr": 0.25,
+        "delay": 0.48,
+        "inconclusive": 0.0,
+        "monitor": 7182,
+        "confirmation": 0,
+        "usd": 0
+      },
+      "adaptive": {
+        "n": 45,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.48,
+        "inconclusive": 0.0,
+        "monitor": 7182,
+        "confirmation": 1530,
+        "usd": 0
+      }
+    },
+    "categories": {
+      "stable": {
+        "n": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "delay": null,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 0,
+        "usd": 0
+      },
+      "refusal": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.0,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 540,
+        "usd": 0
+      },
+      "json": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.0,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 90,
+        "usd": 0
+      },
+      "reasoning": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.0,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 90,
+        "usd": 0
+      },
+      "semantic": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.0,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 90,
+        "usd": 0
+      },
+      "gradual": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 2.4,
+        "inconclusive": 0.0,
+        "monitor": 2142,
+        "confirmation": 90,
+        "usd": 0
+      },
+      "latency": {
+        "n": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "delay": null,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 630,
+        "usd": 0
+      },
+      "outage": {
+        "n": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "delay": null,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 0,
+        "usd": 0
+      },
+      "recovery": {
+        "n": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "delay": null,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 0,
+        "usd": 0
+      }
+    }
+  },
+  {
+    "split": "held-out",
+    "seed": 10309,
+    "trials": 5,
+    "methods": {
+      "threshold": {
+        "n": 45,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.12,
+        "inconclusive": 0.0,
+        "monitor": 6048,
+        "confirmation": 0,
+        "usd": 0
+      },
+      "statistical": {
+        "n": 45,
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1": 0.9090909090909091,
+        "fpr": 0.25,
+        "delay": 0.44,
+        "inconclusive": 0.0,
+        "monitor": 7056,
+        "confirmation": 0,
+        "usd": 0
+      },
+      "adaptive": {
+        "n": 45,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.52,
+        "inconclusive": 0.0,
+        "monitor": 7308,
+        "confirmation": 1548,
+        "usd": 0
+      }
+    },
+    "categories": {
+      "stable": {
+        "n": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "delay": null,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 0,
+        "usd": 0
+      },
+      "refusal": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.0,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 540,
+        "usd": 0
+      },
+      "json": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.0,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 90,
+        "usd": 0
+      },
+      "reasoning": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.0,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 90,
+        "usd": 0
+      },
+      "semantic": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 0.0,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 90,
+        "usd": 0
+      },
+      "gradual": {
+        "n": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "delay": 2.6,
+        "inconclusive": 0.0,
+        "monitor": 2268,
+        "confirmation": 108,
+        "usd": 0
+      },
+      "latency": {
+        "n": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "delay": null,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 630,
+        "usd": 0
+      },
+      "outage": {
+        "n": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "delay": null,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 0,
+        "usd": 0
+      },
+      "recovery": {
+        "n": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "delay": null,
+        "inconclusive": 0.0,
+        "monitor": 630,
+        "confirmation": 0,
+        "usd": 0
+      }
+    }
+  }
+]
