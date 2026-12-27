@@ -30,6 +30,8 @@ test("offline incident lifecycle", async ({ page }, info) => {
   await click("View evidence");
   await expect(page.getByText(/Independent confirmation/)).toBeVisible();
   await expect(page.getByText("Observation batches")).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "Bonferroni p" }).first()).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "Reference / current blocks" }).first()).toBeVisible();
   await page.screenshot({path:info.outputPath("evidence.png"),fullPage:true});
   await nav("Overview");
   await expect(page.getByText("Behavioral fingerprint")).toBeVisible();
