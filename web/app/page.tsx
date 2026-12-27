@@ -145,23 +145,25 @@ function Stat({
   );
 }
 function Evidence({ data }: { data: Row }) {
+  const blockEvidence = data?.policy === "family-block-v1";
   return (
     <>
       <p>
-        {data?.tests?.length || 0} comparisons · {data?.missing || 0} missing
-        responses
+        {data?.tests && `${data.tests.length} comparisons · `}
+        {data?.missing || 0} missing responses
+        {blockEvidence && ` · Comparison alpha ${data.alpha}`}
       </p>
       <Table
         cols={[
-          "Probe",
+          blockEvidence ? "Probe family" : "Probe",
           "Feature",
           "Reference",
           "Current",
           "Effect",
           "95% CI",
-          "BH q",
-          "Permutation p",
-          "JS divergence",
+          ...(blockEvidence
+            ? ["Bonferroni p", "Decision interval", "Reference / current blocks"]
+            : ["BH q", "Permutation p", "JS divergence"]),
         ]}
         rows={(data?.signals || []).map((t: Row) => [
           t.probe,
@@ -171,8 +173,9 @@ function Evidence({ data }: { data: Row }) {
           fmt(t.effect),
           t.ci?.map(fmt).join(" to "),
           t.q.toExponential(2),
-          t.permutation_p,
-          fmt(t.js),
+          ...(blockEvidence
+            ? [t.simultaneous_ci?.map(fmt).join(" to "), `${t.n_reference} / ${t.n_current}`]
+            : [t.permutation_p, fmt(t.js)]),
         ])}
       />
     </>
@@ -998,8 +1001,8 @@ export default function Dashboard() {
             <article>
               <h2>Offline evaluation</h2>
               <p>
-                Held-out simulator scenarios · two trials per scenario · no
-                external requests
+                Quick simulator check using the original detector · two trials
+                per scenario · no external requests
               </p>
               <Button disabled={busy} onClick={() => act("benchmark")}>
                 {busy ? "Evaluating…" : "Run benchmark"}
