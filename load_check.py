@@ -11,7 +11,7 @@ import httpx
 import numpy as np
 
 
-async def observe(base_url: str, seconds: int, workers: int):
+async def observe(base_url: str, seconds: int, workers: int, interval: float):
     token = os.environ["BL_TOKEN"]
     outcomes: Counter[str] = Counter()
     timings: list[float] = []
@@ -38,7 +38,7 @@ async def observe(base_url: str, seconds: int, workers: int):
                     outcomes["transport_error"] += 1
                 timings.append(1000 * (time.monotonic() - at))
                 index += 1
-                await asyncio.sleep(0.15)
+                await asyncio.sleep(interval)
 
         await asyncio.gather(*(loop(worker) for worker in range(workers)))
     elapsed = time.monotonic() - started
@@ -61,7 +61,8 @@ if __name__ == "__main__":
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--seconds", default=60, type=int)
     parser.add_argument("--workers", default=6, type=int)
+    parser.add_argument("--interval", default=0.15, type=float)
     args = parser.parse_args()
     print(
-        json.dumps(asyncio.run(observe(args.url, args.seconds, args.workers)), indent=2)
+        json.dumps(asyncio.run(observe(args.url, args.seconds, args.workers, args.interval)), indent=2)
     )

@@ -35,7 +35,9 @@ def main():
     post("schedule", endpoint=endpoint, suite=suite, base=baseline, interval=30)
     post("simulate", endpoint=endpoint, mode="json")
     with Session.begin() as s:
-        s.get(Record, endpoint).due = time.time() - 1
+        model = s.get(Record, endpoint)
+        assert model is not None
+        model.due = time.time() - 1
     tick.run()
     for _ in range(90):
         latest = state()["run"][0]
