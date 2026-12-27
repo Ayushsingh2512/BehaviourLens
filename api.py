@@ -47,7 +47,9 @@ async def lifespan(app):
 app = FastAPI(title="BehaviourLens", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=os.getenv(
+        "BL_ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
+    ).split(","),
     allow_methods=["GET", "POST"],
     allow_headers=["Authorization", "Content-Type"],
 )
@@ -74,7 +76,9 @@ async def limit(req: Request, call_next):
         rates[peer] += 1
         if rates[peer] > 180:
             return Response(status_code=429)
-    requests.labels(req.method if req.method in {"GET", "POST", "OPTIONS"} else "OTHER").inc()
+    requests.labels(
+        req.method if req.method in {"GET", "POST", "OPTIONS"} else "OTHER"
+    ).inc()
     return await call_next(req)
 
 
