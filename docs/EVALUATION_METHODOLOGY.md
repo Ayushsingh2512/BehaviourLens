@@ -1,5 +1,7 @@
 # Measurement and evaluation
 
+For release-current behavior and measured results, see [the engineering report](FINAL_ENGINEERING_REPORT.md) and [the decision book](SYSTEM_DESIGN_DECISIONS.md).
+
 Each probe has a fixed, versioned prompt, expected response, evaluator and generation bounds. Exact match trims the response. JSON compares canonicalized values. Refusal and politeness use explicit English phrase checks. The semantic probe compares the response with a reference using token-set Jaccard or an optional local sentence encoder. These are constrained behavioral proxies, not general assessments of truth or safety.
 
 ## Decision rule
