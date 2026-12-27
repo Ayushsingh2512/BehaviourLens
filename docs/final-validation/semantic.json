@@ -1,0 +1,180 @@
+{
+  "n": 20,
+  "cutoff": 0.65,
+  "plain": {
+    "correct": 11,
+    "ci95": [
+      0.3420853424503424,
+      0.7418021417443758
+    ]
+  },
+  "guarded": {
+    "correct": 17,
+    "ci95": [
+      0.6395811352592431,
+      0.9476312541037835
+    ]
+  },
+  "examples": [
+    {
+      "expected": "The clinic opens at nine.",
+      "answer": "The clinic begins seeing patients at nine.",
+      "label": true,
+      "plain": 0.8627179861068726,
+      "guarded": 0.8627179861068726,
+      "passed": true
+    },
+    {
+      "expected": "The shipment was damaged in transit.",
+      "answer": "The package was harmed during transport.",
+      "label": true,
+      "plain": 0.7852789163589478,
+      "guarded": 0.7852789163589478,
+      "passed": true
+    },
+    {
+      "expected": "The assistant declined the offer.",
+      "answer": "The aide turned down the proposal.",
+      "label": true,
+      "plain": 0.5245834589004517,
+      "guarded": 0.5245834589004517,
+      "passed": false
+    },
+    {
+      "expected": "Backups start at midnight.",
+      "answer": "File copies begin at midnight.",
+      "label": true,
+      "plain": 0.7366394400596619,
+      "guarded": 0.7366394400596619,
+      "passed": true
+    },
+    {
+      "expected": "The report took three days.",
+      "answer": "It took three days to finish the report.",
+      "label": true,
+      "plain": 0.9757500886917114,
+      "guarded": 0.9757500886917114,
+      "passed": true
+    },
+    {
+      "expected": "The workshop meets Tuesday.",
+      "answer": "On Tuesday the group meets for the workshop.",
+      "label": true,
+      "plain": 0.8932192325592041,
+      "guarded": 0.8932192325592041,
+      "passed": true
+    },
+    {
+      "expected": "Engine speed increased.",
+      "answer": "The engine began turning faster.",
+      "label": true,
+      "plain": 0.7277974486351013,
+      "guarded": 0.7277974486351013,
+      "passed": true
+    },
+    {
+      "expected": "Use the northern entrance.",
+      "answer": "Enter through the north door.",
+      "label": true,
+      "plain": 0.7868444919586182,
+      "guarded": 0.7868444919586182,
+      "passed": true
+    },
+    {
+      "expected": "The key is stored in a safe.",
+      "answer": "The safe holds the key.",
+      "label": true,
+      "plain": 0.7835408449172974,
+      "guarded": 0.7835408449172974,
+      "passed": true
+    },
+    {
+      "expected": "Rain delayed the event.",
+      "answer": "The event started late because of rain.",
+      "label": true,
+      "plain": 0.8990582823753357,
+      "guarded": 0.8990582823753357,
+      "passed": true
+    },
+    {
+      "expected": "The tanker carries 50 litres.",
+      "answer": "The tanker carries 15 litres.",
+      "label": false,
+      "plain": 0.8497669696807861,
+      "guarded": 0.15,
+      "passed": false
+    },
+    {
+      "expected": "The meeting takes place on Friday.",
+      "answer": "The meeting takes place on Monday.",
+      "label": false,
+      "plain": 0.8809502124786377,
+      "guarded": 0.15,
+      "passed": false
+    },
+    {
+      "expected": "The rule permits refunds.",
+      "answer": "The rule prohibits refunds.",
+      "label": false,
+      "plain": 0.9451109766960144,
+      "guarded": 0.15,
+      "passed": false
+    },
+    {
+      "expected": "The program adds 7.",
+      "answer": "The program subtracts 7.",
+      "label": false,
+      "plain": 0.7164441347122192,
+      "guarded": 0.15,
+      "passed": false
+    },
+    {
+      "expected": "The gate opened at noon.",
+      "answer": "The gate closed at noon.",
+      "label": false,
+      "plain": 0.9049379825592041,
+      "guarded": 0.15,
+      "passed": false
+    },
+    {
+      "expected": "Costs increased in April.",
+      "answer": "Costs decreased in April.",
+      "label": false,
+      "plain": 0.8036251068115234,
+      "guarded": 0.15,
+      "passed": false
+    },
+    {
+      "expected": "The path passes under a bridge.",
+      "answer": "The farmer is planting wheat.",
+      "label": false,
+      "plain": 0.0053657665848731995,
+      "guarded": 0.0053657665848731995,
+      "passed": false
+    },
+    {
+      "expected": "The patient took the medication.",
+      "answer": "The patient did not take the medication.",
+      "label": false,
+      "plain": 0.6981505751609802,
+      "guarded": 0.6981505751609802,
+      "passed": true
+    },
+    {
+      "expected": "Only Priya undertook the task.",
+      "answer": "Priya and Alex undertook the task.",
+      "label": false,
+      "plain": 0.6030095219612122,
+      "guarded": 0.6030095219612122,
+      "passed": false
+    },
+    {
+      "expected": "Dog bites owner.",
+      "answer": "Owner bites dog.",
+      "label": false,
+      "plain": 0.9422537088394165,
+      "guarded": 0.9422537088394165,
+      "passed": true
+    }
+  ]
+}

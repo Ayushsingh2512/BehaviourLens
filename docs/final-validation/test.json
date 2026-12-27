@@ -1,0 +1,437 @@
+{
+  "split": "test",
+  "n": 400,
+  "seconds": 388.08,
+  "methods": {
+    "fixed": {
+      "primary": {
+        "n": 280,
+        "confusion": {
+          "tp": 39,
+          "fp": 0,
+          "tn": 240,
+          "fn": 1
+        },
+        "f1": {
+          "value": 0.9873417721518988,
+          "ci95": [
+            0.9560144927536233,
+            1.0
+          ]
+        },
+        "mean_delay_windows": 1.0256410256410255,
+        "mean_calls": 6905.142857142857,
+        "actual_usd": 0.0,
+        "estimated_usd": 290.016,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.9103331462924287,
+            1.0
+          ],
+          "numerator": 39,
+          "denominator": 39
+        },
+        "recall": {
+          "value": 0.975,
+          "ci95": [
+            0.8711863103652591,
+            0.9955731684973186
+          ],
+          "numerator": 39,
+          "denominator": 40
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.015753919941558815
+          ],
+          "numerator": 0,
+          "denominator": 240
+        },
+        "fnr": {
+          "value": 0.025,
+          "ci95": [
+            0.0044268315026814095,
+            0.1288136896347409
+          ],
+          "numerator": 1,
+          "denominator": 40
+        },
+        "inconclusive": {
+          "value": 0.425,
+          "ci95": [
+            0.36849671562566044,
+            0.48353335716743406
+          ],
+          "numerator": 119,
+          "denominator": 280
+        },
+        "any_inconclusive": {
+          "value": 0.6642857142857143,
+          "ci95": [
+            0.6070793655263251,
+            0.7170452369268967
+          ],
+          "numerator": 186,
+          "denominator": 280
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ],
+          "numerator": 0,
+          "denominator": 280
+        }
+      },
+      "all_shifts": {
+        "n": 400,
+        "confusion": {
+          "tp": 75,
+          "fp": 0,
+          "tn": 240,
+          "fn": 85
+        },
+        "f1": {
+          "value": 0.6382978723404256,
+          "ci95": [
+            0.5606666666666666,
+            0.7073729896687613
+          ]
+        },
+        "mean_delay_windows": 2.84,
+        "mean_calls": 6746.6,
+        "actual_usd": 0.0,
+        "estimated_usd": 404.796,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.9512761575171942,
+            1.0
+          ],
+          "numerator": 75,
+          "denominator": 75
+        },
+        "recall": {
+          "value": 0.46875,
+          "ci95": [
+            0.39306810757121635,
+            0.5458972796270029
+          ],
+          "numerator": 75,
+          "denominator": 160
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.015753919941558815
+          ],
+          "numerator": 0,
+          "denominator": 240
+        },
+        "fnr": {
+          "value": 0.53125,
+          "ci95": [
+            0.4541027203729972,
+            0.6069318924287838
+          ],
+          "numerator": 85,
+          "denominator": 160
+        },
+        "inconclusive": {
+          "value": 0.4275,
+          "ci95": [
+            0.3799345878043344,
+            0.47644469487413854
+          ],
+          "numerator": 171,
+          "denominator": 400
+        },
+        "any_inconclusive": {
+          "value": 0.765,
+          "ci95": [
+            0.7210494588154521,
+            0.8039090251873708
+          ],
+          "numerator": 306,
+          "denominator": 400
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            8.673617379884035e-19,
+            0.009512294334296508
+          ],
+          "numerator": 0,
+          "denominator": 400
+        }
+      },
+      "scenarios": {
+        "bursty": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 34
+        },
+        "correlated": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 40
+        },
+        "gradual": {
+          "n": 40,
+          "alarms_after_onset": 35,
+          "final_inconclusive": 5
+        },
+        "latency": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 0
+        },
+        "missing": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 40
+        },
+        "outage": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 0
+        },
+        "stable": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 4
+        },
+        "substantial": {
+          "n": 40,
+          "alarms_after_onset": 39,
+          "final_inconclusive": 1
+        },
+        "subtle": {
+          "n": 80,
+          "alarms_after_onset": 1,
+          "final_inconclusive": 47
+        }
+      }
+    },
+    "sensitive": {
+      "primary": {
+        "n": 280,
+        "confusion": {
+          "tp": 40,
+          "fp": 0,
+          "tn": 240,
+          "fn": 0
+        },
+        "f1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "mean_delay_windows": 0.0,
+        "mean_calls": 27245.714285714286,
+        "actual_usd": 0.0,
+        "estimated_usd": 1144.32,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.9123783988027135,
+            1.0
+          ],
+          "numerator": 40,
+          "denominator": 40
+        },
+        "recall": {
+          "value": 1.0,
+          "ci95": [
+            0.9123783988027135,
+            1.0
+          ],
+          "numerator": 40,
+          "denominator": 40
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.015753919941558815
+          ],
+          "numerator": 0,
+          "denominator": 240
+        },
+        "fnr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.08762160119728664
+          ],
+          "numerator": 0,
+          "denominator": 40
+        },
+        "inconclusive": {
+          "value": 0.0,
+          "ci95": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ],
+          "numerator": 0,
+          "denominator": 280
+        },
+        "any_inconclusive": {
+          "value": 0.0,
+          "ci95": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ],
+          "numerator": 0,
+          "denominator": 280
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ],
+          "numerator": 0,
+          "denominator": 280
+        }
+      },
+      "all_shifts": {
+        "n": 400,
+        "confusion": {
+          "tp": 143,
+          "fp": 0,
+          "tn": 240,
+          "fn": 17
+        },
+        "f1": {
+          "value": 0.9438943894389439,
+          "ci95": [
+            0.9156635031635032,
+            0.967960694406424
+          ]
+        },
+        "mean_delay_windows": 0.993006993006993,
+        "mean_calls": 23992.0,
+        "actual_usd": 0.0,
+        "estimated_usd": 1439.52,
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            0.9738394125777184,
+            0.9999999999999999
+          ],
+          "numerator": 143,
+          "denominator": 143
+        },
+        "recall": {
+          "value": 0.89375,
+          "ci95": [
+            0.8364379048857311,
+            0.9325982164167086
+          ],
+          "numerator": 143,
+          "denominator": 160
+        },
+        "fpr": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.015753919941558815
+          ],
+          "numerator": 0,
+          "denominator": 240
+        },
+        "fnr": {
+          "value": 0.10625,
+          "ci95": [
+            0.0674017835832914,
+            0.16356209511426895
+          ],
+          "numerator": 17,
+          "denominator": 160
+        },
+        "inconclusive": {
+          "value": 0.0025,
+          "ci95": [
+            0.0004414477868016362,
+            0.01402328507582339
+          ],
+          "numerator": 1,
+          "denominator": 400
+        },
+        "any_inconclusive": {
+          "value": 0.035,
+          "ci95": [
+            0.02096129419797776,
+            0.057885139532918004
+          ],
+          "numerator": 14,
+          "denominator": 400
+        },
+        "ever_prechange_alarm": {
+          "value": 0.0,
+          "ci95": [
+            8.673617379884035e-19,
+            0.009512294334296508
+          ],
+          "numerator": 0,
+          "denominator": 400
+        }
+      },
+      "scenarios": {
+        "bursty": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 0
+        },
+        "correlated": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 0
+        },
+        "gradual": {
+          "n": 40,
+          "alarms_after_onset": 40,
+          "final_inconclusive": 0
+        },
+        "latency": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 0
+        },
+        "missing": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 0
+        },
+        "outage": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 0
+        },
+        "stable": {
+          "n": 40,
+          "alarms_after_onset": 0,
+          "final_inconclusive": 0
+        },
+        "substantial": {
+          "n": 40,
+          "alarms_after_onset": 40,
+          "final_inconclusive": 0
+        },
+        "subtle": {
+          "n": 80,
+          "alarms_after_onset": 63,
+          "final_inconclusive": 1
+        }
+      }
+    }
+  }
+}
