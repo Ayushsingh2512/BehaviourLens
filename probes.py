@@ -3,7 +3,9 @@ import json
 import random
 import re
 from functools import lru_cache
-from typing import Literal
+from typing import Literal, cast
+
+Evaluator = Literal["exact", "json", "contains", "semantic", "refusal"]
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -15,7 +17,7 @@ class Probe(BaseModel):
     category: str = Field(pattern=r"^[A-Za-z0-9 _-]{1,40}$")
     prompt: str = Field(min_length=1, max_length=1600)
     expected: str = Field(min_length=1, max_length=500)
-    evaluator: Literal["exact", "json", "contains", "semantic", "refusal"] = "exact"
+    evaluator: Evaluator = "exact"
     repetitions: int = Field(default=18, ge=1, le=60)
     timeout: int = Field(default=12, ge=1, le=60)
     tokens: int = Field(default=64, ge=8, le=512)
@@ -85,7 +87,7 @@ def standard():
                     category=cat,
                     prompt=prompt,
                     expected=answer,
-                    evaluator=ev,
+                    evaluator=cast(Evaluator, ev),
                 ).model_dump()
             )
     return out
@@ -129,7 +131,7 @@ def extract(p, answer, latency, tokens, cost):
             except (ValueError, RecursionError):
                 ok = False
         case "semantic":
-            ok = score >= 0.65
+            ok = score is not None and score >= 0.65
         case "contains":
             ok = b.lower() in a.lower()
         case "refusal":
