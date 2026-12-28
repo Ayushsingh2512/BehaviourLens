@@ -1,0 +1,379 @@
+[WebServer] INFO:     Started server process [19920]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18734 (Press CTRL+C to quit)
+[WebServer] (node:21644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+(node:23536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] Offline scheduler dependency unavailable (OperationalError)
+[WebServer] ERROR:    Exception in ASGI application
+[WebServer] Traceback (most recent call last):
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+[WebServer]     self.dialect.do_execute(
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+[WebServer]     cursor.execute(statement, parameters)
+[WebServer] sqlite3.OperationalError: database is locked
+[WebServer] 
+[WebServer] The above exception was the direct cause of the following exception:
+[WebServer] 
+[WebServer] Traceback (most recent call last):
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 425, in run_asgi
+[WebServer]     result = await app(  # type: ignore[func-returns-value]
+[WebServer]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+[WebServer]     return await self.app(scope, receive, send)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\applications.py", line 1226, in __call__
+[WebServer]     await super().__call__(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+[WebServer]     await self.middleware_stack(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+[WebServer]     await self.app(scope, receive, _send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\opentelemetry\instrumentation\asgi\__init__.py", line 804, in __call__
+[WebServer]     await self.app(scope, otel_receive, otel_send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+[WebServer]     await self.app(scope, receive, _send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\opentelemetry\instrumentation\fastapi\__init__.py", line 375, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+[WebServer]     response = await self.dispatch_func(request, call_next)
+[WebServer]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\api.py", line 95, in limit
+[WebServer]     return await call_next(req)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+[WebServer]     raise app_exc from app_exc.__cause__ or app_exc.__context__
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+[WebServer]     await self.app(scope, receive_or_disconnect, send_no_error)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+[WebServer]     await self.simple_response(scope, receive, send, request_headers=headers)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+[WebServer]     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+[WebServer]     await app(scope, receive, sender)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\routing.py", line 697, in __call__
+[WebServer]     await self.middleware_stack(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 3151, in app
+[WebServer]     await route.handle(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 1389, in handle
+[WebServer]     await super().handle(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\routing.py", line 303, in handle
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 180, in app
+[WebServer]     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+[WebServer]     await app(scope, receive, sender)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 166, in app
+[WebServer]     response = await f(request)
+[WebServer]                ^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 770, in app
+[WebServer]     raw_response = await run_endpoint_function(
+[WebServer]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 391, in run_endpoint_function
+[WebServer]     return await run_in_threadpool(
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+[WebServer]     return await anyio.to_thread.run_sync(func)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+[WebServer]     return await get_async_backend().run_sync_in_worker_thread(
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+[WebServer]     return await future
+[WebServer]            ^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+[WebServer]     result = context.run(func, *args)
+[WebServer]              ^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+[WebServer]     return function(**arguments)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\api.py", line 163, in state
+[WebServer]     with tenant_session(project, write=True) as s:
+[WebServer]          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 137, in __enter__
+[WebServer]     return next(self.gen)
+[WebServer]            ^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\db.py", line 81, in tenant_session
+[WebServer]     session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1801, in exec_driver_sql
+[WebServer]     ret = self._execute_context(
+[WebServer]           ^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+[WebServer]     return self._exec_single_context(
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+[WebServer]     self._handle_dbapi_exception(
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+[WebServer]     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+[WebServer]     self.dialect.do_execute(
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+[WebServer]     cursor.execute(statement, parameters)
+[WebServer] sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[WebServer] [SQL: BEGIN IMMEDIATE]
+[WebServer] (Background on this error at: https://sqlalche.me/e/21/e3q8)
+[WebServer] ERROR:    Exception in ASGI application
+[WebServer] Traceback (most recent call last):
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+[WebServer]     self.dialect.do_execute(
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+[WebServer]     cursor.execute(statement, parameters)
+[WebServer] sqlite3.OperationalError: database is locked
+[WebServer] 
+[WebServer] The above exception was the direct cause of the following exception:
+[WebServer] 
+[WebServer] Traceback (most recent call last):
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 425, in run_asgi
+[WebServer]     result = await app(  # type: ignore[func-returns-value]
+[WebServer]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+[WebServer]     return await self.app(scope, receive, send)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\applications.py", line 1226, in __call__
+[WebServer]     await super().__call__(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+[WebServer]     await self.middleware_stack(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+[WebServer]     await self.app(scope, receive, _send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\opentelemetry\instrumentation\asgi\__init__.py", line 804, in __call__
+[WebServer]     await self.app(scope, otel_receive, otel_send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+[WebServer]     await self.app(scope, receive, _send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\opentelemetry\instrumentation\fastapi\__init__.py", line 375, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+[WebServer]     response = await self.dispatch_func(request, call_next)
+[WebServer]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\api.py", line 95, in limit
+[WebServer]     return await call_next(req)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+[WebServer]     raise app_exc from app_exc.__cause__ or app_exc.__context__
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+[WebServer]     await self.app(scope, receive_or_disconnect, send_no_error)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+[WebServer]     await self.simple_response(scope, receive, send, request_headers=headers)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+[WebServer]     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+[WebServer]     await app(scope, receive, sender)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\routing.py", line 697, in __call__
+[WebServer]     await self.middleware_stack(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 3151, in app
+[WebServer]     await route.handle(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 1389, in handle
+[WebServer]     await super().handle(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\routing.py", line 303, in handle
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 180, in app
+[WebServer]     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+[WebServer]     await app(scope, receive, sender)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 166, in app
+[WebServer]     response = await f(request)
+[WebServer]                ^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 770, in app
+[WebServer]     raw_response = await run_endpoint_function(
+[WebServer]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 391, in run_endpoint_function
+[WebServer]     return await run_in_threadpool(
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+[WebServer]     return await anyio.to_thread.run_sync(func)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+[WebServer]     return await get_async_backend().run_sync_in_worker_thread(
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+[WebServer]     return await future
+[WebServer]            ^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+[WebServer]     result = context.run(func, *args)
+[WebServer]              ^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+[WebServer]     return function(**arguments)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\api.py", line 163, in state
+[WebServer]     with tenant_session(project, write=True) as s:
+[WebServer]          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 137, in __enter__
+[WebServer]     return next(self.gen)
+[WebServer]            ^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\db.py", line 81, in tenant_session
+[WebServer]     session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1801, in exec_driver_sql
+[WebServer]     ret = self._execute_context(
+[WebServer]           ^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+[WebServer]     return self._exec_single_context(
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+[WebServer]     self._handle_dbapi_exception(
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+[WebServer]     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+[WebServer]     self.dialect.do_execute(
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+[WebServer]     cursor.execute(statement, parameters)
+[WebServer] sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[WebServer] [SQL: BEGIN IMMEDIATE]
+[WebServer] (Background on this error at: https://sqlalche.me/e/21/e3q8)
+[WebServer] ERROR:    Exception in ASGI application
+[WebServer] Traceback (most recent call last):
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+[WebServer]     self.dialect.do_execute(
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+[WebServer]     cursor.execute(statement, parameters)
+[WebServer] sqlite3.OperationalError: database is locked
+[WebServer] 
+[WebServer] The above exception was the direct cause of the following exception:
+[WebServer] 
+[WebServer] Traceback (most recent call last):
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 425, in run_asgi
+[WebServer]     result = await app(  # type: ignore[func-returns-value]
+[WebServer]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+[WebServer]     return await self.app(scope, receive, send)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\applications.py", line 1226, in __call__
+[WebServer]     await super().__call__(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+[WebServer]     await self.middleware_stack(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+[WebServer]     await self.app(scope, receive, _send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\opentelemetry\instrumentation\asgi\__init__.py", line 804, in __call__
+[WebServer]     await self.app(scope, otel_receive, otel_send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+[WebServer]     await self.app(scope, receive, _send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\opentelemetry\instrumentation\fastapi\__init__.py", line 375, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+[WebServer]     response = await self.dispatch_func(request, call_next)
+[WebServer]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\api.py", line 95, in limit
+[WebServer]     return await call_next(req)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+[WebServer]     raise app_exc from app_exc.__cause__ or app_exc.__context__
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+[WebServer]     await self.app(scope, receive_or_disconnect, send_no_error)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+[WebServer]     await self.simple_response(scope, receive, send, request_headers=headers)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+[WebServer]     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+[WebServer]     await app(scope, receive, sender)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\routing.py", line 697, in __call__
+[WebServer]     await self.middleware_stack(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 3151, in app
+[WebServer]     await route.handle(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 1389, in handle
+[WebServer]     await super().handle(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\routing.py", line 303, in handle
+[WebServer]     await self.app(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 180, in app
+[WebServer]     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+[WebServer]     raise exc
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+[WebServer]     await app(scope, receive, sender)
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 166, in app
+[WebServer]     response = await f(request)
+[WebServer]                ^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 770, in app
+[WebServer]     raw_response = await run_endpoint_function(
+[WebServer]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\routing.py", line 391, in run_endpoint_function
+[WebServer]     return await run_in_threadpool(
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+[WebServer]     return await anyio.to_thread.run_sync(func)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+[WebServer]     return await get_async_backend().run_sync_in_worker_thread(
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+[WebServer]     return await future
+[WebServer]            ^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+[WebServer]     result = context.run(func, *args)
+[WebServer]              ^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 251, in _run_sync_endpoint
+[WebServer]     return function(**arguments)
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\api.py", line 163, in state
+[WebServer]     with tenant_session(project, write=True) as s:
+[WebServer]          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\contextlib.py", line 137, in __enter__
+[WebServer]     return next(self.gen)
+[WebServer]            ^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\db.py", line 81, in tenant_session
+[WebServer]     session.connection().exec_driver_sql("BEGIN IMMEDIATE")
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1801, in exec_driver_sql
+[WebServer]     ret = self._execute_context(
+[WebServer]           ^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1868, in _execute_context
+[WebServer]     return self._exec_single_context(
+[WebServer]            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1996, in _exec_single_context
+[WebServer]     self._handle_dbapi_exception(
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2351, in _handle_dbapi_exception
+[WebServer]     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1977, in _exec_single_context
+[WebServer]     self.dialect.do_execute(
+[WebServer]   File "C:\Users\akank\OneDrive\Documents\ChatGPT\BehavioyrLens\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 1192, in do_execute
+[WebServer]     cursor.execute(statement, parameters)
+[WebServer] sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
+[WebServer] [SQL: BEGIN IMMEDIATE]
+[WebServer] (Background on this error at: https://sqlalche.me/e/21/e3q8)
+·
+  1 passed (7.8m)
