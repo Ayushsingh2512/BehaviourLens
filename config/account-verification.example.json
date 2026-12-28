@@ -1,0 +1,11 @@
+{
+  "eligible_model": "exact model id from matrix",
+  "checked_at": 0,
+  "billing_disabled": false,
+  "evidence": "Record where the provider shows the account cannot charge beyond free quota. Do not paste a credential, account ID, or billing link with tokens.",
+  "verified_controls": [
+    "temperature",
+    "output_limit"
+  ],
+  "nonbillable_credit_balance": 0
+}
