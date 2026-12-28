@@ -11,6 +11,8 @@
 | Delivery | operations.py | Stable event identity and signed exact bytes. Status records attempts and retry delay. |
 | Evidence reads | api.py, archival.py | Resolve project and run before retrieving phase. Run detail returns original observations regardless of storage tier. |
 
+The campaign transport in live_eval/transport.py wraps only the measurement boundary. The offline recipe stays in the campaign record and runner. Its provider ledger persists cooldown, attempts and reserved tokens independently of graph checkpoints.
+
 ## Investigation transitions
 
 ```mermaid
