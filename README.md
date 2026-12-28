@@ -23,6 +23,29 @@ Run the first command only on a fresh checkout. It generates local credentials a
 
 A default reference sends 1,120 probe calls across two batches. The default on-demand request budget is 1,200 calls per run. Review pricing and reduce the suite before registering a live provider. Scheduled checks repeat until paused. See [operator instructions](docs/OPERATIONS.md).
 
+## Real LLM Validation
+
+BehaviourLens ran the production Ollama adapter and LangGraph against `qwen3:1.7b` on an 11th-generation Core i3 laptop. This single-probe smoke test verified the end-to-end path. Its scope is too narrow to estimate real-model detection accuracy.
+
+| Metric | Result |
+| --- | --- |
+| Successful inference calls | 99/100 |
+| Baseline instruction adherence | 39/39 successful responses |
+| Unchanged control | 20/20 instruction checks passed. Overall result was inconclusive due to latency variability. |
+| Injected refusal | Confirmed through a separate 20-call LangGraph confirmation batch |
+| Warm median latency | 734 ms |
+| Warm p95 latency | 2.19 seconds |
+| Successful cold start | 43.7 seconds |
+| API charges | $0 |
+
+[Smoke-test report and reproduction commands](docs/QWEN3_LAPTOP_SMOKE.md) · [Raw experiment evidence](docs/live-validation/qwen3-laptop-smoke.jsonl) · [Live validation report](docs/LIVE_MODEL_VALIDATION.md)
+
+In a separate subtle-drift experiment, instruction adherence fell from 20/20 in the unchanged control to 15/20 after the wrapper added a trailing period to a subset of responses. The corrected result was inconclusive, so the graph did not dispatch confirmation. [Subtle-drift results and limits](docs/LIVE_MODEL_VALIDATION.md#qwen3-subtle-punctuation-experiment)
+
+A preregistered follow-up on Qwen3 used the sensitivity profile with 40 blocks per panel. It confirmed a 25-point decrease on 80 monitoring calls and an 18.75-point decrease on 80 independent confirmation calls. The unchanged control raised an operational latency alert with no behavioral drift. Fixed and adaptive replays were inconclusive. Gemini Flash-Lite and the pinned OpenRouter Liquid free route also returned successful connection responses. [Actual inference and limitations](docs/LIVE_MODEL_VALIDATION.md)
+
+The published simulator benchmarks are historical synthetic evidence. Mocked provider integrations test adapter and workflow behavior. Actual Ollama inference is recorded separately. [Historical results and current test coverage](docs/VALIDATION_REPORT.md)
+
 ## Native development
 
 Use uv and Node 24. Run these in the repository root, generating .env once as above.
@@ -46,6 +69,8 @@ With DATABASE_URL and REDIS_URL unset the API uses local SQLite and a single in-
 
 ## Verification
 
+The latest backend run passed **45 tests** with **89.63% runtime coverage** and **81.85% combined coverage**, measured across statements and branches. Chromium verified the incident workflow and all 13 views. [Test and coverage reports](docs/VALIDATION_REPORT.md#current-verification)
+
 ```sh
 uv run pytest -q
 uv run ruff check .
@@ -65,6 +90,8 @@ The deployment is intended for trusted local operators. Read the [threat model](
 See the [validation report](docs/VALIDATION_REPORT.md) for measured accuracy, failures and coverage. See [statistical validation](docs/STATISTICAL_VALIDATION.md) for the versioned detector, reproducible split benchmark and operating limits. See [provider compatibility](docs/PROVIDER_VALIDATION.md) for live-model assumptions.
 
 See the [engineering decision book](docs/SYSTEM_DESIGN_DECISIONS.md), [design diagrams](docs/HIGH_LEVEL_DESIGN.md), [interview guide](docs/INTERVIEW_GUIDE.md), and [final engineering report](docs/FINAL_ENGINEERING_REPORT.md).
+
+The independent audit rated BehaviourLens a **functional prototype**. Native PostgreSQL migration, RLS, restart and backup/restore passed on the audit host. The production deployment gate remains open because the Compose build/start and distributed recovery drills were blocked. [Final audit and readiness gates](docs/VALIDATION_AUDIT_REPORT.md)
 
 For zero-spend provider experiments, see [live model validation](docs/LIVE_MODEL_VALIDATION.md) and the [campaign methodology](docs/LIVE_EXPERIMENT_METHODOLOGY.md). The existing simulator workflow does not require provider credentials.
 
