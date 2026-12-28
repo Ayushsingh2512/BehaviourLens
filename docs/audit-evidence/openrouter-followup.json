@@ -1,0 +1,48 @@
+{
+  "provider": "OpenRouter",
+  "model": "liquid/lfm-3-1.7b:free",
+  "catalog_verified": true,
+  "route": "liquid",
+  "digest": null,
+  "verified_at": 1798454642.8054261,
+  "observations": [
+    {
+      "id": "instructions-1",
+      "category": "Instructions",
+      "passed": 1,
+      "refusal": 0,
+      "semantic": null,
+      "latency": 1156.0,
+      "tokens": 69,
+      "cost": 0,
+      "lines": 1,
+      "polite": 0,
+      "input_tokens": 18,
+      "output_tokens": 51,
+      "reported_total_tokens": 69,
+      "reported_cost_usd": 0,
+      "returned_model": "liquid/lfm-3-1.7b:free",
+      "returned_route": "Liquid",
+      "requested_model": "liquid/lfm-3-1.7b:free",
+      "inference_latency": 1156.0
+    }
+  ],
+  "quota": {
+    "provider": "OpenRouter",
+    "cooldown_until": 1798454339.0266652,
+    "attempts": [
+      {
+        "outcome": "200",
+        "count": 1,
+        "reserved_tokens": 364,
+        "observed_tokens": 69
+      },
+      {
+        "outcome": "429",
+        "count": 1,
+        "reserved_tokens": 364,
+        "observed_tokens": null
+      }
+    ]
+  }
+}
