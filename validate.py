@@ -232,15 +232,16 @@ def metrics(rows, include_all=False, bootstrap=True):
         alarm = row["alarm_look"]
         return [
             int(positive and alarm is not None and alarm >= 3),
-            int(alarm is not None and (not positive or alarm < 3)),
+            int(not positive and alarm is not None),
             int(positive and (alarm is None or alarm < 3)),
             int(not positive and alarm is None),
+            int(positive and alarm is not None and alarm < 3),
         ]
 
-    values = np.array([cells(row) for row in cohort])
-    tp, fp, fn, tn = map(int, values.sum(axis=0))
+    values = np.array([cells(row) for row in cohort], dtype=int).reshape(-1, 5)
+    tp, fp, fn, tn, early = map(int, values.sum(axis=0))
     counts = {
-        "precision": (tp, tp + fp),
+        "precision": (tp, tp + fp + early),
         "recall": (tp, tp + fn),
         "fpr": (fp, fp + tn),
         "fnr": (fn, tp + fn),
@@ -263,9 +264,9 @@ def metrics(rows, include_all=False, bootstrap=True):
         )
         for k, (x, n) in counts.items()
     }
-    f1 = 2 * tp / max(1, 2 * tp + fp + fn)
+    f1 = 2 * tp / max(1, 2 * tp + fp + fn + early)
     ci = None
-    if bootstrap:
+    if bootstrap and len(values):
         rng = np.random.default_rng(18)
         samples = values[rng.integers(0, len(values), size=(1500, len(values)))].sum(
             axis=1
@@ -273,7 +274,9 @@ def metrics(rows, include_all=False, bootstrap=True):
         ratio = (
             2
             * samples[:, 0]
-            / np.maximum(1, 2 * samples[:, 0] + samples[:, 1] + samples[:, 2])
+            / np.maximum(
+                1, 2 * samples[:, 0] + samples[:, 1] + samples[:, 2] + samples[:, 4]
+            )
         )
         ci = np.quantile(ratio, [0.025, 0.975]).tolist()
     delay = [
@@ -284,6 +287,7 @@ def metrics(rows, include_all=False, bootstrap=True):
     return dict(
         n=len(cohort),
         confusion=dict(tp=tp, fp=fp, tn=tn, fn=fn),
+        early_positive_alerts=early,
         f1=dict(value=f1, ci95=ci),
         mean_delay_windows=float(np.mean(delay)) if delay else None,
         mean_calls=float(
@@ -293,7 +297,9 @@ def metrics(rows, include_all=False, bootstrap=True):
                     for r in cohort
                 ]
             )
-        ),
+        )
+        if cohort
+        else None,
         actual_usd=0.0,
         estimated_usd=sum(r["estimated_usd"] for r in cohort),
         **rates,
