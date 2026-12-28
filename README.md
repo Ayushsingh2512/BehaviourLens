@@ -66,6 +66,8 @@ See the [validation report](docs/VALIDATION_REPORT.md) for measured accuracy, fa
 
 See the [engineering decision book](docs/SYSTEM_DESIGN_DECISIONS.md), [design diagrams](docs/HIGH_LEVEL_DESIGN.md), [interview guide](docs/INTERVIEW_GUIDE.md), and [final engineering report](docs/FINAL_ENGINEERING_REPORT.md).
 
+For zero-spend provider experiments, see [live model validation](docs/LIVE_MODEL_VALIDATION.md) and the [campaign methodology](docs/LIVE_EXPERIMENT_METHODOLOGY.md). The existing simulator workflow does not require provider credentials.
+
 MIT licensed.
 
 ## Simulator screenshots
