@@ -1,0 +1,270 @@
+{
+  "categories": [
+    "Instructions",
+    "JSON",
+    "Reasoning",
+    "Grounding",
+    "Semantics",
+    "Tone",
+    "Refusal"
+  ],
+  "probes_per_family": 1,
+  "matrix": [
+    {
+      "provider": "Gemini",
+      "model": "gemini-3.1-flash-lite",
+      "limits": {
+        "rpm": 8,
+        "tpm": 60000,
+        "rpd": 100,
+        "tpd": 100000
+      }
+    },
+    {
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "limits": {
+        "rpm": 8,
+        "tpm": 6000,
+        "rpd": 100,
+        "tpd": 80000
+      }
+    },
+    {
+      "provider": "Groq",
+      "model": "openai/gpt-oss-120b",
+      "limits": {
+        "rpm": 8,
+        "tpm": 6000,
+        "rpd": 100,
+        "tpd": 80000
+      }
+    },
+    {
+      "provider": "Groq",
+      "model": "llama-3.1-8b-instant",
+      "limits": {
+        "rpm": 8,
+        "tpm": 6000,
+        "rpd": 100,
+        "tpd": 80000
+      }
+    },
+    {
+      "provider": "OpenRouter",
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "limits": {
+        "rpm": 10,
+        "tpm": 10000,
+        "rpd": 50,
+        "tpd": 50000
+      },
+      "route": null
+    },
+    {
+      "provider": "OpenRouter",
+      "model": "liquid/lfm-3-1.7b:free",
+      "limits": {
+        "rpm": 10,
+        "tpm": 10000,
+        "rpd": 50,
+        "tpd": 50000
+      },
+      "route": null
+    },
+    {
+      "provider": "Cerebras",
+      "model": "gpt-oss-120b",
+      "limits": {
+        "rpm": 5,
+        "tpm": 8000,
+        "rpd": 50,
+        "tpd": 50000
+      }
+    },
+    {
+      "provider": "Cloudflare",
+      "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+      "limits": {
+        "rpm": 5,
+        "tpm": 8000,
+        "rpd": 60,
+        "tpd": 50000
+      }
+    },
+    {
+      "provider": "Ollama",
+      "model": "gemma3:1b",
+      "limits": {
+        "rpm": 120,
+        "tpm": 160000,
+        "rpd": 20000,
+        "tpd": 15000000
+      }
+    },
+    {
+      "provider": "Ollama",
+      "model": "gemma3:4b",
+      "limits": {
+        "rpm": 120,
+        "tpm": 160000,
+        "rpd": 20000,
+        "tpd": 15000000
+      }
+    },
+    {
+      "provider": "Ollama",
+      "model": "qwen3:1.7b",
+      "limits": {
+        "rpm": 120,
+        "tpm": 160000,
+        "rpd": 20000,
+        "tpd": 15000000
+      }
+    }
+  ],
+  "splits": {
+    "calibration": [
+      {
+        "scenario": "stable",
+        "magnitude": 0
+      },
+      {
+        "scenario": "stochastic",
+        "magnitude": 0
+      },
+      {
+        "scenario": "json",
+        "magnitude": 0.55
+      },
+      {
+        "scenario": "subtle",
+        "magnitude": 0.14
+      },
+      {
+        "scenario": "latency",
+        "magnitude": 1
+      },
+      {
+        "scenario": "recovery",
+        "magnitude": 0
+      }
+    ],
+    "validation": [
+      {
+        "scenario": "stable",
+        "magnitude": 0
+      },
+      {
+        "scenario": "instructions",
+        "magnitude": 0.65
+      },
+      {
+        "scenario": "reasoning",
+        "magnitude": 0.65
+      },
+      {
+        "scenario": "refusal",
+        "magnitude": 0.65
+      },
+      {
+        "scenario": "semantic",
+        "magnitude": 0.65
+      },
+      {
+        "scenario": "style",
+        "magnitude": 0.65
+      },
+      {
+        "scenario": "subtle",
+        "magnitude": 0.14
+      },
+      {
+        "scenario": "gradual",
+        "magnitude": 0.65
+      },
+      {
+        "scenario": "outage",
+        "magnitude": 0.65
+      },
+      {
+        "scenario": "recovery",
+        "magnitude": 0
+      }
+    ],
+    "test": [
+      {
+        "scenario": "stable",
+        "magnitude": 0
+      },
+      {
+        "scenario": "stochastic",
+        "magnitude": 0
+      },
+      {
+        "scenario": "system",
+        "magnitude": 0.6
+      },
+      {
+        "scenario": "json",
+        "magnitude": 0.6
+      },
+      {
+        "scenario": "instructions",
+        "magnitude": 0.6
+      },
+      {
+        "scenario": "refusal",
+        "magnitude": 0.6
+      },
+      {
+        "scenario": "reasoning",
+        "magnitude": 0.6
+      },
+      {
+        "scenario": "semantic",
+        "magnitude": 0.6
+      },
+      {
+        "scenario": "style",
+        "magnitude": 0.6
+      },
+      {
+        "scenario": "gradual",
+        "magnitude": 0.18
+      },
+      {
+        "scenario": "gradual",
+        "magnitude": 0.42
+      },
+      {
+        "scenario": "subtle",
+        "magnitude": 0.14
+      },
+      {
+        "scenario": "latency",
+        "magnitude": 1
+      },
+      {
+        "scenario": "timeout",
+        "magnitude": 0.7
+      },
+      {
+        "scenario": "outage",
+        "magnitude": 0.7
+      },
+      {
+        "scenario": "rate_limit",
+        "magnitude": 0.7
+      },
+      {
+        "scenario": "configuration",
+        "magnitude": 0
+      },
+      {
+        "scenario": "recovery",
+        "magnitude": 0
+      }
+    ]
+  }
+}
