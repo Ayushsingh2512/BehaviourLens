@@ -183,6 +183,11 @@ def campaign(
         substitute,
         "live-v1",
     ]
+    ollama_settings = {
+        key: entry[key] for key in ("ollama_think", "ollama_num_ctx") if key in entry
+    }
+    if ollama_settings:
+        identity.append(ollama_settings)
     key = "live-" + digest(identity)[:32]
     with closing(
         sqlite3.connect(ledger.path + ".runner", timeout=0, isolation_level=None)
@@ -266,6 +271,11 @@ def advance(
                             "campaign": key,
                             "route": entry.get("route"),
                             "model_digest": qualification.get("digest"),
+                            **{
+                                k: entry[k]
+                                for k in ("ollama_think", "ollama_num_ctx")
+                                if k in entry
+                            },
                         },
                     ),
                     state,
