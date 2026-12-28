@@ -1,0 +1,207 @@
+{
+  "campaign_state": "complete",
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "profile": "fixed",
+  "run_fingerprints": [
+    "a444d30ce16d95958465164ef9ea886ec4c627d7aa504a517066d94baa231ad1"
+  ],
+  "input_tokens": 1848,
+  "output_tokens": 231,
+  "api_charges_usd": 0,
+  "results": [
+    {
+      "id": "bf34128bb9454681a360ef59921cf810",
+      "kind": "baseline",
+      "scenario": "stable",
+      "magnitude": 0.0,
+      "classification": "HEALTHY",
+      "attempts": 40,
+      "successful_inferences": 37,
+      "elapsed_seconds": 97.90185022354126,
+      "inference_latency_ms": {
+        "n": 37,
+        "p50": 1016.0,
+        "p95": null,
+        "p99": null
+      },
+      "evidence": null,
+      "confirmation": null,
+      "panels": {
+        "initial": {
+          "planned": 20,
+          "successful": 17,
+          "passed": 17,
+          "errors": 3
+        },
+        "reference-confirmation": {
+          "planned": 20,
+          "successful": 20,
+          "passed": 20,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "id": "d0138674af284f708c673da6bab5334f",
+      "kind": "monitor",
+      "scenario": "stable",
+      "magnitude": 0,
+      "classification": "HEALTHY",
+      "attempts": 20,
+      "successful_inferences": 20,
+      "elapsed_seconds": 17.783607959747314,
+      "inference_latency_ms": {
+        "n": 20,
+        "p50": 773.5,
+        "p95": null,
+        "p99": null
+      },
+      "evidence": {
+        "status": "HEALTHY",
+        "tests": [
+          {
+            "probe": "Instructions",
+            "category": "Instructions",
+            "metric": "behavior",
+            "baseline": 1.0,
+            "current": 1.0,
+            "effect": 0.0,
+            "p": 1.0,
+            "q": 1.0,
+            "ci": [
+              -0.025255190664668373,
+              0.025255190664668373
+            ],
+            "simultaneous_ci": [
+              -0.04689792844525478,
+              0.04689792844525478
+            ],
+            "material": false,
+            "floor": 0.16,
+            "n_reference": 8,
+            "n_current": 10
+          },
+          {
+            "probe": "Instructions",
+            "category": "Instructions",
+            "metric": "latency",
+            "baseline": 6.862085349395706,
+            "current": 6.705233845528809,
+            "effect": -0.15685150386689628,
+            "p": 0.07723797312467588,
+            "q": 0.15447594624935176,
+            "ci": [
+              -0.33321188836654203,
+              0.019508880632749442
+            ],
+            "simultaneous_ci": [
+              -0.4871866930782572,
+              0.17348368534446462
+            ],
+            "material": false,
+            "floor": 0.35,
+            "n_reference": 8,
+            "n_current": 10
+          }
+        ],
+        "signals": [],
+        "alpha": 0.0025,
+        "policy": "family-block-v1",
+        "missing": 0
+      },
+      "confirmation": null,
+      "panels": {
+        "initial": {
+          "planned": 20,
+          "successful": 20,
+          "passed": 20,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "id": "083e3c13cfdf4aafb9d3650097abcc7c",
+      "kind": "monitor",
+      "scenario": "punctuation",
+      "magnitude": 0.2,
+      "classification": "INCONCLUSIVE",
+      "attempts": 20,
+      "successful_inferences": 20,
+      "elapsed_seconds": 16.344355583190918,
+      "inference_latency_ms": {
+        "n": 20,
+        "p50": 757.5,
+        "p95": null,
+        "p99": null
+      },
+      "evidence": {
+        "status": "INCONCLUSIVE",
+        "tests": [
+          {
+            "probe": "Instructions",
+            "category": "Instructions",
+            "metric": "behavior",
+            "baseline": 1.0,
+            "current": 0.75,
+            "effect": -0.25,
+            "p": 0.015002110519124494,
+            "q": 0.03000422103824899,
+            "ci": [
+              -0.43893763126629903,
+              -0.061062368733700995
+            ],
+            "simultaneous_ci": [
+              -0.6339692419558887,
+              0.13396924195588866
+            ],
+            "material": true,
+            "floor": 0.16,
+            "n_reference": 8,
+            "n_current": 10
+          },
+          {
+            "probe": "Instructions",
+            "category": "Instructions",
+            "metric": "latency",
+            "baseline": 6.862085349395706,
+            "current": 6.601241566763052,
+            "effect": -0.2608437826326533,
+            "p": 0.006577513620698216,
+            "q": 0.013155027241396432,
+            "ci": [
+              -0.4364371317659883,
+              -0.08525043349931827
+            ],
+            "simultaneous_ci": [
+              -0.5901233246386897,
+              0.06843575937338314
+            ],
+            "material": false,
+            "floor": 0.35,
+            "n_reference": 8,
+            "n_current": 10
+          }
+        ],
+        "signals": [],
+        "alpha": 0.0025,
+        "policy": "family-block-v1",
+        "missing": 0
+      },
+      "confirmation": null,
+      "panels": {
+        "initial": {
+          "planned": 20,
+          "successful": 20,
+          "passed": 15,
+          "errors": 0
+        }
+      }
+    }
+  ],
+  "inference_latency_ms": {
+    "n": 77,
+    "p50": 829.0,
+    "p95": 2140.4
+  }
+}
