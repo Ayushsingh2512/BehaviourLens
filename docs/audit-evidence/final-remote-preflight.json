@@ -1,0 +1,185 @@
+{
+  "Gemini": {
+    "credential_present": true,
+    "dispatches": 0,
+    "catalog_size": 75,
+    "model": [
+      {
+        "id": "gemini-3.1-flash-lite",
+        "methods": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ]
+      }
+    ]
+  },
+  "OpenRouter": {
+    "credential_present": true,
+    "dispatches": 0,
+    "catalog_size": 460,
+    "free_tier": true,
+    "account_budget_remaining_usd": 100,
+    "routes": {
+      "google/gemma-4-26b-a4b-it:free": [
+        {
+          "tag": "google-ai-studio",
+          "provider": "Google AI Studio",
+          "name": "Google AI Studio | google/gemma-4-26b-a4b-it-20260403:free",
+          "zero_price": true,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        }
+      ],
+      "google/gemma-4-26b-a4b-it": [
+        {
+          "tag": "darkbloom/int4",
+          "provider": "Darkbloom",
+          "name": "Darkbloom | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "chutes/fp4",
+          "provider": "Chutes",
+          "name": "Chutes | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "inworld/us",
+          "provider": "Inworld",
+          "name": "Inworld | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "makora",
+          "provider": "Makora",
+          "name": "Makora | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "io-net/fp8",
+          "provider": "Io Net",
+          "name": "Io Net | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "deepinfra/fp8",
+          "provider": "DeepInfra",
+          "name": "DeepInfra | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "nextbit/fp4",
+          "provider": "NextBit",
+          "name": "NextBit | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "inferact-vllm/nvfp4",
+          "provider": "Inferact vLLM",
+          "name": "Inferact vLLM | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "coreweave/bf16",
+          "provider": "CoreWeave",
+          "name": "CoreWeave | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "cloudflare",
+          "provider": "Cloudflare",
+          "name": "Cloudflare | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "primeintellect/bf16",
+          "provider": "PrimeIntellect",
+          "name": "PrimeIntellect | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        },
+        {
+          "tag": "amazon-bedrock/us-east-2",
+          "provider": "Amazon Bedrock",
+          "name": "Amazon Bedrock | google/gemma-4-26b-a4b-it-20260403",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        }
+      ],
+      "liquid/lfm-3-1.7b:free": [
+        {
+          "tag": "liquid",
+          "provider": "Liquid",
+          "name": "Liquid | liquid/lfm-3-1.7b-20261106:free",
+          "zero_price": true,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        }
+      ],
+      "liquid/lfm-3-1.7b": [
+        {
+          "tag": "liquid",
+          "provider": "Liquid",
+          "name": "Liquid | liquid/lfm-3-1.7b-20261106",
+          "zero_price": false,
+          "controls": [
+            "max_tokens",
+            "temperature"
+          ]
+        }
+      ]
+    }
+  }
+}
