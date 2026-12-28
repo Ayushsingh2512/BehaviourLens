@@ -63,3 +63,6 @@ flowchart TB
 ```
 
 Compose has no multi-host failover or managed upgrades. A future deployment could use managed PostgreSQL, distinct process identities, distributed ingress quotas and external metrics, while keeping the same service boundaries. See [scalability](SCALABILITY_ANALYSIS.md) and [decisions](SYSTEM_DESIGN_DECISIONS.md).
+## Validation context
+
+The ordinary web/API path owns project actions and the worker owns durable investigations. The separate campaign CLI owns experimental interventions and billing eligibility and invokes the same graph. Process metrics use the operator credential while project dashboards use project-scoped APIs. [Requirements and verification](REQUIREMENTS_TRACEABILITY.md)
