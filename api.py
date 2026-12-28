@@ -26,6 +26,7 @@ from archival import read_rows
 from benchmark import evaluate
 from db import Batch, Quota, Record, engine, tenant_session
 from jobs import broker, tick
+from live_eval.report import summarize as summarize_live
 from probes import MODES, Probe, digest, standard
 from providers import URLS, allowed, cipher
 from workflow import enqueue, save
@@ -172,7 +173,7 @@ def state(project=Depends(auth)):
                     name=k,
                     credentials=k not in ("Simulator", "Ollama"),
                     protocol=k
-                    if k in ("Gemini", "Claude", "Ollama", "Simulator")
+                    if k in ("Gemini", "Claude", "Ollama", "Cloudflare", "Simulator")
                     else "OpenAI",
                 )
                 for k in URLS
@@ -201,6 +202,51 @@ def state(project=Depends(auth)):
                     for field in ["confirmation", "evidence"]:
                         if field in r:
                             r[field].pop("tests", None)
+        campaigns = (
+            s.query(Record)
+            .filter_by(project=project, kind="live_campaign")
+            .order_by(Record.created.desc())
+            .limit(50)
+        )
+        result["live_campaigns"] = [
+            {
+                **{
+                    name: campaign.data.get(name)
+                    for name in (
+                        "provider",
+                        "model",
+                        "route",
+                        "profile",
+                        "split",
+                        "state",
+                        "catalog_verified",
+                        "baseline_required_calls",
+                        "detail",
+                        "quota",
+                    )
+                },
+                "id": campaign.id,
+                "metrics": summarize_live(campaign.data.get("results", [])),
+                "baseline": campaign.data.get("baseline"),
+                "latest_run": next(
+                    (
+                        r["id"]
+                        for r in reversed(campaign.data.get("results", []))
+                        if r["kind"] == "monitor"
+                    ),
+                    None,
+                ),
+                "latest_latency": next(
+                    (
+                        r["inference_latency_ms"]
+                        for r in reversed(campaign.data.get("results", []))
+                        if r.get("inference_latency_ms", {}).get("n")
+                    ),
+                    None,
+                ),
+            }
+            for campaign in campaigns
+        ]
         return result
 
 
