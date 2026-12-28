@@ -336,3 +336,11 @@ Checkpoint interruption and bounded exhaustion exercise precise failure paths. C
 
 Validate authorized providers, sustained and failure-prone load, backups and restores, operational identity boundaries, audited dependencies and environment-specific telemetry.
 
+### 81. How is a model qualified for a zero-spend live experiment?
+
+Check the exact model in the provider catalog and verify the account’s free coverage and overage controls. Reserve request and token capacity before dispatch. A verified catalog entry alone cannot authorize a call. For local Ollama, bind the campaign fingerprint to the installed model digest. See [provider compatibility](PROVIDER_COMPATIBILITY.md).
+
+### 82. What does a controlled live intervention validate?
+
+It tests the production investigation graph against real responses and a known experimental change. The offline evaluator owns the labels and records where the harness injected a failure or altered a response. Use independent reference and confirmation panels and select the profile on validation before opening the held-out split. See [live methodology](LIVE_EXPERIMENT_METHODOLOGY.md).
+
