@@ -1,0 +1,7 @@
+{
+  "model": "qwen3:1.7b",
+  "passed": true,
+  "output_tokens": 3,
+  "elapsed_ms": 41463,
+  "input_tokens": 24
+}
