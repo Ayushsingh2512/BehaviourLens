@@ -35,6 +35,8 @@ erDiagram
   }
 ```
 
+Live campaigns use existing project-scoped records for progress and a separate SQLite file for provider reservations and cooldowns. The CLI must share one ledger across its campaigns. API routes expose compact summaries and preserve RLS. No migration was added for live campaign records.
+
 The archive foreign key is physical. Batch-to-run ownership, suite and reference IDs, and the incident's run link are application relationships. LangGraph owns its checkpoint tables outside the Alembic application schema. Public API transactions never query checkpoints. Back up records, archive and the checkpoint store together.
 
 The history cursor combines creation time and ID for deterministic pagination. The project-kind-created index narrows recent reads. The kind-due index supports job polling. Data fields that change frequently stay in a JSON payload. For heavier range queries, normalize schedule references and split distinct entities into typed tables with foreign keys.
