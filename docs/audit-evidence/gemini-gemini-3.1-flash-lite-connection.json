@@ -1,0 +1,42 @@
+[
+  {
+    "provider": "Gemini",
+    "model": "gemini-3.1-flash-lite",
+    "catalog_verified": true,
+    "route": null,
+    "digest": null,
+    "verified_at": 1798454275.707194,
+    "observation": {
+      "id": "instructions-1",
+      "category": "Instructions",
+      "passed": 1,
+      "refusal": 0,
+      "semantic": null,
+      "latency": 859.0,
+      "tokens": 10,
+      "cost": 0,
+      "lines": 1,
+      "polite": 0,
+      "input_tokens": 8,
+      "output_tokens": 2,
+      "reported_total_tokens": 10,
+      "reported_cost_usd": null,
+      "returned_model": "gemini-3.1-flash-lite",
+      "returned_route": null,
+      "requested_model": "gemini-3.1-flash-lite",
+      "inference_latency": 859.0
+    },
+    "quota": {
+      "provider": "Gemini",
+      "cooldown_until": 0.0,
+      "attempts": [
+        {
+          "outcome": "200",
+          "count": 1,
+          "reserved_tokens": 364,
+          "observed_tokens": 10
+        }
+      ]
+    }
+  }
+]
