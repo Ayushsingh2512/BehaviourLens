@@ -1,0 +1,628 @@
+{
+  "provider": "Ollama",
+  "model": "qwen3:1.7b",
+  "catalog_verified": true,
+  "route": null,
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "verified_at": 1798452712.9344158,
+  "ollama_think": false,
+  "ollama_num_ctx": 1024,
+  "profile": "fixed",
+  "split": "validation",
+  "state": "complete",
+  "attempt_history": [],
+  "index": 3,
+  "pending": null,
+  "baseline": "bf34128bb9454681a360ef59921cf810",
+  "baseline_required_calls": 40,
+  "suite_hash": "c7472a76959719f78c6277362faa22f3e010c47d21173baed87dee96246c3d2e",
+  "quota": {
+    "provider": "Ollama",
+    "cooldown_until": 0.0,
+    "attempts": [
+      {
+        "outcome": "200",
+        "count": 77,
+        "reserved_tokens": 28028,
+        "observed_tokens": 2079
+      },
+      {
+        "outcome": "error",
+        "count": 3,
+        "reserved_tokens": 1092,
+        "observed_tokens": null
+      }
+    ]
+  },
+  "metrics": {
+    "n": 2,
+    "confusion": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 1
+    },
+    "precision": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "recall": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1,
+      "ci95": [
+        0.0,
+        0.7934506856227626
+      ]
+    },
+    "false_positive_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1,
+      "ci95": [
+        0.0,
+        0.7934506856227626
+      ]
+    },
+    "false_negative_rate": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1,
+      "ci95": [
+        0.20654931437723745,
+        1.0
+      ]
+    },
+    "inconclusive_rate": {
+      "value": 0.5,
+      "numerator": 1,
+      "denominator": 2,
+      "ci95": [
+        0.09453120573423074,
+        0.9054687942657693
+      ]
+    },
+    "f1": 0.0,
+    "attempts": 40,
+    "calls_per_detection": null,
+    "input_tokens_observed": 960,
+    "output_tokens_observed": 120,
+    "reported_cost_usd": null
+  },
+  "breakdowns": {
+    "category=Instructions": {
+      "n": 1,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 0
+      },
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "recall": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_positive_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "false_negative_rate": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "ci95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "inconclusive_rate": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "ci95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "f1": 0.0,
+      "attempts": 20,
+      "calls_per_detection": null,
+      "input_tokens_observed": 480,
+      "output_tokens_observed": 60,
+      "reported_cost_usd": null
+    },
+    "category=all": {
+      "n": 1,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "false_positive_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_negative_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "inconclusive_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "f1": null,
+      "attempts": 20,
+      "calls_per_detection": null,
+      "input_tokens_observed": 480,
+      "output_tokens_observed": 60,
+      "reported_cost_usd": null
+    },
+    "data_origin=controlled_proxy": {
+      "n": 1,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 0
+      },
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "recall": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_positive_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "false_negative_rate": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "ci95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "inconclusive_rate": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "ci95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "f1": 0.0,
+      "attempts": 20,
+      "calls_per_detection": null,
+      "input_tokens_observed": 480,
+      "output_tokens_observed": 60,
+      "reported_cost_usd": null
+    },
+    "data_origin=live": {
+      "n": 1,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "false_positive_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_negative_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "inconclusive_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "f1": null,
+      "attempts": 20,
+      "calls_per_detection": null,
+      "input_tokens_observed": 480,
+      "output_tokens_observed": 60,
+      "reported_cost_usd": null
+    },
+    "magnitude=0": {
+      "n": 1,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "false_positive_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_negative_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "inconclusive_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "f1": null,
+      "attempts": 20,
+      "calls_per_detection": null,
+      "input_tokens_observed": 480,
+      "output_tokens_observed": 60,
+      "reported_cost_usd": null
+    },
+    "magnitude=0.0": {
+      "n": 0,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "recall": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "false_positive_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "false_negative_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "inconclusive_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "f1": null,
+      "attempts": 0,
+      "calls_per_detection": null,
+      "input_tokens_observed": 0,
+      "output_tokens_observed": 0,
+      "reported_cost_usd": null
+    },
+    "magnitude=0.2": {
+      "n": 1,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 0
+      },
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "recall": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_positive_rate": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "false_negative_rate": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "ci95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "inconclusive_rate": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "ci95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "f1": 0.0,
+      "attempts": 20,
+      "calls_per_detection": null,
+      "input_tokens_observed": 480,
+      "output_tokens_observed": 60,
+      "reported_cost_usd": null
+    },
+    "model=qwen3:1.7b": {
+      "n": 2,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 1
+      },
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "recall": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_positive_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_negative_rate": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "ci95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "inconclusive_rate": {
+        "value": 0.5,
+        "numerator": 1,
+        "denominator": 2,
+        "ci95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ]
+      },
+      "f1": 0.0,
+      "attempts": 40,
+      "calls_per_detection": null,
+      "input_tokens_observed": 960,
+      "output_tokens_observed": 120,
+      "reported_cost_usd": null
+    },
+    "profile=fixed": {
+      "n": 2,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 1
+      },
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "recall": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_positive_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_negative_rate": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "ci95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "inconclusive_rate": {
+        "value": 0.5,
+        "numerator": 1,
+        "denominator": 2,
+        "ci95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ]
+      },
+      "f1": 0.0,
+      "attempts": 40,
+      "calls_per_detection": null,
+      "input_tokens_observed": 960,
+      "output_tokens_observed": 120,
+      "reported_cost_usd": null
+    },
+    "provider=Ollama": {
+      "n": 2,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 1
+      },
+      "precision": {
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "ci95": null
+      },
+      "recall": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_positive_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "ci95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "false_negative_rate": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "ci95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "inconclusive_rate": {
+        "value": 0.5,
+        "numerator": 1,
+        "denominator": 2,
+        "ci95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ]
+      },
+      "f1": 0.0,
+      "attempts": 40,
+      "calls_per_detection": null,
+      "input_tokens_observed": 960,
+      "output_tokens_observed": 120,
+      "reported_cost_usd": null
+    }
+  },
+  "incomplete_attempts": []
+}
