@@ -1,0 +1,68 @@
+[
+  {
+    "provider": "Gemini",
+    "model": "gemini-3.1-flash-lite",
+    "state": "blocked",
+    "detail": "Missing GEMINI_API_KEY"
+  },
+  {
+    "provider": "Groq",
+    "model": "openai/gpt-oss-20b",
+    "state": "blocked",
+    "detail": "Missing GROQ_API_KEY"
+  },
+  {
+    "provider": "Groq",
+    "model": "openai/gpt-oss-120b",
+    "state": "blocked",
+    "detail": "Missing GROQ_API_KEY"
+  },
+  {
+    "provider": "Groq",
+    "model": "llama-3.1-8b-instant",
+    "state": "blocked",
+    "detail": "Missing GROQ_API_KEY"
+  },
+  {
+    "provider": "OpenRouter",
+    "model": "google/gemma-4-26b-a4b-it:free",
+    "state": "blocked",
+    "detail": "Missing OPENROUTER_API_KEY"
+  },
+  {
+    "provider": "OpenRouter",
+    "model": "liquid/lfm-3-1.7b:free",
+    "state": "blocked",
+    "detail": "Missing OPENROUTER_API_KEY"
+  },
+  {
+    "provider": "Cerebras",
+    "model": "gpt-oss-120b",
+    "state": "blocked",
+    "detail": "Missing CEREBRAS_API_KEY"
+  },
+  {
+    "provider": "Cloudflare",
+    "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+    "state": "blocked",
+    "detail": "Missing CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID"
+  },
+  {
+    "provider": "Ollama",
+    "model": "gemma3:1b",
+    "state": "blocked",
+    "detail": "Catalog unavailable (ConnectError)"
+  },
+  {
+    "provider": "Ollama",
+    "model": "gemma3:4b",
+    "state": "blocked",
+    "detail": "Catalog unavailable (ConnectError)"
+  },
+  {
+    "provider": "Ollama",
+    "model": "qwen3:1.7b",
+    "state": "blocked",
+    "detail": "Catalog unavailable (ConnectError)"
+  }
+]
