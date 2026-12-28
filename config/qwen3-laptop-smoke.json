@@ -1,0 +1,19 @@
+{
+  "categories": ["Instructions"],
+  "probes_per_family": 1,
+  "matrix": [
+    {
+      "provider": "Ollama",
+      "model": "qwen3:1.7b",
+      "ollama_think": false,
+      "ollama_num_ctx": 1024,
+      "limits": {"rpm": 120, "tpm": 160000, "rpd": 20000, "tpd": 15000000}
+    }
+  ],
+  "splits": {
+    "calibration": [
+      {"scenario": "stable", "magnitude": 0},
+      {"scenario": "refusal", "magnitude": 1}
+    ]
+  }
+}
