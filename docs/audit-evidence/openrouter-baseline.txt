@@ -1,0 +1,13 @@
+[
+  {
+    "provider": "OpenRouter",
+    "model": "liquid/lfm-3-1.7b:free",
+    "catalog_verified": true,
+    "route": "liquid",
+    "digest": null,
+    "verified_at": 1798454965.483133,
+    "state": "paused",
+    "result_file": "docs\\audit-evidence\\openrouter-liquid_lfm-3-1.7b_free-fixed-calibration.json",
+    "completed_steps": 0
+  }
+]
