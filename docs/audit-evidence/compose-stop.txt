@@ -1,0 +1,4 @@
+ Container behaviourlens-independent-audit-redis-1 Stopping 
+ Container behaviourlens-independent-audit-db-1 Stopping 
+ Container behaviourlens-independent-audit-db-1 Stopped 
+ Container behaviourlens-independent-audit-redis-1 Stopped 
