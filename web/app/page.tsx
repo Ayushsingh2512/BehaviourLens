@@ -999,6 +999,26 @@ export default function Dashboard() {
             runTable(runs)
           ) : page === 10 ? (
             <article>
+              <h2>Live evaluations</h2>
+              <p>Campaigns verified against exact provider models appear when their quota-gated runner reaches this workspace.</p>
+              {!(d.live_campaigns || []).length && <p>No live campaign results have been recorded.</p>}
+              {!!d.live_campaigns?.length && (
+                <Table
+                  cols={["Provider and model", "Profile", "Split", "Status", "Precision / recall", "F1", "Attempts", "Observed tokens", "Inference p95", "Evidence"]}
+                  rows={d.live_campaigns.map((c: Row) => [
+                    `${c.provider} · ${c.model}`,
+                    c.profile,
+                    c.split,
+                    c.state,
+                    `${fmt(c.metrics.precision.value)} / ${fmt(c.metrics.recall.value)}`,
+                    fmt(c.metrics.f1),
+                    c.metrics.attempts,
+                    c.metrics.input_tokens_observed + c.metrics.output_tokens_observed,
+                    c.latest_latency?.p95 == null ? "—" : `${fmt(c.latest_latency.p95)} ms`,
+                    c.latest_run ? <button onClick={() => open(c.latest_run)}>Open run</button> : "—",
+                  ])}
+                />
+              )}
               <h2>Offline evaluation</h2>
               <p>
                 Quick simulator check using the original detector · two trials
