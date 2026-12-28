@@ -1,0 +1,14 @@
+Name             Stmts   Miss Branch BrPart   Cover
+---------------------------------------------------
+api.py             267     34     94     37  76.45%
+archival.py         25      2      6      2  87.10%
+db.py               58      2      4      1  95.16%
+detector.py         63      5     30      3  89.25%
+jobs.py             36      6     12      3  77.08%
+operations.py       91      5     14      2  93.33%
+probes.py           91      6     32      2  93.50%
+providers.py       170     20     70     14  85.00%
+reliability.py     107      3     28      3  95.56%
+workflow.py        239     17     96     17  89.25%
+---------------------------------------------------
+TOTAL             1147    100    386     84  86.56%
