@@ -216,3 +216,36 @@ def test_readiness_separates_dependency_failures(client, monkeypatch):
         reply = client.get("/ready")
         assert reply.status_code == 503
         assert reply.json()["detail"] == "Queue unavailable"
+
+
+def test_live_dashboard_summarizes_only_its_project(client):
+    from db import Record
+
+    with Session.begin() as session:
+        for project, model in (
+            ("default", "own-test-model"),
+            ("b", "foreign-test-model"),
+        ):
+            session.add(
+                Record(
+                    kind="live_campaign",
+                    project=project,
+                    data={
+                        "provider": "Ollama",
+                        "model": model,
+                        "state": "underpowered",
+                        "catalog_verified": True,
+                        "results": [],
+                        "attempt_history": [{"internal": "hidden"}],
+                    },
+                )
+            )
+    rows = client.get("/state").json()["live_campaigns"]
+    assert [r["model"] for r in rows] == ["own-test-model"]
+    assert rows[0]["state"] == "underpowered"
+    assert rows[0]["metrics"]["n"] == 0
+    assert "attempt_history" not in rows[0]
+    other = client.get("/state", headers={"Authorization": "Bearer other"}).json()[
+        "live_campaigns"
+    ]
+    assert [r["model"] for r in other] == ["foreign-test-model"]
