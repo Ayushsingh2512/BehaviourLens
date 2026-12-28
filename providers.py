@@ -87,10 +87,6 @@ campaign_transport: ContextVar[Callable[..., Any] | None] = ContextVar(
 )
 
 
-class CollectionPaused(RuntimeError):
-    """The guarded campaign can resume this collection after its quota resets."""
-
-
 def infer(client, config, key, p):
     kind = config["provider"]
     model = config["model"]
@@ -150,6 +146,10 @@ def infer(client, config, key, p):
         body.update(
             stream=False, options={"temperature": 0.2, "num_predict": p["tokens"]}
         )
+        if isinstance(config.get("ollama_think"), bool):
+            body["think"] = config["ollama_think"]
+        if "ollama_num_ctx" in config:
+            body["options"]["num_ctx"] = config["ollama_num_ctx"]
     start = time.monotonic()
     with client.stream(
         "POST",
