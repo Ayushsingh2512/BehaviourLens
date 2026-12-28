@@ -1,0 +1,31 @@
+{
+  "Gemini": {
+    "credential_present": true,
+    "inference_attempted": false,
+    "models_listed": 75,
+    "priority_listed": true,
+    "reason": "Model catalog cannot establish billing-disabled project and actual quota"
+  },
+  "OpenRouter": {
+    "credential_present": true,
+    "inference_attempted": false,
+    "models_listed": 460,
+    "key": {
+      "is_free_tier": true,
+      "limit": 100,
+      "limit_remaining": 100,
+      "usage_daily": 0
+    },
+    "priority": {
+      "google/gemma-4-26b-a4b-it:free": {
+        "zero_price_exact_id_listed": true,
+        "zero_price_routes_supporting_controls": 0
+      },
+      "liquid/lfm-3-1.7b:free": {
+        "zero_price_exact_id_listed": true,
+        "zero_price_routes_supporting_controls": 0
+      }
+    },
+    "reason": "Account-level zero-overage and paid add-on settings are not attested"
+  }
+}
