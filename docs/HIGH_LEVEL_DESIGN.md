@@ -35,6 +35,8 @@ flowchart LR
   Outbox --> DB
 ```
 
+The live evaluation CLI shares the graph and adapters. It qualifies exact providers and records quota reservations in a local ledger before each attempt. Campaign-scoped runs cannot dispatch through the ordinary scheduler. See [live methodology](LIVE_EXPERIMENT_METHODOLOGY.md).
+
 The same engine also runs against SQLite with an in-process scheduler for local development. This mode omits database role enforcement and Redis. The separate components share the same Python codebase and SQL user-managed lifecycle.
 
 ## Deployment architecture
