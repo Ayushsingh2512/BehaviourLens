@@ -163,7 +163,16 @@ def compare_groups(
 
 
 def quality(rows: Rows) -> str:
-    if not rows:
+    if not rows or any(
+        r.get("error")
+        in {
+            "quota_paused",
+            "nonzero_cost_reported",
+            "routing_mismatch",
+            "campaign_requires_runner",
+        }
+        for r in rows
+    ):
         return "INCONCLUSIVE"
     failures: dict[str, list[bool]] = defaultdict(list)
     for row in rows:
