@@ -6,6 +6,8 @@ RUN uv sync --locked --no-dev
 ENV PATH="/app/.venv/bin:$PATH"
 COPY *.py alembic.ini ./
 COPY migrations migrations
+COPY live_eval live_eval
+COPY config/live-matrix.json config/live-matrix.json
 USER 10001
 CMD ["uvicorn","api:app","--host","0.0.0.0"]
 
