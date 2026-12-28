@@ -1,0 +1,16 @@
+[
+  {
+    "module": "reliability",
+    "test": "test_runtime_welch_reference_with_imbalance_and_zero_variance",
+    "reference_passed": true,
+    "mutant_killed": true,
+    "observed": ""
+  },
+  {
+    "module": "validate",
+    "test": "test_early_positive_alarm_not_in_negative_episode_denominator",
+    "reference_passed": true,
+    "mutant_killed": true,
+    "observed": ""
+  }
+]
