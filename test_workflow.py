@@ -249,3 +249,113 @@ def test_live_dashboard_summarizes_only_its_project(client):
         "live_campaigns"
     ]
     assert [r["model"] for r in other] == ["foreign-test-model"]
+
+
+def test_public_and_operator_routes_and_invalid_requests(client, monkeypatch):
+    from collections import Counter
+
+    monkeypatch.setattr("api.rates", Counter())
+    monkeypatch.setattr("api.engine", Session.kw["bind"])
+    monkeypatch.setattr("api.broker", None)
+    public = {"Authorization": ""}
+    assert client.get("/health", headers=public).json() == {"ok": True}
+    assert client.get("/ready", headers=public).json() == {"ok": True}
+    assert client.get("/metrics", headers=public).status_code == 401
+    assert (
+        client.get("/metrics", headers={"Authorization": "Bearer other"}).status_code
+        == 403
+    )
+    assert client.get("/state", headers={"Authorization": "a" * 30}).status_code == 401
+    assert "lens_api_requests_total" in client.get("/metrics").text
+    assert client.get("/history/unknown").status_code == 404
+    assert client.get("/history/run?limit=101").status_code == 422
+    assert client.get("/runs/unknown").status_code == 404
+    bad_body = client.post(
+        "/actions/register", content=b"{", headers={"Content-Type": "application/json"}
+    )
+    assert bad_body.status_code == 422 and bad_body.json() == {
+        "detail": "Invalid request fields"
+    }
+    assert (
+        client.post("/actions/register", json={"name": "x" * 110000}).status_code == 413
+    )
+    client.get("/health")
+    import api
+
+    api.rates["testclient"] = 179
+    assert client.get("/health").status_code == 200
+    assert client.get("/health").status_code == 429
+
+
+def test_campaign_endpoint_cannot_queue_ordinary_jobs(client):
+    from db import Record
+
+    with Session.begin() as session:
+        session.add(
+            Record(
+                id="guarded-endpoint",
+                project="default",
+                kind="endpoint",
+                data={"campaign": "guarded", "provider": "Ollama"},
+            )
+        )
+    for action in ("baseline", "monitor", "schedule", "simulate"):
+        response = client.post(
+            f"/actions/{action}", json={"endpoint": "guarded-endpoint"}
+        )
+        assert response.status_code == 422
+        assert response.json()["detail"] == "Use the campaign runner for this endpoint"
+    assert client.get("/history/run").json()["items"] == []
+
+
+def test_existing_workspace_state_remains_readable_during_sqlite_write(
+    client, tmp_path
+):
+    disk = create_engine(
+        "sqlite:///" + str(tmp_path / "concurrency.db"),
+        connect_args={"timeout": 0.1},
+    )
+    Base.metadata.create_all(disk)
+    original = Session.kw["bind"]
+    Session.configure(bind=disk)
+    try:
+        initialized = client.get("/state")
+        assert initialized.status_code == 200
+        with disk.begin() as writer:
+            writer.exec_driver_sql("BEGIN IMMEDIATE")
+            reply = client.get("/state")
+            assert reply.status_code == 200
+            assert (
+                reply.json()["suite"][0]["id"] == initialized.json()["suite"][0]["id"]
+            )
+    finally:
+        Session.configure(bind=original)
+        disk.dispose()
+
+
+def test_independent_confirmation_can_reject_candidate(client, monkeypatch):
+    suite = client.get("/state").json()["suite"][0]["id"]
+    endpoint = client.post("/actions/register", json={}).json()["id"]
+    args = {"endpoint": endpoint, "suite": suite}
+    base = client.post("/actions/baseline", json=args).json()["id"]
+    investigate(base)
+    client.post("/actions/simulate", json={"endpoint": endpoint, "mode": "json"})
+    monitor = client.post("/actions/monitor", json={**args, "base": base}).json()["id"]
+    execute = workflow.execute
+    dispatched = []
+
+    def independent(cfg, secret, plan, phase, heartbeat):
+        dispatched.append(phase)
+        if phase == monitor + "confirmation":
+            cfg = {**cfg, "mode": "stable"}
+        return execute(cfg, secret, plan, phase, heartbeat)
+
+    monkeypatch.setattr(workflow, "execute", independent)
+    investigate(monitor)
+    investigate(monitor)
+    result = client.get(f"/runs/{monitor}").json()
+    assert dispatched == [monitor + "initial", monitor + "confirmation"]
+    assert result["status"] == "INCONCLUSIVE"
+    assert result["evidence"]["status"] == "CANDIDATE"
+    assert result["confirmation"]["signals"] == []
+    assert not client.get("/state").json()["incident"]
