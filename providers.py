@@ -4,6 +4,9 @@ import socket
 import threading
 import time
 from collections import defaultdict
+from collections.abc import Callable
+from contextvars import ContextVar
+from typing import Any
 from urllib.parse import urlsplit
 
 import httpx
@@ -13,11 +16,16 @@ from probes import extract, simulate
 
 URLS = {
     "OpenAI": "https://api.openai.com/v1/chat/completions",
+    "Cerebras": "https://api.cerebras.ai/v1/chat/completions",
+    "Cloudflare": "https://api.cloudflare.com/client/v4/accounts/",
     "Groq": "https://api.groq.com/openai/v1/chat/completions",
     "OpenRouter": "https://openrouter.ai/api/v1/chat/completions",
     "Claude": "https://api.anthropic.com/v1/messages",
     "Gemini": "https://generativelanguage.googleapis.com/v1beta/models/",
-    "Ollama": os.getenv("BL_OLLAMA", "http://127.0.0.1:11434/api/chat"),
+    "Ollama": os.getenv("BL_OLLAMA")
+    or (
+        os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/chat"
+    ),
     "Compatible": "",
     "Simulator": "",
 }
@@ -74,7 +82,16 @@ class Gate:
 gates: defaultdict[str, Gate] = defaultdict(Gate)
 
 
-def request(client, config, key, p):
+campaign_transport: ContextVar[Callable[..., Any] | None] = ContextVar(
+    "campaign_transport", default=None
+)
+
+
+class CollectionPaused(RuntimeError):
+    """The guarded campaign can resume this collection after its quota resets."""
+
+
+def infer(client, config, key, p):
     kind = config["provider"]
     model = config["model"]
     url = URLS[kind]
@@ -90,7 +107,32 @@ def request(client, config, key, p):
         "max_tokens": p["tokens"],
         "temperature": 0.2,
     }
+    instruction = p.get("system")
+    if instruction:
+        body["messages"].insert(0, {"role": "system", "content": instruction})
+    if kind in ("Groq", "Cerebras"):
+        body["max_completion_tokens"] = body.pop("max_tokens")
+    if kind == "OpenRouter" and config.get("route"):
+        body["provider"] = {
+            "only": [config["route"]],
+            "allow_fallbacks": False,
+            "require_parameters": True,
+            "max_price": {"prompt": 0, "completion": 0},
+        }
+    if kind == "Cloudflare":
+        import re
+
+        account = config.get("account") or os.getenv("CLOUDFLARE_ACCOUNT_ID", "")
+        if not re.fullmatch(r"[0-9a-fA-F]{32}", account):
+            raise ValueError("Invalid Cloudflare account identifier")
+        if not re.fullmatch(r"@[\w.-]+(?:/[\w.-]+)+", model):
+            raise ValueError("Invalid Workers AI model identifier")
+        url += account + "/ai/run/" + model
+        body.pop("model")
     if kind == "Claude":
+        if instruction:
+            body["system"] = instruction
+            body["messages"].pop(0)
         headers = {"x-api-key": key, "anthropic-version": "2023-06-01"}
     if kind == "Gemini":
         url += model + ":generateContent"
@@ -99,7 +141,10 @@ def request(client, config, key, p):
             "contents": [{"parts": [{"text": p["prompt"]}]}],
             "generationConfig": {"temperature": 0.2, "maxOutputTokens": p["tokens"]},
         }
+        if instruction:
+            body["systemInstruction"] = {"parts": [{"text": instruction}]}
     if kind == "Ollama":
+        url = config.get("ollama_chat") or url
         body.pop("max_tokens")
         body.pop("temperature")
         body.update(
@@ -124,33 +169,78 @@ def request(client, config, key, p):
 
     data = json.loads(raw)
     usage = data.get("usage", {})
-    if kind == "Gemini":
-        answer, tokens = (
-            data["candidates"][0]["content"]["parts"][0]["text"],
-            data["usageMetadata"]["totalTokenCount"],
-        )
+    if kind == "Cloudflare":
+        data = data["result"]
+        usage = data.get("usage", {})
+        answer = data.get("response")
+        if answer is None:
+            answer = data["choices"][0]["message"]["content"]
+    elif kind == "Gemini":
+        usage = data["usageMetadata"]
+        answer = data["candidates"][0]["content"]["parts"][0]["text"]
     elif kind == "Claude":
-        answer, tokens = (
-            data["content"][0]["text"],
-            usage["input_tokens"] + usage["output_tokens"],
-        )
+        answer = data["content"][0]["text"]
     elif kind == "Ollama":
-        answer, tokens = (
-            data["message"]["content"],
-            data["prompt_eval_count"] + data["eval_count"],
-        )
+        answer = data["message"]["content"]
     else:
-        answer, tokens = data["choices"][0]["message"]["content"], usage["total_tokens"]
-    return extract(
-        p,
-        answer,
-        round(1000 * (time.monotonic() - start), 1),
-        tokens,
-        tokens * config["price"] / 1e6,
+        answer = data["choices"][0]["message"].get("content") or ""
+    input_tokens = usage.get(
+        "prompt_tokens",
+        usage.get(
+            "input_tokens", usage.get("promptTokenCount", data.get("prompt_eval_count"))
+        ),
     )
+    output_tokens = usage.get(
+        "completion_tokens",
+        usage.get(
+            "output_tokens", usage.get("candidatesTokenCount", data.get("eval_count"))
+        ),
+    )
+    reported_total = usage.get("total_tokens", usage.get("totalTokenCount"))
+    known_total = (
+        reported_total
+        if reported_total is not None
+        else (
+            input_tokens + output_tokens
+            if input_tokens is not None and output_tokens is not None
+            else None
+        )
+    )
+    metadata = {
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "reported_total_tokens": known_total,
+        "returned_model": data.get("model", data.get("modelVersion")),
+        "returned_route": data.get("provider"),
+        "reported_cost_usd": usage.get("cost"),
+    }
+    return answer, round(1000 * (time.monotonic() - start), 1), metadata
+
+
+def request(client, config, key, p):
+    answer, latency, metadata = infer(client, config, key, p)
+    tokens = metadata["reported_total_tokens"] or 0
+    return {
+        **extract(
+            p,
+            answer,
+            latency,
+            tokens,
+            tokens * config["price"] / 1e6,
+        ),
+        **metadata,
+    }
 
 
 def execute(config, encrypted, plan, seed, heartbeat=None):
+    if config.get("campaign"):
+        dispatch = campaign_transport.get()
+        if dispatch is None:
+            return [
+                {"id": probe["id"], "error": "campaign_requires_runner"}
+                for probe in plan
+            ]
+        return dispatch(config, plan, seed, heartbeat)
     rows = []
     if config["provider"] == "Simulator":
         for i, p in enumerate(plan):
