@@ -1,0 +1,26 @@
+[
+  {
+    "provider": "OpenRouter",
+    "model": "liquid/lfm-3-1.7b:free",
+    "catalog_verified": true,
+    "route": "liquid",
+    "digest": null,
+    "verified_at": 1798454279.4268625,
+    "observation": {
+      "id": "instructions-1",
+      "error": "quota_paused"
+    },
+    "quota": {
+      "provider": "OpenRouter",
+      "cooldown_until": 1798454339.0266652,
+      "attempts": [
+        {
+          "outcome": "429",
+          "count": 1,
+          "reserved_tokens": 364,
+          "observed_tokens": null
+        }
+      ]
+    }
+  }
+]
