@@ -13,4 +13,6 @@
 | Archive interruption | Transaction rollback | Original or archived payload remains readable | Composite batch key and archive record |
 | Quota exhausted | Conditional reservation denied | No new provider dispatch. Run can be inconclusive | Daily project ledger and estimated usage |
 
+A live quota or route interruption becomes inconclusive. The CLI retains the failed attempt and ledger reservation, and checks persisted cooldown before attempting another window. It does not reroute to a paid model or reuse an ambiguous dispatch.
+
 A reserved but empty batch differs from an archived one. Archival only handles completed monitor runs and preserves an archive record. Do not replay retired work by clearing reservations. See [operations](OPERATIONS.md) and [security](SECURITY_ARCHITECTURE.md).
