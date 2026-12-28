@@ -1,0 +1,1 @@
+EDB PostgreSQL 17.12 Windows archive verified SHA256 a8cc32b7b87f849fe02f53a07a08f5f3fea1941bd607d347f1454e0502806a08
