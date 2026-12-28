@@ -54,6 +54,20 @@ test("offline incident lifecycle", async ({ page }, info) => {
   await expect(page.locator("label").filter({hasText:/Probe suite/}).locator("select").locator("option:checked")).toHaveText(/Custom suite · v/);
   await nav("Probe suites");
   await expect(page.locator("summary").filter({hasText:/Custom suite · v/}).first()).toBeVisible();
+
+  const views = [
+    "Overview", "Models", "Providers", "Fingerprint", "Probe suites", "Baselines",
+    "Drift analytics", "Investigations", "Incidents", "Run history", "Benchmarks",
+    "Costs & tokens", "Settings",
+  ];
+  for (const view of views) {
+    await nav(view);
+    await expect(page.getByRole("heading", { name: view, exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: view, exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole("heading", { name: "Incident notifications" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Audit log" })).toBeVisible();
+  await page.screenshot({path:info.outputPath("audit-settings.png"),fullPage:true});
 });
 
 
