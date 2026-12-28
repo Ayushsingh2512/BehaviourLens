@@ -44,7 +44,7 @@ def stats(values):
     return {str(p): float(np.percentile(values, p)) for p in (50, 95, 99)}
 
 
-async def experiment(address, token, seconds, pid):
+async def experiment(address, token, seconds, pid, readers=1, interval=0.53):
     outcomes: Counter[str] = Counter()
     latencies: list[float] = []
     accepted: list[float] = []
@@ -103,9 +103,9 @@ async def experiment(address, token, seconds, pid):
             while time.monotonic() - started < seconds:
                 await observe("/history/run?limit=10" if index % 4 else "/diagnostics")
                 index += 1
-                await asyncio.sleep(0.53)
+                await asyncio.sleep(interval)
 
-        await asyncio.gather(submit(), read_loop())
+        await asyncio.gather(submit(), *(read_loop() for _ in range(readers)))
         elapsed = time.monotonic() - started
         recording["resources_after"] = await asyncio.to_thread(resource_sample, pid)
         observed = []
@@ -126,6 +126,8 @@ async def experiment(address, token, seconds, pid):
     return {
         **recording,
         "seconds": elapsed,
+        "readers": readers,
+        "reader_interval_seconds": interval,
         "responses": dict(outcomes),
         "offered_per_second": len(latencies) / elapsed,
         "accepted_per_second": len(accepted) / elapsed,
@@ -141,7 +143,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--seconds", type=int, default=300)
     parser.add_argument("--port", type=int, default=18201)
+    parser.add_argument("--readers", type=int, default=1)
+    parser.add_argument("--interval", type=float, default=0.53)
     args = parser.parse_args()
+    if args.seconds <= 0 or args.readers <= 0 or args.interval <= 0:
+        parser.error("seconds, readers, and interval must be positive")
     with tempfile.TemporaryDirectory(
         prefix="lens-stress-", ignore_cleanup_errors=True
     ) as directory:
@@ -177,6 +183,7 @@ def main():
                 stdout=stream,
                 stderr=stream,
             )
+            server_pid = process.pid
             try:
                 for _ in range(360):
                     try:
@@ -201,7 +208,14 @@ def main():
                 print(
                     json.dumps(
                         asyncio.run(
-                            experiment(address, token, args.seconds, server_pid)
+                            experiment(
+                                address,
+                                token,
+                                args.seconds,
+                                server_pid,
+                                args.readers,
+                                args.interval,
+                            )
                         ),
                         indent=2,
                     )
