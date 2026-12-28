@@ -1,0 +1,19 @@
+{
+  "server_version": "17.12",
+  "platform": "x86_64-windows",
+  "execution_mode": "isolated native loopback cluster",
+  "exit_code": 0,
+  "fresh_revision": "003",
+  "upgrade_from_revision": "002",
+  "upgrade_preserved_sentinel": true,
+  "concurrent_first_reads_per_database": 12,
+  "core_suites_created_per_project": 1,
+  "database_tenant_isolation": {
+    "foreign_reads_denied": true,
+    "foreign_writes_denied": true,
+    "archive_reads_scoped": true
+  },
+  "backup_and_restore_retained_revision_and_sentinel": true,
+  "restored_database_passed_tenant_and_concurrency_checks_after_restart": true,
+  "cluster_stopped_after_audit": true
+}
