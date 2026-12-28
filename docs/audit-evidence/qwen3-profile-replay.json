@@ -1,0 +1,608 @@
+{
+  "fixed": {
+    "reference_blocks": 10,
+    "monitoring_blocks": 10,
+    "windows": [
+      {
+        "scenario": "stable",
+        "classification": "INCONCLUSIVE",
+        "screen": {
+          "status": "INCONCLUSIVE",
+          "tests": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "behavior",
+              "baseline": 1.0,
+              "current": 1.0,
+              "effect": 0.0,
+              "p": 1.0,
+              "q": 1.0,
+              "ci": [
+                -0.02348902248703256,
+                0.02348902248703256
+              ],
+              "simultaneous_ci": [
+                -0.04272582779500393,
+                0.04272582779500393
+              ],
+              "material": false,
+              "floor": 0.16,
+              "n_reference": 10,
+              "n_current": 10
+            },
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 7.206268513222744,
+              "current": 7.328481411035424,
+              "effect": 0.12221289781268041,
+              "p": 0.5108322053537387,
+              "q": 1.0,
+              "ci": [
+                -0.27579510941181296,
+                0.5202209050371738
+              ],
+              "simultaneous_ci": [
+                -0.6653059924764051,
+                0.9097317881017659
+              ],
+              "material": false,
+              "floor": 0.35,
+              "n_reference": 10,
+              "n_current": 10
+            }
+          ],
+          "signals": [],
+          "alpha": 0.0025,
+          "policy": "family-block-v1",
+          "missing": 0
+        },
+        "confirmation": null
+      },
+      {
+        "scenario": "punctuation",
+        "classification": "INCONCLUSIVE",
+        "screen": {
+          "status": "INCONCLUSIVE",
+          "tests": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "behavior",
+              "baseline": 1.0,
+              "current": 0.75,
+              "effect": -0.25,
+              "p": 0.05237029510186601,
+              "q": 0.10474059020373203,
+              "ci": [
+                -0.5031662172119391,
+                0.003166217211939104
+              ],
+              "simultaneous_ci": [
+                -0.7660413581239949,
+                0.2660413581239949
+              ],
+              "material": true,
+              "floor": 0.16,
+              "n_reference": 10,
+              "n_current": 10
+            },
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 7.206268513222744,
+              "current": 7.7865418716795585,
+              "effect": 0.5802733584568145,
+              "p": 0.010890829907939702,
+              "q": 0.021781659815879404,
+              "ci": [
+                0.15591365758883047,
+                1.0046330593247985
+              ],
+              "simultaneous_ci": [
+                -0.21569387630195425,
+                1.3762405932155832
+              ],
+              "material": true,
+              "floor": 0.35,
+              "n_reference": 10,
+              "n_current": 10
+            }
+          ],
+          "signals": [],
+          "alpha": 0.0025,
+          "policy": "family-block-v1",
+          "missing": 0
+        },
+        "confirmation": null
+      }
+    ]
+  },
+  "sensitivity": {
+    "reference_blocks": 40,
+    "monitoring_blocks": 40,
+    "windows": [
+      {
+        "scenario": "stable",
+        "classification": "OPERATIONAL_DEGRADATION",
+        "screen": {
+          "status": "CANDIDATE",
+          "tests": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "behavior",
+              "baseline": 1.0,
+              "current": 1.0,
+              "effect": 0.0,
+              "p": 1.0,
+              "q": 1.0,
+              "ci": [
+                -0.011129173446672858,
+                0.011129173446672858
+              ],
+              "simultaneous_ci": [
+                -0.018723300912075736,
+                0.018723300912075736
+              ],
+              "material": false,
+              "floor": 0.08,
+              "n_reference": 40,
+              "n_current": 40
+            },
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 6.775890450031345,
+              "current": 7.55515153411569,
+              "effect": 0.7792610840843448,
+              "p": 5.582203032697461e-15,
+              "q": 1.1164406065394922e-14,
+              "ci": [
+                0.6223817327662584,
+                0.9361404354024312
+              ],
+              "simultaneous_ci": [
+                0.5147041545969351,
+                1.0438180135717545
+              ],
+              "material": true,
+              "floor": 0.35,
+              "n_reference": 40,
+              "n_current": 40
+            }
+          ],
+          "signals": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 6.775890450031345,
+              "current": 7.55515153411569,
+              "effect": 0.7792610840843448,
+              "p": 5.582203032697461e-15,
+              "q": 1.1164406065394922e-14,
+              "ci": [
+                0.6223817327662584,
+                0.9361404354024312
+              ],
+              "simultaneous_ci": [
+                0.5147041545969351,
+                1.0438180135717545
+              ],
+              "material": true,
+              "floor": 0.35,
+              "n_reference": 40,
+              "n_current": 40
+            }
+          ],
+          "alpha": 0.0025,
+          "policy": "family-block-v1",
+          "missing": 0
+        },
+        "confirmation": {
+          "status": "CANDIDATE",
+          "tests": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "behavior",
+              "baseline": 1.0,
+              "current": 1.0,
+              "effect": 0.0,
+              "p": 1.0,
+              "q": 1.0,
+              "ci": [
+                -0.011129173446672858,
+                0.011129173446672858
+              ],
+              "simultaneous_ci": [
+                -0.012776300228377445,
+                0.012776300228377445
+              ],
+              "material": false,
+              "floor": 0.08,
+              "n_reference": 40,
+              "n_current": 40
+            },
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 6.644009298158961,
+              "current": 7.875395794180321,
+              "effect": 1.2313864960213596,
+              "p": 2.682682539407193e-21,
+              "q": 5.365365078814386e-21,
+              "ci": [
+                1.0568046550686259,
+                1.4059683369740934
+              ],
+              "simultaneous_ci": [
+                1.0307957841609436,
+                1.4319772078817756
+              ],
+              "material": true,
+              "floor": 0.35,
+              "n_reference": 40,
+              "n_current": 40
+            }
+          ],
+          "signals": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 6.644009298158961,
+              "current": 7.875395794180321,
+              "effect": 1.2313864960213596,
+              "p": 2.682682539407193e-21,
+              "q": 5.365365078814386e-21,
+              "ci": [
+                1.0568046550686259,
+                1.4059683369740934
+              ],
+              "simultaneous_ci": [
+                1.0307957841609436,
+                1.4319772078817756
+              ],
+              "material": true,
+              "floor": 0.35,
+              "n_reference": 40,
+              "n_current": 40
+            }
+          ],
+          "alpha": 0.05,
+          "policy": "family-block-v1",
+          "missing": 0
+        }
+      },
+      {
+        "scenario": "punctuation",
+        "classification": "CONFIRMED",
+        "screen": {
+          "status": "CANDIDATE",
+          "tests": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "behavior",
+              "baseline": 1.0,
+              "current": 0.75,
+              "effect": -0.25,
+              "p": 5.311214943397891e-06,
+              "q": 1.0622429886795782e-05,
+              "ci": [
+                -0.34609871495521916,
+                -0.15390128504478087
+              ],
+              "simultaneous_ci": [
+                -0.4152287700901113,
+                -0.0847712299098887
+              ],
+              "material": true,
+              "floor": 0.08,
+              "n_reference": 40,
+              "n_current": 40
+            },
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 6.775890450031345,
+              "current": 7.694444673184469,
+              "effect": 0.9185542231531238,
+              "p": 3.666659284501583e-17,
+              "q": 7.333318569003167e-17,
+              "ci": [
+                0.7502938799540428,
+                1.0868145663522049
+              ],
+              "simultaneous_ci": [
+                0.6353353534596334,
+                1.2017730928466142
+              ],
+              "material": true,
+              "floor": 0.35,
+              "n_reference": 40,
+              "n_current": 40
+            }
+          ],
+          "signals": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "behavior",
+              "baseline": 1.0,
+              "current": 0.75,
+              "effect": -0.25,
+              "p": 5.311214943397891e-06,
+              "q": 1.0622429886795782e-05,
+              "ci": [
+                -0.34609871495521916,
+                -0.15390128504478087
+              ],
+              "simultaneous_ci": [
+                -0.4152287700901113,
+                -0.0847712299098887
+              ],
+              "material": true,
+              "floor": 0.08,
+              "n_reference": 40,
+              "n_current": 40
+            },
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 6.775890450031345,
+              "current": 7.694444673184469,
+              "effect": 0.9185542231531238,
+              "p": 3.666659284501583e-17,
+              "q": 7.333318569003167e-17,
+              "ci": [
+                0.7502938799540428,
+                1.0868145663522049
+              ],
+              "simultaneous_ci": [
+                0.6353353534596334,
+                1.2017730928466142
+              ],
+              "material": true,
+              "floor": 0.35,
+              "n_reference": 40,
+              "n_current": 40
+            }
+          ],
+          "alpha": 0.0025,
+          "policy": "family-block-v1",
+          "missing": 0
+        },
+        "confirmation": {
+          "status": "CANDIDATE",
+          "tests": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "behavior",
+              "baseline": 1.0,
+              "current": 0.8125,
+              "effect": -0.1875,
+              "p": 8.61932538981506e-05,
+              "q": 0.0001723865077963012,
+              "ci": [
+                -0.2741826763845881,
+                -0.10081732361541189
+              ],
+              "simultaneous_ci": [
+                -0.2873931060158925,
+                -0.08760689398410747
+              ],
+              "material": true,
+              "floor": 0.08,
+              "n_reference": 40,
+              "n_current": 40
+            },
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 6.644009298158961,
+              "current": 7.524918693807868,
+              "effect": 0.8809093956489065,
+              "p": 4.2733508817420617e-19,
+              "q": 8.546701763484123e-19,
+              "ci": [
+                0.735163535897191,
+                1.0266552554006219
+              ],
+              "simultaneous_ci": [
+                0.7135560218216385,
+                1.0482627694761746
+              ],
+              "material": true,
+              "floor": 0.35,
+              "n_reference": 40,
+              "n_current": 40
+            }
+          ],
+          "signals": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "behavior",
+              "baseline": 1.0,
+              "current": 0.8125,
+              "effect": -0.1875,
+              "p": 8.61932538981506e-05,
+              "q": 0.0001723865077963012,
+              "ci": [
+                -0.2741826763845881,
+                -0.10081732361541189
+              ],
+              "simultaneous_ci": [
+                -0.2873931060158925,
+                -0.08760689398410747
+              ],
+              "material": true,
+              "floor": 0.08,
+              "n_reference": 40,
+              "n_current": 40
+            },
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 6.644009298158961,
+              "current": 7.524918693807868,
+              "effect": 0.8809093956489065,
+              "p": 4.2733508817420617e-19,
+              "q": 8.546701763484123e-19,
+              "ci": [
+                0.735163535897191,
+                1.0266552554006219
+              ],
+              "simultaneous_ci": [
+                0.7135560218216385,
+                1.0482627694761746
+              ],
+              "material": true,
+              "floor": 0.35,
+              "n_reference": 40,
+              "n_current": 40
+            }
+          ],
+          "alpha": 0.05,
+          "policy": "family-block-v1",
+          "missing": 0
+        }
+      }
+    ]
+  },
+  "adaptive": {
+    "reference_blocks": 10,
+    "monitoring_blocks": 10,
+    "windows": [
+      {
+        "scenario": "stable",
+        "classification": "INCONCLUSIVE",
+        "screen": {
+          "status": "INCONCLUSIVE",
+          "tests": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "behavior",
+              "baseline": 1.0,
+              "current": 1.0,
+              "effect": 0.0,
+              "p": 1.0,
+              "q": 1.0,
+              "ci": [
+                -0.02348902248703256,
+                0.02348902248703256
+              ],
+              "simultaneous_ci": [
+                -0.04272582779500393,
+                0.04272582779500393
+              ],
+              "material": false,
+              "floor": 0.16,
+              "n_reference": 10,
+              "n_current": 10
+            },
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 7.206268513222744,
+              "current": 7.328481411035424,
+              "effect": 0.12221289781268041,
+              "p": 0.5108322053537387,
+              "q": 1.0,
+              "ci": [
+                -0.27579510941181296,
+                0.5202209050371738
+              ],
+              "simultaneous_ci": [
+                -0.6653059924764051,
+                0.9097317881017659
+              ],
+              "material": false,
+              "floor": 0.35,
+              "n_reference": 10,
+              "n_current": 10
+            }
+          ],
+          "signals": [],
+          "alpha": 0.0025,
+          "policy": "family-block-v1",
+          "missing": 0
+        },
+        "confirmation": null
+      },
+      {
+        "scenario": "punctuation",
+        "classification": "INCONCLUSIVE",
+        "screen": {
+          "status": "INCONCLUSIVE",
+          "tests": [
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "behavior",
+              "baseline": 1.0,
+              "current": 0.75,
+              "effect": -0.25,
+              "p": 0.05237029510186601,
+              "q": 0.10474059020373203,
+              "ci": [
+                -0.5031662172119391,
+                0.003166217211939104
+              ],
+              "simultaneous_ci": [
+                -0.7660413581239949,
+                0.2660413581239949
+              ],
+              "material": true,
+              "floor": 0.16,
+              "n_reference": 10,
+              "n_current": 10
+            },
+            {
+              "probe": "Instructions",
+              "category": "Instructions",
+              "metric": "latency",
+              "baseline": 7.206268513222744,
+              "current": 7.7865418716795585,
+              "effect": 0.5802733584568145,
+              "p": 0.010890829907939702,
+              "q": 0.021781659815879404,
+              "ci": [
+                0.15591365758883047,
+                1.0046330593247985
+              ],
+              "simultaneous_ci": [
+                -0.21569387630195425,
+                1.3762405932155832
+              ],
+              "material": true,
+              "floor": 0.35,
+              "n_reference": 10,
+              "n_current": 10
+            }
+          ],
+          "signals": [],
+          "alpha": 0.0025,
+          "policy": "family-block-v1",
+          "missing": 0
+        },
+        "confirmation": null
+      }
+    ]
+  }
+}
