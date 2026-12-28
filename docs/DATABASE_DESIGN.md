@@ -44,3 +44,6 @@ The history cursor combines creation time and ID for deterministic pagination. T
 Revision 003 adds PostgreSQL policies and compressed observation archival. A migration role with permission to provision and grant the tenant role is required on PostgreSQL. SQLite provides no role isolation. The API sets the project with a bound SQL parameter and scopes the role to the transaction. Workers and migration credentials remain trusted. A distinct non-owner login per process remains a deployment hardening task.
 
 The default archive age is 30 days for completed monitoring runs. The archive sweep handles bounded batches while retaining the original run identity. Baseline and unfinished evidence stay hot. Archival reduces hot payload size but does not delete historical evidence or reduce the database to a fixed bound. Downgrading with archived rows is blocked until data is restored.
+# Tenant and concurrency audit
+
+The default suite ID is deterministic within a project. PostgreSQL guards concurrent initialization with the records primary key and `ON CONFLICT DO NOTHING`. This does not remove the requirements for scoped roles, archived evidence constraints and a separate privileged worker boundary. [Traceability](REQUIREMENTS_TRACEABILITY.md) · [Database recovery evidence](FAILURE_RECOVERY_REPORT.md)
