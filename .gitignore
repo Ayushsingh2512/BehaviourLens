@@ -16,4 +16,8 @@ web/next-env.d.ts
 /*.log
 /load-results.json
 /web/debug.log
+.live-eval/
+config/live.local.json
+/live-preflight.json
+/live-stress.json
 /load-steady.json
