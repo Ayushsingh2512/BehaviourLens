@@ -1,0 +1,102 @@
+[
+  {
+    "baseline": 1.0,
+    "effect": 0.25,
+    "rho": 0.0,
+    "screen_hypotheses": 2,
+    "screen_alpha": 0.00125,
+    "confirmation_alpha": 0.025,
+    "screen_blocks": {
+      "0.8": 31,
+      "0.9": 36
+    },
+    "joint_blocks": {
+      "0.8": 31,
+      "0.9": 37
+    },
+    "power_at_40": {
+      "screen": 0.9424293083869849,
+      "confirmation": 0.9969052264336922
+    }
+  },
+  {
+    "baseline": 0.95,
+    "effect": 0.25,
+    "rho": 0.0,
+    "screen_hypotheses": 2,
+    "screen_alpha": 0.00125,
+    "confirmation_alpha": 0.025,
+    "screen_blocks": {
+      "0.8": 38,
+      "0.9": 46
+    },
+    "joint_blocks": {
+      "0.8": 39,
+      "0.9": 47
+    },
+    "power_at_40": {
+      "screen": 0.8346087900625299,
+      "confirmation": 0.9805144112939357
+    }
+  },
+  {
+    "baseline": 0.95,
+    "effect": 0.2,
+    "rho": 0.0,
+    "screen_hypotheses": 2,
+    "screen_alpha": 0.00125,
+    "confirmation_alpha": 0.025,
+    "screen_blocks": {
+      "0.8": 53,
+      "0.9": 64
+    },
+    "joint_blocks": {
+      "0.8": 54,
+      "0.9": 65
+    },
+    "power_at_40": {
+      "screen": 0.6164484492902714,
+      "confirmation": 0.9142592482621312
+    }
+  },
+  {
+    "baseline": 0.95,
+    "effect": 0.25,
+    "rho": 0.25,
+    "screen_hypotheses": 2,
+    "screen_alpha": 0.00125,
+    "confirmation_alpha": 0.025,
+    "screen_blocks": {
+      "0.8": 47,
+      "0.9": 57
+    },
+    "joint_blocks": {
+      "0.8": 48,
+      "0.9": 58
+    },
+    "power_at_40": {
+      "screen": 0.701916056546289,
+      "confirmation": 0.9463200687520761
+    }
+  },
+  {
+    "baseline": 0.95,
+    "effect": 0.25,
+    "rho": 0.0,
+    "screen_hypotheses": 14,
+    "screen_alpha": 0.00017857142857142857,
+    "confirmation_alpha": 0.025,
+    "screen_blocks": {
+      "0.8": 49,
+      "0.9": 61
+    },
+    "joint_blocks": {
+      "0.8": 49,
+      "0.9": 61
+    },
+    "power_at_40": {
+      "screen": 0.6489132292217661,
+      "confirmation": 0.9805144112939357
+    }
+  }
+]
