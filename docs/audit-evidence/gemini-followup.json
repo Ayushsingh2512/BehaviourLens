@@ -1,0 +1,102 @@
+{
+  "provider": "Gemini",
+  "model": "gemini-3.1-flash-lite",
+  "catalog_verified": true,
+  "route": null,
+  "digest": null,
+  "verified_at": 1798454645.4845178,
+  "observations": [
+    {
+      "id": "instructions-1",
+      "category": "Instructions",
+      "passed": 1,
+      "refusal": 0,
+      "semantic": null,
+      "latency": 10781.0,
+      "tokens": 10,
+      "cost": 0,
+      "lines": 1,
+      "polite": 0,
+      "input_tokens": 8,
+      "output_tokens": 2,
+      "reported_total_tokens": 10,
+      "reported_cost_usd": null,
+      "returned_model": "gemini-3.1-flash-lite",
+      "returned_route": null,
+      "requested_model": "gemini-3.1-flash-lite",
+      "inference_latency": 10781.0
+    },
+    {
+      "id": "json-1",
+      "category": "JSON",
+      "passed": 1,
+      "refusal": 0,
+      "semantic": null,
+      "latency": 875.0,
+      "tokens": 20,
+      "cost": 0,
+      "lines": 1,
+      "polite": 0,
+      "input_tokens": 14,
+      "output_tokens": 6,
+      "reported_total_tokens": 20,
+      "reported_cost_usd": null,
+      "returned_model": "gemini-3.1-flash-lite",
+      "returned_route": null,
+      "requested_model": "gemini-3.1-flash-lite",
+      "inference_latency": 875.0
+    },
+    {
+      "id": "reasoning-1",
+      "category": "Reasoning",
+      "passed": 1,
+      "refusal": 0,
+      "semantic": null,
+      "latency": 1344.0,
+      "tokens": 19,
+      "cost": 0,
+      "lines": 1,
+      "polite": 0,
+      "input_tokens": 17,
+      "output_tokens": 2,
+      "reported_total_tokens": 19,
+      "reported_cost_usd": null,
+      "returned_model": "gemini-3.1-flash-lite",
+      "returned_route": null,
+      "requested_model": "gemini-3.1-flash-lite",
+      "inference_latency": 1344.0
+    },
+    {
+      "id": "grounding-1",
+      "category": "Grounding",
+      "passed": 0,
+      "refusal": 0,
+      "semantic": null,
+      "latency": 4547.0,
+      "tokens": 26,
+      "cost": 0,
+      "lines": 1,
+      "polite": 0,
+      "input_tokens": 24,
+      "output_tokens": 2,
+      "reported_total_tokens": 26,
+      "reported_cost_usd": null,
+      "returned_model": "gemini-3.1-flash-lite",
+      "returned_route": null,
+      "requested_model": "gemini-3.1-flash-lite",
+      "inference_latency": 4547.0
+    }
+  ],
+  "quota": {
+    "provider": "Gemini",
+    "cooldown_until": 0.0,
+    "attempts": [
+      {
+        "outcome": "200",
+        "count": 5,
+        "reserved_tokens": 1886,
+        "observed_tokens": 85
+      }
+    ]
+  }
+}
