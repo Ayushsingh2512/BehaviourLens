@@ -2,5 +2,8 @@
 !*.py
 !alembic.ini
 !migrations/**
+!live_eval/**
+!config/live-matrix.json
+**/__pycache__
 !pyproject.toml
 !uv.lock
