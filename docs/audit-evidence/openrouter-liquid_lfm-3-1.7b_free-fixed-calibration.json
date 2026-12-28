@@ -1,0 +1,171 @@
+{
+  "provider": "OpenRouter",
+  "model": "liquid/lfm-3-1.7b:free",
+  "catalog_verified": true,
+  "route": "liquid",
+  "digest": null,
+  "verified_at": 1798454965.483133,
+  "profile": "fixed",
+  "split": "calibration",
+  "state": "paused",
+  "attempt_history": [
+    {
+      "id": "6cb5701f58ee4bf5b3a253f7bc7f3978",
+      "scenario": "stable",
+      "category": "all",
+      "magnitude": 0.0,
+      "behavioral_positive": false,
+      "kind": "baseline",
+      "data_origin": "live",
+      "profile": "fixed",
+      "classification": "INCONCLUSIVE",
+      "attempts": 17,
+      "successful_inferences": 16,
+      "blocking": 3,
+      "fingerprint": "148d68b9fe40845f6fda2746860d44706f4f3466144b6f533cfba3df94554d81",
+      "detection_version": "family-block-v1",
+      "elapsed_seconds": 99.56736302375793,
+      "panels": {
+        "initial": {
+          "planned": 20,
+          "observed": 16,
+          "blocked": 3
+        }
+      },
+      "input_tokens": 288,
+      "output_tokens": 960,
+      "input_tokens_reported_rows": 16,
+      "output_tokens_reported_rows": 16,
+      "returned_models": [
+        "liquid/lfm-3-1.7b:free"
+      ],
+      "returned_routes": [
+        "Liquid"
+      ],
+      "reported_cost_usd": 0.0,
+      "evidence": null,
+      "confirmation": null,
+      "inference_latency_ms": {
+        "n": 16,
+        "p50": 898.5,
+        "p95": null,
+        "p99": null
+      }
+    }
+  ],
+  "index": 0,
+  "pending": null,
+  "baseline": null,
+  "baseline_required_calls": 40,
+  "suite_hash": "c7472a76959719f78c6277362faa22f3e010c47d21173baed87dee96246c3d2e",
+  "next_at": 1798455127.559592,
+  "quota": {
+    "provider": "OpenRouter",
+    "cooldown_until": 1798455126.5636432,
+    "attempts": [
+      {
+        "outcome": "200",
+        "count": 17,
+        "reserved_tokens": 6188,
+        "observed_tokens": 1317
+      },
+      {
+        "outcome": "429",
+        "count": 2,
+        "reserved_tokens": 728,
+        "observed_tokens": null
+      }
+    ]
+  },
+  "metrics": {
+    "n": 0,
+    "confusion": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "precision": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "recall": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "false_positive_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "false_negative_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "inconclusive_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "f1": null,
+    "attempts": 0,
+    "calls_per_detection": null,
+    "input_tokens_observed": 0,
+    "output_tokens_observed": 0,
+    "reported_cost_usd": null
+  },
+  "breakdowns": {},
+  "incomplete_attempts": [
+    {
+      "id": "6cb5701f58ee4bf5b3a253f7bc7f3978",
+      "scenario": "stable",
+      "category": "all",
+      "magnitude": 0.0,
+      "behavioral_positive": false,
+      "kind": "baseline",
+      "data_origin": "live",
+      "profile": "fixed",
+      "classification": "INCONCLUSIVE",
+      "attempts": 17,
+      "successful_inferences": 16,
+      "blocking": 3,
+      "fingerprint": "148d68b9fe40845f6fda2746860d44706f4f3466144b6f533cfba3df94554d81",
+      "detection_version": "family-block-v1",
+      "elapsed_seconds": 99.56736302375793,
+      "panels": {
+        "initial": {
+          "planned": 20,
+          "observed": 16,
+          "blocked": 3
+        }
+      },
+      "input_tokens": 288,
+      "output_tokens": 960,
+      "input_tokens_reported_rows": 16,
+      "output_tokens_reported_rows": 16,
+      "returned_models": [
+        "liquid/lfm-3-1.7b:free"
+      ],
+      "returned_routes": [
+        "Liquid"
+      ],
+      "reported_cost_usd": 0.0,
+      "evidence": null,
+      "confirmation": null,
+      "inference_latency_ms": {
+        "n": 16,
+        "p50": 898.5,
+        "p95": null,
+        "p99": null
+      }
+    }
+  ]
+}
