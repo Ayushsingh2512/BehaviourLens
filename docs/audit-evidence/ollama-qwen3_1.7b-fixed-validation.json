@@ -1,0 +1,159 @@
+{
+  "provider": "Ollama",
+  "model": "qwen3:1.7b",
+  "catalog_verified": true,
+  "route": null,
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "verified_at": 1798452263.2547503,
+  "ollama_think": false,
+  "ollama_num_ctx": 1024,
+  "profile": "fixed",
+  "split": "validation",
+  "state": "paused",
+  "attempt_history": [
+    {
+      "id": "5ac743796f61458b900597eb0340ff49",
+      "scenario": "stable",
+      "category": "all",
+      "magnitude": 0.0,
+      "behavioral_positive": false,
+      "kind": "baseline",
+      "data_origin": "live",
+      "profile": "fixed",
+      "classification": "INCONCLUSIVE",
+      "attempts": 5,
+      "successful_inferences": 0,
+      "blocking": 35,
+      "fingerprint": "826425acca134a7f915adaf004847fe06a7d05c19ad52df2e0458755f0ee533d",
+      "detection_version": "family-block-v1",
+      "elapsed_seconds": 66.30815100669861,
+      "panels": {
+        "initial": {
+          "planned": 40,
+          "observed": 0,
+          "blocked": 35
+        }
+      },
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "input_tokens_reported_rows": 0,
+      "output_tokens_reported_rows": 0,
+      "returned_models": [],
+      "returned_routes": [],
+      "reported_cost_usd": null,
+      "evidence": null,
+      "confirmation": null,
+      "inference_latency_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    }
+  ],
+  "index": 0,
+  "pending": null,
+  "baseline": null,
+  "baseline_required_calls": 80,
+  "suite_hash": "41e6a5d96a095ca26d3d729bdddb07c60b9a2b404f9c9d1036309bb1c6ce331e",
+  "next_at": 1798452450.4685266,
+  "quota": {
+    "provider": "Ollama",
+    "cooldown_until": 1798452450.4685266,
+    "attempts": [
+      {
+        "outcome": "error",
+        "count": 5,
+        "reserved_tokens": 1900,
+        "observed_tokens": null
+      }
+    ]
+  },
+  "metrics": {
+    "n": 0,
+    "confusion": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "precision": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "recall": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "false_positive_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "false_negative_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "inconclusive_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "ci95": null
+    },
+    "f1": null,
+    "attempts": 0,
+    "calls_per_detection": null,
+    "input_tokens_observed": 0,
+    "output_tokens_observed": 0,
+    "reported_cost_usd": null
+  },
+  "breakdowns": {},
+  "incomplete_attempts": [
+    {
+      "id": "5ac743796f61458b900597eb0340ff49",
+      "scenario": "stable",
+      "category": "all",
+      "magnitude": 0.0,
+      "behavioral_positive": false,
+      "kind": "baseline",
+      "data_origin": "live",
+      "profile": "fixed",
+      "classification": "INCONCLUSIVE",
+      "attempts": 5,
+      "successful_inferences": 0,
+      "blocking": 35,
+      "fingerprint": "826425acca134a7f915adaf004847fe06a7d05c19ad52df2e0458755f0ee533d",
+      "detection_version": "family-block-v1",
+      "elapsed_seconds": 66.30815100669861,
+      "panels": {
+        "initial": {
+          "planned": 40,
+          "observed": 0,
+          "blocked": 35
+        }
+      },
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "input_tokens_reported_rows": 0,
+      "output_tokens_reported_rows": 0,
+      "returned_models": [],
+      "returned_routes": [],
+      "reported_cost_usd": null,
+      "evidence": null,
+      "confirmation": null,
+      "inference_latency_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      }
+    }
+  ]
+}
