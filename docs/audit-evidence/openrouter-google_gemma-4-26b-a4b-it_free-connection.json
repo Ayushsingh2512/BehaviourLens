@@ -1,0 +1,26 @@
+[
+  {
+    "provider": "OpenRouter",
+    "model": "google/gemma-4-26b-a4b-it:free",
+    "catalog_verified": true,
+    "route": "google-ai-studio",
+    "digest": null,
+    "verified_at": 1798454278.3651505,
+    "observation": {
+      "id": "instructions-1",
+      "error": "http_429"
+    },
+    "quota": {
+      "provider": "OpenRouter",
+      "cooldown_until": 1798454339.0266652,
+      "attempts": [
+        {
+          "outcome": "429",
+          "count": 1,
+          "reserved_tokens": 364,
+          "observed_tokens": null
+        }
+      ]
+    }
+  }
+]
