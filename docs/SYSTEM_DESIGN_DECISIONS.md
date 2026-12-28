@@ -2,6 +2,10 @@
 
 This decision book describes the deployed repository configuration and its limits. Statistical measurements are reported separately from theoretical architecture comparisons. Implementation paths are relative to the repository root. Follow-up interview answers are in [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md).
 
+## Live validation addendum
+
+The campaign runner uses the production graph and provider adapters with a scoped transport bridge. A separate detector would make results difficult to interpret. A remote proxy service would enable remote workers, but would add secrets, routing policy and a source of skew. The in-process bridge keeps the same measurement contracts and lets the ledger authorize each attempt. The trade-off is that campaign runs require an explicit runner and one designated ledger. Account-level enforced no-overage remains outside the process. See [live methodology](LIVE_EXPERIMENT_METHODOLOGY.md) for implemented controls and tests.
+
 ## 01 · Deployment boundaries
 
 **Problem.** Probe calls and confirmations can outlive a request.
