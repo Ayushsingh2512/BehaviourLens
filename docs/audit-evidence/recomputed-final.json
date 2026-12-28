@@ -1,0 +1,6502 @@
+{
+  "calibration": {
+    "sha256": "a2aa12289445fed2ded7fe96bf79e356eab6e2e4644155ce39c1211b167f96b9",
+    "unique_episodes": 120,
+    "episode_rows": 360,
+    "methods": {
+      "fixed": {
+        "primary": {
+          "episodes": 84,
+          "confusion": {
+            "tp": 12,
+            "fp": 0,
+            "tn": 72,
+            "fn": 0
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 12,
+            "n": 12,
+            "value": 1.0,
+            "wilson95": [
+              0.7575059933447592,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 12,
+            "n": 12,
+            "value": 1.0,
+            "wilson95": [
+              0.7575059933447592,
+              1.0
+            ]
+          },
+          "f1": {
+            "value": 1.0,
+            "bootstrap95": [
+              1.0,
+              1.0
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 72,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.05065117259645781
+            ]
+          },
+          "fnr": {
+            "count": 0,
+            "n": 12,
+            "value": 0.0,
+            "wilson95": [
+              2.7755575615628914e-17,
+              0.24249400665524085
+            ]
+          },
+          "final_inconclusive": {
+            "count": 34,
+            "n": 84,
+            "value": 0.40476190476190477,
+            "wilson95": [
+              0.3061960226154048,
+              0.5116576399397685
+            ]
+          },
+          "any_inconclusive": {
+            "count": 56,
+            "n": 84,
+            "value": 0.6666666666666666,
+            "wilson95": [
+              0.5605282305356535,
+              0.7582278599927931
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 12,
+            "mean": 1.4166666666666667
+          },
+          "calls": 581680,
+          "calls_per_true_detection": 48473.333333333336,
+          "calls_per_confirmed_incident": 48473.333333333336,
+          "mean_calls": 6924.761904761905
+        },
+        "all_shifts": {
+          "episodes": 120,
+          "confusion": {
+            "tp": 23,
+            "fp": 0,
+            "tn": 72,
+            "fn": 25
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 23,
+            "n": 23,
+            "value": 1.0,
+            "wilson95": [
+              0.8568833815495731,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 23,
+            "n": 48,
+            "value": 0.4791666666666667,
+            "wilson95": [
+              0.34471316176951616,
+              0.616707676966572
+            ]
+          },
+          "f1": {
+            "value": 0.647887323943662,
+            "bootstrap95": [
+              0.5,
+              0.7671232876712328
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 72,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.05065117259645781
+            ]
+          },
+          "fnr": {
+            "count": 25,
+            "n": 48,
+            "value": 0.5208333333333334,
+            "wilson95": [
+              0.3832923230334281,
+              0.6552868382304838
+            ]
+          },
+          "final_inconclusive": {
+            "count": 41,
+            "n": 120,
+            "value": 0.3416666666666667,
+            "wilson95": [
+              0.26290438368564517,
+              0.4302516856802777
+            ]
+          },
+          "any_inconclusive": {
+            "count": 91,
+            "n": 120,
+            "value": 0.7583333333333333,
+            "wilson95": [
+              0.674498509525689,
+              0.8261415878246474
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 23,
+            "mean": 3.1739130434782608
+          },
+          "calls": 812720,
+          "calls_per_true_detection": 35335.65217391304,
+          "calls_per_confirmed_incident": 35335.65217391304,
+          "mean_calls": 6772.666666666667
+        },
+        "by_scenario": {
+          "bursty": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 10,
+              "n": 12,
+              "value": 0.8333333333333334,
+              "wilson95": [
+                0.5519691377470266,
+                0.9530348578161463
+              ]
+            },
+            "any_inconclusive": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 80640,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "correlated": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "any_inconclusive": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 80640,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "gradual": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 11,
+              "fp": 0,
+              "tn": 0,
+              "fn": 1
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 11,
+              "n": 11,
+              "value": 1.0,
+              "wilson95": [
+                0.7411670330319684,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 11,
+              "n": 12,
+              "value": 0.9166666666666666,
+              "wilson95": [
+                0.646120088858883,
+                0.9851349055950829
+              ]
+            },
+            "f1": {
+              "value": 0.9565217391304348,
+              "bootstrap95": [
+                0.8571428571428571,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 1,
+              "n": 12,
+              "value": 0.08333333333333333,
+              "wilson95": [
+                0.014865094404917095,
+                0.35387991114111694
+              ]
+            },
+            "final_inconclusive": {
+              "count": 1,
+              "n": 12,
+              "value": 0.08333333333333333,
+              "wilson95": [
+                0.014865094404917095,
+                0.35387991114111694
+              ]
+            },
+            "any_inconclusive": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 11,
+              "mean": 5.090909090909091
+            },
+            "calls": 69760,
+            "calls_per_true_detection": 6341.818181818182,
+            "calls_per_confirmed_incident": 6341.818181818182,
+            "mean_calls": 5813.333333333333
+          },
+          "latency": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 1,
+              "n": 12,
+              "value": 0.08333333333333333,
+              "wilson95": [
+                0.014865094404917095,
+                0.35387991114111694
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 134400,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 11200.0
+          },
+          "missing": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "any_inconclusive": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 80640,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "outage": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 3,
+              "n": 12,
+              "value": 0.25,
+              "wilson95": [
+                0.08894166839405471,
+                0.5323053349335657
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 80640,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "stable": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 8,
+              "n": 12,
+              "value": 0.6666666666666666,
+              "wilson95": [
+                0.39062208887279953,
+                0.8618799089087867
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 80640,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "substantial": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 12,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 8,
+              "n": 12,
+              "value": 0.6666666666666666,
+              "wilson95": [
+                0.39062208887279953,
+                0.8618799089087867
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 12,
+              "mean": 1.4166666666666667
+            },
+            "calls": 44080,
+            "calls_per_true_detection": 3673.3333333333335,
+            "calls_per_confirmed_incident": 3673.3333333333335,
+            "mean_calls": 3673.3333333333335
+          },
+          "subtle": {
+            "episodes": 24,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 24
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 24,
+              "value": 0.0,
+              "wilson95": [
+                1.3877787807814457e-17,
+                0.13797620467498017
+              ]
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 24,
+              "n": 24,
+              "value": 1.0,
+              "wilson95": [
+                0.8620237953250198,
+                1.0
+              ]
+            },
+            "final_inconclusive": {
+              "count": 6,
+              "n": 24,
+              "value": 0.25,
+              "wilson95": [
+                0.11999366228595004,
+                0.44899444005154004
+              ]
+            },
+            "any_inconclusive": {
+              "count": 23,
+              "n": 24,
+              "value": 0.9583333333333334,
+              "wilson95": [
+                0.7975819352134406,
+                0.9926065438344942
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 161280,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          }
+        }
+      },
+      "larger": {
+        "primary": {
+          "episodes": 84,
+          "confusion": {
+            "tp": 12,
+            "fp": 0,
+            "tn": 72,
+            "fn": 0
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 12,
+            "n": 12,
+            "value": 1.0,
+            "wilson95": [
+              0.7575059933447592,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 12,
+            "n": 12,
+            "value": 1.0,
+            "wilson95": [
+              0.7575059933447592,
+              1.0
+            ]
+          },
+          "f1": {
+            "value": 1.0,
+            "bootstrap95": [
+              1.0,
+              1.0
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 72,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.05065117259645781
+            ]
+          },
+          "fnr": {
+            "count": 0,
+            "n": 12,
+            "value": 0.0,
+            "wilson95": [
+              2.7755575615628914e-17,
+              0.24249400665524085
+            ]
+          },
+          "final_inconclusive": {
+            "count": 0,
+            "n": 84,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.04373172841465989
+            ]
+          },
+          "any_inconclusive": {
+            "count": 0,
+            "n": 84,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.04373172841465989
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 12,
+            "mean": 0
+          },
+          "calls": 2288640,
+          "calls_per_true_detection": 190720.0,
+          "calls_per_confirmed_incident": 190720.0,
+          "mean_calls": 27245.714285714286
+        },
+        "all_shifts": {
+          "episodes": 120,
+          "confusion": {
+            "tp": 24,
+            "fp": 0,
+            "tn": 72,
+            "fn": 24
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 24,
+            "n": 24,
+            "value": 1.0,
+            "wilson95": [
+              0.8620237953250198,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 24,
+            "n": 48,
+            "value": 0.5,
+            "wilson95": [
+              0.36389330502679385,
+              0.6361066949732062
+            ]
+          },
+          "f1": {
+            "value": 0.6666666666666666,
+            "bootstrap95": [
+              0.5373134328358209,
+              0.7857142857142857
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 72,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.05065117259645781
+            ]
+          },
+          "fnr": {
+            "count": 24,
+            "n": 48,
+            "value": 0.5,
+            "wilson95": [
+              0.36389330502679385,
+              0.6361066949732062
+            ]
+          },
+          "final_inconclusive": {
+            "count": 0,
+            "n": 120,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.031019166418703486
+            ]
+          },
+          "any_inconclusive": {
+            "count": 8,
+            "n": 120,
+            "value": 0.06666666666666667,
+            "wilson95": [
+              0.03416530686090633,
+              0.12605130403530337
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 24,
+            "mean": 0.9166666666666666
+          },
+          "calls": 3125120,
+          "calls_per_true_detection": 130213.33333333333,
+          "calls_per_confirmed_incident": 130213.33333333333,
+          "mean_calls": 26042.666666666668
+        },
+        "by_scenario": {
+          "bursty": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 322560,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "correlated": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 322560,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "gradual": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 12,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 3,
+              "n": 12,
+              "value": 0.25,
+              "wilson95": [
+                0.08894166839405471,
+                0.5323053349335657
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 12,
+              "mean": 1.8333333333333333
+            },
+            "calls": 188480,
+            "calls_per_true_detection": 15706.666666666666,
+            "calls_per_confirmed_incident": 15706.666666666666,
+            "mean_calls": 15706.666666666666
+          },
+          "latency": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 44800.0
+          },
+          "missing": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 322560,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "outage": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 322560,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "stable": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 322560,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "substantial": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 12,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 12,
+              "mean": 0
+            },
+            "calls": 138240,
+            "calls_per_true_detection": 11520.0,
+            "calls_per_confirmed_incident": 11520.0,
+            "mean_calls": 11520.0
+          },
+          "subtle": {
+            "episodes": 24,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 24
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 24,
+              "value": 0.0,
+              "wilson95": [
+                1.3877787807814457e-17,
+                0.13797620467498017
+              ]
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 24,
+              "n": 24,
+              "value": 1.0,
+              "wilson95": [
+                0.8620237953250198,
+                1.0
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 24,
+              "value": 0.0,
+              "wilson95": [
+                1.3877787807814457e-17,
+                0.13797620467498017
+              ]
+            },
+            "any_inconclusive": {
+              "count": 5,
+              "n": 24,
+              "value": 0.20833333333333334,
+              "wilson95": [
+                0.09244825352851857,
+                0.40470453253188665
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 648000,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 27000.0
+          }
+        }
+      },
+      "sensitive": {
+        "primary": {
+          "episodes": 84,
+          "confusion": {
+            "tp": 12,
+            "fp": 0,
+            "tn": 72,
+            "fn": 0
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 12,
+            "n": 12,
+            "value": 1.0,
+            "wilson95": [
+              0.7575059933447592,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 12,
+            "n": 12,
+            "value": 1.0,
+            "wilson95": [
+              0.7575059933447592,
+              1.0
+            ]
+          },
+          "f1": {
+            "value": 1.0,
+            "bootstrap95": [
+              1.0,
+              1.0
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 72,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.05065117259645781
+            ]
+          },
+          "fnr": {
+            "count": 0,
+            "n": 12,
+            "value": 0.0,
+            "wilson95": [
+              2.7755575615628914e-17,
+              0.24249400665524085
+            ]
+          },
+          "final_inconclusive": {
+            "count": 0,
+            "n": 84,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.04373172841465989
+            ]
+          },
+          "any_inconclusive": {
+            "count": 0,
+            "n": 84,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.04373172841465989
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 12,
+            "mean": 0
+          },
+          "calls": 2288640,
+          "calls_per_true_detection": 190720.0,
+          "calls_per_confirmed_incident": 190720.0,
+          "mean_calls": 27245.714285714286
+        },
+        "all_shifts": {
+          "episodes": 120,
+          "confusion": {
+            "tp": 39,
+            "fp": 0,
+            "tn": 72,
+            "fn": 9
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 39,
+            "n": 39,
+            "value": 1.0,
+            "wilson95": [
+              0.9103331462924287,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 39,
+            "n": 48,
+            "value": 0.8125,
+            "wilson95": [
+              0.680601328507153,
+              0.8980860904515235
+            ]
+          },
+          "f1": {
+            "value": 0.896551724137931,
+            "bootstrap95": [
+              0.825,
+              0.9565217391304348
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 72,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.05065117259645781
+            ]
+          },
+          "fnr": {
+            "count": 9,
+            "n": 48,
+            "value": 0.1875,
+            "wilson95": [
+              0.10191390954847647,
+              0.31939867149284695
+            ]
+          },
+          "final_inconclusive": {
+            "count": 0,
+            "n": 120,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.031019166418703486
+            ]
+          },
+          "any_inconclusive": {
+            "count": 2,
+            "n": 120,
+            "value": 0.016666666666666666,
+            "wilson95": [
+              0.004582564565921137,
+              0.0587359629721589
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 39,
+            "mean": 0.8974358974358975
+          },
+          "calls": 2920640,
+          "calls_per_true_detection": 74888.20512820513,
+          "calls_per_confirmed_incident": 74888.20512820513,
+          "mean_calls": 24338.666666666668
+        },
+        "by_scenario": {
+          "bursty": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 322560,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "correlated": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 322560,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "gradual": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 12,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 1,
+              "n": 12,
+              "value": 0.08333333333333333,
+              "wilson95": [
+                0.014865094404917095,
+                0.35387991114111694
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 12,
+              "mean": 1.3333333333333333
+            },
+            "calls": 174400,
+            "calls_per_true_detection": 14533.333333333334,
+            "calls_per_confirmed_incident": 14533.333333333334,
+            "mean_calls": 14533.333333333334
+          },
+          "latency": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 44800.0
+          },
+          "missing": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 322560,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "outage": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 322560,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "stable": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 12,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 322560,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "substantial": {
+            "episodes": 12,
+            "confusion": {
+              "tp": 12,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 12,
+              "n": 12,
+              "value": 1.0,
+              "wilson95": [
+                0.7575059933447592,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 12,
+              "value": 0.0,
+              "wilson95": [
+                2.7755575615628914e-17,
+                0.24249400665524085
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 12,
+              "mean": 0
+            },
+            "calls": 138240,
+            "calls_per_true_detection": 11520.0,
+            "calls_per_confirmed_incident": 11520.0,
+            "mean_calls": 11520.0
+          },
+          "subtle": {
+            "episodes": 24,
+            "confusion": {
+              "tp": 15,
+              "fp": 0,
+              "tn": 0,
+              "fn": 9
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 15,
+              "n": 15,
+              "value": 1.0,
+              "wilson95": [
+                0.7961166989641515,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 15,
+              "n": 24,
+              "value": 0.625,
+              "wilson95": [
+                0.42709962442674276,
+                0.7884063244045122
+              ]
+            },
+            "f1": {
+              "value": 0.7692307692307693,
+              "bootstrap95": [
+                0.5882352941176471,
+                0.8837209302325582
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 9,
+              "n": 24,
+              "value": 0.375,
+              "wilson95": [
+                0.21159367559548778,
+                0.5729003755732572
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 24,
+              "value": 0.0,
+              "wilson95": [
+                1.3877787807814457e-17,
+                0.13797620467498017
+              ]
+            },
+            "any_inconclusive": {
+              "count": 1,
+              "n": 24,
+              "value": 0.041666666666666664,
+              "wilson95": [
+                0.0073934561655057685,
+                0.20241806478655938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 15,
+              "mean": 1.2666666666666666
+            },
+            "calls": 457600,
+            "calls_per_true_detection": 30506.666666666668,
+            "calls_per_confirmed_incident": 30506.666666666668,
+            "mean_calls": 19066.666666666668
+          }
+        }
+      }
+    },
+    "published_discrepancies": []
+  },
+  "validation": {
+    "sha256": "5adb0842bed6f66ce8415fc4b6eea442f683539909f7fe655aebb318f80cc9cf",
+    "unique_episodes": 200,
+    "episode_rows": 600,
+    "methods": {
+      "fixed": {
+        "primary": {
+          "episodes": 140,
+          "confusion": {
+            "tp": 20,
+            "fp": 0,
+            "tn": 120,
+            "fn": 0
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 20,
+            "n": 20,
+            "value": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 20,
+            "n": 20,
+            "value": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "f1": {
+            "value": 1.0,
+            "bootstrap95": [
+              1.0,
+              1.0
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 120,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.031019166418703486
+            ]
+          },
+          "fnr": {
+            "count": 0,
+            "n": 20,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.16112515805281938
+            ]
+          },
+          "final_inconclusive": {
+            "count": 60,
+            "n": 140,
+            "value": 0.42857142857142855,
+            "wilson95": [
+              0.3495844356842502,
+              0.5113735929399517
+            ]
+          },
+          "any_inconclusive": {
+            "count": 93,
+            "n": 140,
+            "value": 0.6642857142857143,
+            "wilson95": [
+              0.5826001112982704,
+              0.7371964228660652
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 20,
+            "mean": 0.75
+          },
+          "calls": 962000,
+          "calls_per_true_detection": 48100.0,
+          "calls_per_confirmed_incident": 48100.0,
+          "mean_calls": 6871.428571428572
+        },
+        "all_shifts": {
+          "episodes": 200,
+          "confusion": {
+            "tp": 39,
+            "fp": 0,
+            "tn": 120,
+            "fn": 41
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 39,
+            "n": 39,
+            "value": 1.0,
+            "wilson95": [
+              0.9103331462924287,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 39,
+            "n": 80,
+            "value": 0.4875,
+            "wilson95": [
+              0.38107879540381073,
+              0.5950666578345774
+            ]
+          },
+          "f1": {
+            "value": 0.6554621848739496,
+            "bootstrap95": [
+              0.55,
+              0.7479674796747967
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 120,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.031019166418703486
+            ]
+          },
+          "fnr": {
+            "count": 41,
+            "n": 80,
+            "value": 0.5125,
+            "wilson95": [
+              0.40493334216542254,
+              0.6189212045961893
+            ]
+          },
+          "final_inconclusive": {
+            "count": 90,
+            "n": 200,
+            "value": 0.45,
+            "wilson95": [
+              0.3826406840224836,
+              0.5192438486152432
+            ]
+          },
+          "any_inconclusive": {
+            "count": 153,
+            "n": 200,
+            "value": 0.765,
+            "wilson95": [
+              0.7015863111723746,
+              0.8184256658476741
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 39,
+            "mean": 2.8974358974358974
+          },
+          "calls": 1347360,
+          "calls_per_true_detection": 34547.692307692305,
+          "calls_per_confirmed_incident": 34547.692307692305,
+          "mean_calls": 6736.8
+        },
+        "by_scenario": {
+          "bursty": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 19,
+              "n": 20,
+              "value": 0.95,
+              "wilson95": [
+                0.763868806553258,
+                0.9911185511992047
+              ]
+            },
+            "any_inconclusive": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 134400,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "correlated": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "any_inconclusive": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 134400,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "gradual": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 19,
+              "fp": 0,
+              "tn": 0,
+              "fn": 1
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 19,
+              "n": 19,
+              "value": 1.0,
+              "wilson95": [
+                0.8318207759473837,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 19,
+              "n": 20,
+              "value": 0.95,
+              "wilson95": [
+                0.763868806553258,
+                0.9911185511992047
+              ]
+            },
+            "f1": {
+              "value": 0.9743589743589743,
+              "bootstrap95": [
+                0.918918918918919,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 1,
+              "n": 20,
+              "value": 0.05,
+              "wilson95": [
+                0.008881448800795402,
+                0.23613119344674205
+              ]
+            },
+            "final_inconclusive": {
+              "count": 1,
+              "n": 20,
+              "value": 0.05,
+              "wilson95": [
+                0.008881448800795402,
+                0.23613119344674205
+              ]
+            },
+            "any_inconclusive": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 19,
+              "mean": 5.157894736842105
+            },
+            "calls": 116400,
+            "calls_per_true_detection": 6126.315789473684,
+            "calls_per_confirmed_incident": 6126.315789473684,
+            "mean_calls": 5820.0
+          },
+          "latency": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 7,
+              "n": 20,
+              "value": 0.35,
+              "wilson95": [
+                0.18119182410108206,
+                0.5671457233147638
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 224000,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 11200.0
+          },
+          "missing": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "any_inconclusive": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 134400,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "outage": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 4,
+              "n": 20,
+              "value": 0.2,
+              "wilson95": [
+                0.08065766257979806,
+                0.41601743225189364
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 134400,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "stable": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 1,
+              "n": 20,
+              "value": 0.05,
+              "wilson95": [
+                0.008881448800795402,
+                0.23613119344674205
+              ]
+            },
+            "any_inconclusive": {
+              "count": 10,
+              "n": 20,
+              "value": 0.5,
+              "wilson95": [
+                0.2992980081982123,
+                0.7007019918017877
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 134400,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "substantial": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 20,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 12,
+              "n": 20,
+              "value": 0.6,
+              "wilson95": [
+                0.3865815007622531,
+                0.781193467627183
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 20,
+              "mean": 0.75
+            },
+            "calls": 66000,
+            "calls_per_true_detection": 3300.0,
+            "calls_per_confirmed_incident": 3300.0,
+            "mean_calls": 3300.0
+          },
+          "subtle": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 40
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "final_inconclusive": {
+              "count": 29,
+              "n": 40,
+              "value": 0.725,
+              "wilson95": [
+                0.5716504419378943,
+                0.8389198375233267
+              ]
+            },
+            "any_inconclusive": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 268960,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6724.0
+          }
+        }
+      },
+      "larger": {
+        "primary": {
+          "episodes": 140,
+          "confusion": {
+            "tp": 20,
+            "fp": 0,
+            "tn": 120,
+            "fn": 0
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 20,
+            "n": 20,
+            "value": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 20,
+            "n": 20,
+            "value": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "f1": {
+            "value": 1.0,
+            "bootstrap95": [
+              1.0,
+              1.0
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 120,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.031019166418703486
+            ]
+          },
+          "fnr": {
+            "count": 0,
+            "n": 20,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.16112515805281938
+            ]
+          },
+          "final_inconclusive": {
+            "count": 0,
+            "n": 140,
+            "value": 0.0,
+            "wilson95": [
+              1.734723475976807e-18,
+              0.026706200369412993
+            ]
+          },
+          "any_inconclusive": {
+            "count": 0,
+            "n": 140,
+            "value": 0.0,
+            "wilson95": [
+              1.734723475976807e-18,
+              0.026706200369412993
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 20,
+            "mean": 0
+          },
+          "calls": 3814400,
+          "calls_per_true_detection": 190720.0,
+          "calls_per_confirmed_incident": 190720.0,
+          "mean_calls": 27245.714285714286
+        },
+        "all_shifts": {
+          "episodes": 200,
+          "confusion": {
+            "tp": 42,
+            "fp": 0,
+            "tn": 120,
+            "fn": 38
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 42,
+            "n": 42,
+            "value": 1.0,
+            "wilson95": [
+              0.916201209134296,
+              0.9999999999999999
+            ]
+          },
+          "recall": {
+            "count": 42,
+            "n": 80,
+            "value": 0.525,
+            "wilson95": [
+              0.41695642649729936,
+              0.6307526670259243
+            ]
+          },
+          "f1": {
+            "value": 0.6885245901639344,
+            "bootstrap95": [
+              0.5858585858585859,
+              0.7787610619469026
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 120,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.031019166418703486
+            ]
+          },
+          "fnr": {
+            "count": 38,
+            "n": 80,
+            "value": 0.475,
+            "wilson95": [
+              0.36924733297407564,
+              0.5830435735027005
+            ]
+          },
+          "final_inconclusive": {
+            "count": 0,
+            "n": 200,
+            "value": 0.0,
+            "wilson95": [
+              1.734723475976807e-18,
+              0.018845326377266575
+            ]
+          },
+          "any_inconclusive": {
+            "count": 18,
+            "n": 200,
+            "value": 0.09,
+            "wilson95": [
+              0.05768744886219316,
+              0.13776571876716542
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 42,
+            "mean": 1.0714285714285714
+          },
+          "calls": 5197440,
+          "calls_per_true_detection": 123748.57142857143,
+          "calls_per_confirmed_incident": 123748.57142857143,
+          "mean_calls": 25987.2
+        },
+        "by_scenario": {
+          "bursty": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "correlated": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "gradual": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 20,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 1,
+              "n": 20,
+              "value": 0.05,
+              "wilson95": [
+                0.008881448800795402,
+                0.23613119344674205
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 20,
+              "mean": 1.9
+            },
+            "calls": 315840,
+            "calls_per_true_detection": 15792.0,
+            "calls_per_confirmed_incident": 15792.0,
+            "mean_calls": 15792.0
+          },
+          "latency": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 896000,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 44800.0
+          },
+          "missing": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "outage": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "stable": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "substantial": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 20,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 20,
+              "mean": 0
+            },
+            "calls": 230400,
+            "calls_per_true_detection": 11520.0,
+            "calls_per_confirmed_incident": 11520.0,
+            "mean_calls": 11520.0
+          },
+          "subtle": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 2,
+              "fp": 0,
+              "tn": 0,
+              "fn": 38
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 2,
+              "n": 2,
+              "value": 1.0,
+              "wilson95": [
+                0.34238022750665303,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 2,
+              "n": 40,
+              "value": 0.05,
+              "wilson95": [
+                0.013820667386148344,
+                0.16503877369140962
+              ]
+            },
+            "f1": {
+              "value": 0.09523809523809523,
+              "bootstrap95": [
+                0.0,
+                0.2222222222222222
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 38,
+              "n": 40,
+              "value": 0.95,
+              "wilson95": [
+                0.8349612263085903,
+                0.9861793326138516
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 17,
+              "n": 40,
+              "value": 0.425,
+              "wilson95": [
+                0.28509392559950375,
+                0.5780493145800892
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 2,
+              "mean": 3.5
+            },
+            "calls": 1067200,
+            "calls_per_true_detection": 533600.0,
+            "calls_per_confirmed_incident": 533600.0,
+            "mean_calls": 26680.0
+          }
+        }
+      },
+      "sensitive": {
+        "primary": {
+          "episodes": 140,
+          "confusion": {
+            "tp": 20,
+            "fp": 0,
+            "tn": 120,
+            "fn": 0
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 20,
+            "n": 20,
+            "value": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 20,
+            "n": 20,
+            "value": 1.0,
+            "wilson95": [
+              0.8388748419471806,
+              1.0
+            ]
+          },
+          "f1": {
+            "value": 1.0,
+            "bootstrap95": [
+              1.0,
+              1.0
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 120,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.031019166418703486
+            ]
+          },
+          "fnr": {
+            "count": 0,
+            "n": 20,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.16112515805281938
+            ]
+          },
+          "final_inconclusive": {
+            "count": 0,
+            "n": 140,
+            "value": 0.0,
+            "wilson95": [
+              1.734723475976807e-18,
+              0.026706200369412993
+            ]
+          },
+          "any_inconclusive": {
+            "count": 0,
+            "n": 140,
+            "value": 0.0,
+            "wilson95": [
+              1.734723475976807e-18,
+              0.026706200369412993
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 20,
+            "mean": 0
+          },
+          "calls": 3814400,
+          "calls_per_true_detection": 190720.0,
+          "calls_per_confirmed_incident": 190720.0,
+          "mean_calls": 27245.714285714286
+        },
+        "all_shifts": {
+          "episodes": 200,
+          "confusion": {
+            "tp": 73,
+            "fp": 0,
+            "tn": 120,
+            "fn": 7
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 73,
+            "n": 73,
+            "value": 1.0,
+            "wilson95": [
+              0.9500079920442688,
+              0.9999999999999998
+            ]
+          },
+          "recall": {
+            "count": 73,
+            "n": 80,
+            "value": 0.9125,
+            "wilson95": [
+              0.8302320449152499,
+              0.9569679982179401
+            ]
+          },
+          "f1": {
+            "value": 0.954248366013072,
+            "bootstrap95": [
+              0.9150326797385621,
+              0.9859154929577465
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 120,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.031019166418703486
+            ]
+          },
+          "fnr": {
+            "count": 7,
+            "n": 80,
+            "value": 0.0875,
+            "wilson95": [
+              0.04303200178205986,
+              0.16976795508474996
+            ]
+          },
+          "final_inconclusive": {
+            "count": 0,
+            "n": 200,
+            "value": 0.0,
+            "wilson95": [
+              1.734723475976807e-18,
+              0.018845326377266575
+            ]
+          },
+          "any_inconclusive": {
+            "count": 8,
+            "n": 200,
+            "value": 0.04,
+            "wilson95": [
+              0.020405632066152306,
+              0.07693206820093293
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 73,
+            "mean": 0.9315068493150684
+          },
+          "calls": 4768320,
+          "calls_per_true_detection": 65319.45205479452,
+          "calls_per_confirmed_incident": 65319.45205479452,
+          "mean_calls": 23841.6
+        },
+        "by_scenario": {
+          "bursty": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "correlated": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "gradual": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 20,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 20,
+              "mean": 1.25
+            },
+            "calls": 286400,
+            "calls_per_true_detection": 14320.0,
+            "calls_per_confirmed_incident": 14320.0,
+            "mean_calls": 14320.0
+          },
+          "latency": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 896000,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 44800.0
+          },
+          "missing": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "outage": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "stable": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 20,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 537600,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "substantial": {
+            "episodes": 20,
+            "confusion": {
+              "tp": 20,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388748419471806,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 20,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.16112515805281938
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 20,
+              "mean": 0
+            },
+            "calls": 230400,
+            "calls_per_true_detection": 11520.0,
+            "calls_per_confirmed_incident": 11520.0,
+            "mean_calls": 11520.0
+          },
+          "subtle": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 33,
+              "fp": 0,
+              "tn": 0,
+              "fn": 7
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 33,
+              "n": 33,
+              "value": 1.0,
+              "wilson95": [
+                0.895730002457548,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 33,
+              "n": 40,
+              "value": 0.825,
+              "wilson95": [
+                0.6805000966821229,
+                0.9125458625396408
+              ]
+            },
+            "f1": {
+              "value": 0.9041095890410958,
+              "bootstrap95": [
+                0.8235294117647058,
+                0.961038961038961
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 7,
+              "n": 40,
+              "value": 0.175,
+              "wilson95": [
+                0.0874541374603592,
+                0.31949990331787714
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 8,
+              "n": 40,
+              "value": 0.2,
+              "wilson95": [
+                0.10499989725437704,
+                0.347573063463995
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 33,
+              "mean": 1.303030303030303
+            },
+            "calls": 667520,
+            "calls_per_true_detection": 20227.878787878788,
+            "calls_per_confirmed_incident": 20227.878787878788,
+            "mean_calls": 16688.0
+          }
+        }
+      }
+    },
+    "published_discrepancies": []
+  },
+  "test": {
+    "sha256": "b907588f9a679987f86cebcfd11408825a48ec29877ed9df790f5a02062b56e5",
+    "unique_episodes": 400,
+    "episode_rows": 800,
+    "methods": {
+      "fixed": {
+        "primary": {
+          "episodes": 280,
+          "confusion": {
+            "tp": 39,
+            "fp": 0,
+            "tn": 240,
+            "fn": 1
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 39,
+            "n": 39,
+            "value": 1.0,
+            "wilson95": [
+              0.9103331462924287,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 39,
+            "n": 40,
+            "value": 0.975,
+            "wilson95": [
+              0.8711863103652591,
+              0.9955731684973186
+            ]
+          },
+          "f1": {
+            "value": 0.9873417721518988,
+            "bootstrap95": [
+              0.9538461538461539,
+              1.0
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 240,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.015753919941558815
+            ]
+          },
+          "fnr": {
+            "count": 1,
+            "n": 40,
+            "value": 0.025,
+            "wilson95": [
+              0.0044268315026814095,
+              0.1288136896347409
+            ]
+          },
+          "final_inconclusive": {
+            "count": 119,
+            "n": 280,
+            "value": 0.425,
+            "wilson95": [
+              0.36849671562566044,
+              0.48353335716743406
+            ]
+          },
+          "any_inconclusive": {
+            "count": 186,
+            "n": 280,
+            "value": 0.6642857142857143,
+            "wilson95": [
+              0.6070793655263251,
+              0.7170452369268967
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 39,
+            "mean": 1.0256410256410255
+          },
+          "calls": 1933440,
+          "calls_per_true_detection": 49575.38461538462,
+          "calls_per_confirmed_incident": 49575.38461538462,
+          "mean_calls": 6905.142857142857
+        },
+        "all_shifts": {
+          "episodes": 400,
+          "confusion": {
+            "tp": 75,
+            "fp": 0,
+            "tn": 240,
+            "fn": 85
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 75,
+            "n": 75,
+            "value": 1.0,
+            "wilson95": [
+              0.9512761575171942,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 75,
+            "n": 160,
+            "value": 0.46875,
+            "wilson95": [
+              0.39306810757121635,
+              0.5458972796270029
+            ]
+          },
+          "f1": {
+            "value": 0.6382978723404256,
+            "bootstrap95": [
+              0.5569620253164557,
+              0.7020408163265306
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 240,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.015753919941558815
+            ]
+          },
+          "fnr": {
+            "count": 85,
+            "n": 160,
+            "value": 0.53125,
+            "wilson95": [
+              0.45410272037299715,
+              0.6069318924287838
+            ]
+          },
+          "final_inconclusive": {
+            "count": 171,
+            "n": 400,
+            "value": 0.4275,
+            "wilson95": [
+              0.3799345878043344,
+              0.47644469487413854
+            ]
+          },
+          "any_inconclusive": {
+            "count": 306,
+            "n": 400,
+            "value": 0.765,
+            "wilson95": [
+              0.7210494588154521,
+              0.8039090251873708
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 75,
+            "mean": 2.84
+          },
+          "calls": 2698640,
+          "calls_per_true_detection": 35981.86666666667,
+          "calls_per_confirmed_incident": 35981.86666666667,
+          "mean_calls": 6746.6
+        },
+        "by_scenario": {
+          "bursty": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 34,
+              "n": 40,
+              "value": 0.85,
+              "wilson95": [
+                0.709276756335103,
+                0.9293881228267964
+              ]
+            },
+            "any_inconclusive": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 268800,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "correlated": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "any_inconclusive": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 268800,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "gradual": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 35,
+              "fp": 0,
+              "tn": 0,
+              "fn": 5
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 35,
+              "n": 35,
+              "value": 1.0,
+              "wilson95": [
+                0.9010990076755959,
+                0.9999999999999999
+              ]
+            },
+            "recall": {
+              "count": 35,
+              "n": 40,
+              "value": 0.875,
+              "wilson95": [
+                0.738878801611489,
+                0.945404997490546
+              ]
+            },
+            "f1": {
+              "value": 0.9333333333333333,
+              "bootstrap95": [
+                0.8571428571428571,
+                0.9873417721518988
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 5,
+              "n": 40,
+              "value": 0.125,
+              "wilson95": [
+                0.05459500250945401,
+                0.261121198388511
+              ]
+            },
+            "final_inconclusive": {
+              "count": 5,
+              "n": 40,
+              "value": 0.125,
+              "wilson95": [
+                0.05459500250945401,
+                0.261121198388511
+              ]
+            },
+            "any_inconclusive": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 35,
+              "mean": 4.742857142857143
+            },
+            "calls": 227440,
+            "calls_per_true_detection": 6498.285714285715,
+            "calls_per_confirmed_incident": 6498.285714285715,
+            "mean_calls": 5686.0
+          },
+          "latency": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 13,
+              "n": 40,
+              "value": 0.325,
+              "wilson95": [
+                0.200845022317827,
+                0.47982253810122333
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 448000,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 11200.0
+          },
+          "missing": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "any_inconclusive": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 268800,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "outage": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 10,
+              "n": 40,
+              "value": 0.25,
+              "wilson95": [
+                0.14187118639096302,
+                0.40193961420768026
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 268800,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "stable": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 4,
+              "n": 40,
+              "value": 0.1,
+              "wilson95": [
+                0.03957952868260638,
+                0.23051775227522298
+              ]
+            },
+            "any_inconclusive": {
+              "count": 21,
+              "n": 40,
+              "value": 0.525,
+              "wilson95": [
+                0.3749736210669248,
+                0.670645298873211
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 268800,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 6720.0
+          },
+          "substantial": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 39,
+              "fp": 0,
+              "tn": 0,
+              "fn": 1
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 39,
+              "n": 39,
+              "value": 1.0,
+              "wilson95": [
+                0.9103331462924287,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 39,
+              "n": 40,
+              "value": 0.975,
+              "wilson95": [
+                0.8711863103652591,
+                0.9955731684973186
+              ]
+            },
+            "f1": {
+              "value": 0.9873417721518988,
+              "bootstrap95": [
+                0.961038961038961,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 1,
+              "n": 40,
+              "value": 0.025,
+              "wilson95": [
+                0.0044268315026814095,
+                0.1288136896347409
+              ]
+            },
+            "final_inconclusive": {
+              "count": 1,
+              "n": 40,
+              "value": 0.025,
+              "wilson95": [
+                0.0044268315026814095,
+                0.1288136896347409
+              ]
+            },
+            "any_inconclusive": {
+              "count": 22,
+              "n": 40,
+              "value": 0.55,
+              "wilson95": [
+                0.39829091798932054,
+                0.6929469218909508
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 39,
+              "mean": 1.0256410256410255
+            },
+            "calls": 141440,
+            "calls_per_true_detection": 3626.6666666666665,
+            "calls_per_confirmed_incident": 3626.6666666666665,
+            "mean_calls": 3536.0
+          },
+          "subtle": {
+            "episodes": 80,
+            "confusion": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 0,
+              "fn": 79
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 1,
+              "n": 1,
+              "value": 1.0,
+              "wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 1,
+              "n": 80,
+              "value": 0.0125,
+              "wilson95": [
+                0.0022099755204522745,
+                0.06746270077668665
+              ]
+            },
+            "f1": {
+              "value": 0.024691358024691357,
+              "bootstrap95": [
+                0.0,
+                0.07228915662650602
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 79,
+              "n": 80,
+              "value": 0.9875,
+              "wilson95": [
+                0.9325372992233133,
+                0.9977900244795476
+              ]
+            },
+            "final_inconclusive": {
+              "count": 47,
+              "n": 80,
+              "value": 0.5875,
+              "wilson95": [
+                0.47804040345890164,
+                0.6889414238723812
+              ]
+            },
+            "any_inconclusive": {
+              "count": 80,
+              "n": 80,
+              "value": 1.0,
+              "wilson95": [
+                0.9541818704644728,
+                0.9999999999999999
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 1,
+              "mean": 7
+            },
+            "calls": 537760,
+            "calls_per_true_detection": 537760.0,
+            "calls_per_confirmed_incident": 537760.0,
+            "mean_calls": 6722.0
+          }
+        }
+      },
+      "sensitive": {
+        "primary": {
+          "episodes": 280,
+          "confusion": {
+            "tp": 40,
+            "fp": 0,
+            "tn": 240,
+            "fn": 0
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 40,
+            "n": 40,
+            "value": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "recall": {
+            "count": 40,
+            "n": 40,
+            "value": 1.0,
+            "wilson95": [
+              0.9123783988027135,
+              1.0
+            ]
+          },
+          "f1": {
+            "value": 1.0,
+            "bootstrap95": [
+              1.0,
+              1.0
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 240,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.015753919941558815
+            ]
+          },
+          "fnr": {
+            "count": 0,
+            "n": 40,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.08762160119728664
+            ]
+          },
+          "final_inconclusive": {
+            "count": 0,
+            "n": 280,
+            "value": 0.0,
+            "wilson95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ]
+          },
+          "any_inconclusive": {
+            "count": 0,
+            "n": 280,
+            "value": 0.0,
+            "wilson95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 40,
+            "mean": 0
+          },
+          "calls": 7628800,
+          "calls_per_true_detection": 190720.0,
+          "calls_per_confirmed_incident": 190720.0,
+          "mean_calls": 27245.714285714286
+        },
+        "all_shifts": {
+          "episodes": 400,
+          "confusion": {
+            "tp": 143,
+            "fp": 0,
+            "tn": 240,
+            "fn": 17
+          },
+          "early_positive_alerts": 0,
+          "precision": {
+            "count": 143,
+            "n": 143,
+            "value": 1.0,
+            "wilson95": [
+              0.9738394125777184,
+              0.9999999999999999
+            ]
+          },
+          "recall": {
+            "count": 143,
+            "n": 160,
+            "value": 0.89375,
+            "wilson95": [
+              0.8364379048857311,
+              0.9325982164167086
+            ]
+          },
+          "f1": {
+            "value": 0.9438943894389439,
+            "bootstrap95": [
+              0.9157509157509157,
+              0.9679715302491103
+            ]
+          },
+          "fpr": {
+            "count": 0,
+            "n": 240,
+            "value": 0.0,
+            "wilson95": [
+              0.0,
+              0.015753919941558815
+            ]
+          },
+          "fnr": {
+            "count": 17,
+            "n": 160,
+            "value": 0.10625,
+            "wilson95": [
+              0.06740178358329141,
+              0.16356209511426892
+            ]
+          },
+          "final_inconclusive": {
+            "count": 1,
+            "n": 400,
+            "value": 0.0025,
+            "wilson95": [
+              0.0004414477868016362,
+              0.01402328507582339
+            ]
+          },
+          "any_inconclusive": {
+            "count": 14,
+            "n": 400,
+            "value": 0.035,
+            "wilson95": [
+              0.02096129419797776,
+              0.057885139532918004
+            ]
+          },
+          "detection_delay_looks": {
+            "n": 143,
+            "mean": 0.993006993006993
+          },
+          "calls": 9596800,
+          "calls_per_true_detection": 67110.48951048951,
+          "calls_per_confirmed_incident": 67110.48951048951,
+          "mean_calls": 23992.0
+        },
+        "by_scenario": {
+          "bursty": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 1075200,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "correlated": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 1075200,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "gradual": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 40,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 1,
+              "n": 40,
+              "value": 0.025,
+              "wilson95": [
+                0.0044268315026814095,
+                0.1288136896347409
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 40,
+              "mean": 1.25
+            },
+            "calls": 573120,
+            "calls_per_true_detection": 14328.0,
+            "calls_per_confirmed_incident": 14328.0,
+            "mean_calls": 14328.0
+          },
+          "latency": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 1792000,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 44800.0
+          },
+          "missing": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 1075200,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "outage": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 1075200,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "stable": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 40,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "bootstrap95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "fnr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 0,
+              "mean": null
+            },
+            "calls": 1075200,
+            "calls_per_true_detection": null,
+            "calls_per_confirmed_incident": null,
+            "mean_calls": 26880.0
+          },
+          "substantial": {
+            "episodes": 40,
+            "confusion": {
+              "tp": 40,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 40,
+              "n": 40,
+              "value": 1.0,
+              "wilson95": [
+                0.9123783988027135,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "bootstrap95": [
+                1.0,
+                1.0
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "final_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "any_inconclusive": {
+              "count": 0,
+              "n": 40,
+              "value": 0.0,
+              "wilson95": [
+                0.0,
+                0.08762160119728664
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 40,
+              "mean": 0
+            },
+            "calls": 460800,
+            "calls_per_true_detection": 11520.0,
+            "calls_per_confirmed_incident": 11520.0,
+            "mean_calls": 11520.0
+          },
+          "subtle": {
+            "episodes": 80,
+            "confusion": {
+              "tp": 63,
+              "fp": 0,
+              "tn": 0,
+              "fn": 17
+            },
+            "early_positive_alerts": 0,
+            "precision": {
+              "count": 63,
+              "n": 63,
+              "value": 1.0,
+              "wilson95": [
+                0.9425288004111484,
+                1.0
+              ]
+            },
+            "recall": {
+              "count": 63,
+              "n": 80,
+              "value": 0.7875,
+              "wilson95": [
+                0.6857784426940333,
+                0.8628761328230384
+              ]
+            },
+            "f1": {
+              "value": 0.8811188811188811,
+              "bootstrap95": [
+                0.8235294117647058,
+                0.9333333333333333
+              ]
+            },
+            "fpr": {
+              "count": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "fnr": {
+              "count": 17,
+              "n": 80,
+              "value": 0.2125,
+              "wilson95": [
+                0.13712386717696146,
+                0.31422155730596657
+              ]
+            },
+            "final_inconclusive": {
+              "count": 1,
+              "n": 80,
+              "value": 0.0125,
+              "wilson95": [
+                0.0022099755204522745,
+                0.06746270077668665
+              ]
+            },
+            "any_inconclusive": {
+              "count": 13,
+              "n": 80,
+              "value": 0.1625,
+              "wilson95": [
+                0.09749819402950367,
+                0.2584290434069771
+              ]
+            },
+            "detection_delay_looks": {
+              "n": 63,
+              "mean": 1.4603174603174602
+            },
+            "calls": 1394880,
+            "calls_per_true_detection": 22140.95238095238,
+            "calls_per_confirmed_incident": 22140.95238095238,
+            "mean_calls": 17436.0
+          }
+        }
+      }
+    },
+    "published_discrepancies": []
+  },
+  "split_overlap": {
+    "calibration/validation": 0,
+    "calibration/test": 0,
+    "validation/test": 0
+  }
+}
