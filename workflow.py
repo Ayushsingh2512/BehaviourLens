@@ -62,6 +62,11 @@ def enqueue(s, endpoint, suite, base=None):
     )
     if cfg.get("campaign"):
         fingerprint = digest([fingerprint, cfg.get("route"), cfg.get("model_digest")])
+    ollama_settings = {
+        key: cfg[key] for key in ("ollama_think", "ollama_num_ctx") if key in cfg
+    }
+    if ollama_settings:
+        fingerprint = digest([fingerprint, ollama_settings])
     if cfg.get("sensitive_profile"):
         fingerprint = digest([fingerprint, "sensitive-v2"])
     look = None
@@ -153,22 +158,19 @@ def fits(cfg, plan):
 
 def collect(s, r, phase, plan):
     prior = s.get(Batch, (r.id, phase))
-    if prior and prior.rows:
+    if prior:
+        if not prior.rows:
+            raise RuntimeError("ambiguous provider dispatch")
         return prior.rows
     cfg = r.data["config"]
-    if prior and not cfg.get("campaign"):
-        raise RuntimeError("ambiguous provider dispatch")
     if not plan:
         return []
-    if prior:
-        batch = prior
-    else:
-        if not reserve(s, r.project, len(plan), estimate(cfg, plan)):
-            save(r, insufficient_reason="Daily project quota exhausted")
-            return []
-        batch = Batch(run=r.id, phase=phase, rows=[], reserved=len(plan))
-        s.add(batch)
-        s.commit()
+    if not reserve(s, r.project, len(plan), estimate(cfg, plan)):
+        save(r, insufficient_reason="Daily project quota exhausted")
+        return []
+    batch = Batch(run=r.id, phase=phase, rows=[], reserved=len(plan))
+    s.add(batch)
+    s.commit()
     secret = s.get(Record, r.data["endpoint"]).secret
     s.commit()
 
@@ -465,11 +467,6 @@ def investigate(rid):
             run = s.get(Record, rid)
             run.lease = None
             save(run, done=True, status=run.data["report"].split(" · ")[0])
-    except CollectionPaused:
-        with transaction() as s:
-            run = s.get(Record, rid)
-            run.lease = time.time() - 1
-            save(run, status="PAUSED", attempts=max(0, run.data["attempts"] - 1))
     except Exception as exc:
         with transaction() as s:
             run = s.get(Record, rid)
