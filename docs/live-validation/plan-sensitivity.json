@@ -1,0 +1,233 @@
+[
+  {
+    "provider": "Gemini",
+    "model": "gemini-3.1-flash-lite",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 8,
+      "tpm": 60000,
+      "rpd": 100,
+      "tpd": 100000
+    },
+    "within_daily_caps": false
+  },
+  {
+    "provider": "Groq",
+    "model": "openai/gpt-oss-20b",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 8,
+      "tpm": 6000,
+      "rpd": 100,
+      "tpd": 80000
+    },
+    "within_daily_caps": false
+  },
+  {
+    "provider": "Groq",
+    "model": "openai/gpt-oss-120b",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 8,
+      "tpm": 6000,
+      "rpd": 100,
+      "tpd": 80000
+    },
+    "within_daily_caps": false
+  },
+  {
+    "provider": "Groq",
+    "model": "llama-3.1-8b-instant",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 8,
+      "tpm": 6000,
+      "rpd": 100,
+      "tpd": 80000
+    },
+    "within_daily_caps": false
+  },
+  {
+    "provider": "OpenRouter",
+    "model": "google/gemma-4-26b-a4b-it:free",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 10,
+      "tpm": 10000,
+      "rpd": 50,
+      "tpd": 50000
+    },
+    "within_daily_caps": false
+  },
+  {
+    "provider": "OpenRouter",
+    "model": "liquid/lfm-3-1.7b:free",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 10,
+      "tpm": 10000,
+      "rpd": 50,
+      "tpd": 50000
+    },
+    "within_daily_caps": false
+  },
+  {
+    "provider": "Cerebras",
+    "model": "gpt-oss-120b",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 5,
+      "tpm": 8000,
+      "rpd": 50,
+      "tpd": 50000
+    },
+    "within_daily_caps": false
+  },
+  {
+    "provider": "Cloudflare",
+    "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 5,
+      "tpm": 8000,
+      "rpd": 60,
+      "tpd": 50000
+    },
+    "within_daily_caps": false
+  },
+  {
+    "provider": "Ollama",
+    "model": "gemma3:1b",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 120,
+      "tpm": 160000,
+      "rpd": 20000,
+      "tpd": 15000000
+    },
+    "within_daily_caps": true
+  },
+  {
+    "provider": "Ollama",
+    "model": "gemma3:4b",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 120,
+      "tpm": 160000,
+      "rpd": 20000,
+      "tpd": 15000000
+    },
+    "within_daily_caps": true
+  },
+  {
+    "provider": "Ollama",
+    "model": "qwen3:1.7b",
+    "baseline_calls": 1120,
+    "power_assumption": {
+      "alpha_per_test": 0.00017857142857142857,
+      "power": 0.9,
+      "block_sd": 0.12,
+      "effect": 0.14,
+      "approx_blocks_per_arm": 38
+    },
+    "baseline_reserved_tokens": 440160,
+    "profile": "sensitivity",
+    "limits": {
+      "rpm": 120,
+      "tpm": 160000,
+      "rpd": 20000,
+      "tpd": 15000000
+    },
+    "within_daily_caps": true
+  }
+]
