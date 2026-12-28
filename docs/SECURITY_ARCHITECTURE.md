@@ -11,3 +11,6 @@ Webhook HMAC binds timestamp, event ID and raw body. Receivers must check expira
 Live evaluation adds a separate proof-of-eligibility gate and application quota ledger before the production adapter. The provider account must enforce zero overage independently. See [provider compatibility](PROVIDER_COMPATIBILITY.md).
 
 No external penetration test was performed. See [threat model](THREAT_MODEL.md), [provider validation](PROVIDER_VALIDATION.md), [database](DATABASE_DESIGN.md) and [final engineering report](FINAL_ENGINEERING_REPORT.md).
+# Audit changes
+
+Use the deployment operator credential for process-global `/metrics`. Project credentials continue to authorize scoped state, history and evidence. Campaign endpoints must be executed by the live runner, which resolves exact free variants and retains the account eligibility and quota gates. [Security evidence](SECURITY_AUDIT.md)
