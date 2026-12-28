@@ -142,7 +142,9 @@ def main():
     parser.add_argument("--seconds", type=int, default=300)
     parser.add_argument("--port", type=int, default=18201)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="lens-stress-", ignore_cleanup_errors=True) as directory:
+    with tempfile.TemporaryDirectory(
+        prefix="lens-stress-", ignore_cleanup_errors=True
+    ) as directory:
         location = Path(directory).as_posix()
         token = secrets.token_hex(24)
         environment = dict(
@@ -214,7 +216,11 @@ def main():
                     )
                 elif process.poll() is None:
                     process.terminate()
-                process.wait(timeout=20)
+                try:
+                    process.wait(timeout=20)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=15)
 
 
 if __name__ == "__main__":
