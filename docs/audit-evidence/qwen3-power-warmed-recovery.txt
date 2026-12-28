@@ -1,0 +1,8 @@
+[
+  {
+    "provider": "Ollama",
+    "model": "qwen3:1.7b",
+    "state": "blocked",
+    "detail": "Catalog unavailable (ReadTimeout)"
+  }
+]
