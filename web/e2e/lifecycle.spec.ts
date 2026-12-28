@@ -42,6 +42,8 @@ test("offline incident lifecycle", async ({ page }, info) => {
   ).toBeLessThanOrEqual(390);
   await page.setViewportSize({ width: 1440, height: 940 });
   await nav("Benchmarks");
+  await expect(page.getByRole("heading", { name: "Live evaluations" })).toBeVisible();
+  await expect(page.getByText("No live campaign results have been recorded.")).toBeVisible();
   await click("Run benchmark");
   await expect(page.getByText("adaptive",{exact:true})).toBeVisible();
   await nav("Incidents");
