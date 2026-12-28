@@ -1,0 +1,41 @@
+{
+  "attempts": 480,
+  "successes": 480,
+  "input_tokens": 11520,
+  "output_tokens": 1440,
+  "latency_p50": 1594.0,
+  "latency_p95": 4828.8,
+  "latency_n": 480,
+  "panels": {
+    "baseline/stable/initial": {
+      "observed": 80,
+      "passed": 80,
+      "planned": 80
+    },
+    "baseline/stable/reference-confirmation": {
+      "observed": 80,
+      "passed": 80,
+      "planned": 80
+    },
+    "monitor/stable/confirmation": {
+      "observed": 80,
+      "passed": 80,
+      "planned": 80
+    },
+    "monitor/stable/initial": {
+      "observed": 80,
+      "passed": 80,
+      "planned": 80
+    },
+    "monitor/punctuation/confirmation": {
+      "observed": 80,
+      "passed": 65,
+      "planned": 80
+    },
+    "monitor/punctuation/initial": {
+      "observed": 80,
+      "passed": 60,
+      "planned": 80
+    }
+  }
+}
