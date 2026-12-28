@@ -43,7 +43,11 @@ def tick():
         ids = [
             x.id
             for x in s.query(Record)
-            .filter(Record.kind == "run", Record.lease < now)
+            .filter(
+                Record.kind == "run",
+                Record.lease < now,
+                Record.data["config"]["campaign"].as_string().is_(None),
+            )
             .limit(20)
         ]
         alerts = [
