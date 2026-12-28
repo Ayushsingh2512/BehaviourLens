@@ -59,7 +59,7 @@
         "rpd": 50,
         "tpd": 50000
       },
-      "route": null
+      "route": "google-ai-studio"
     },
     {
       "provider": "OpenRouter",
@@ -70,7 +70,7 @@
         "rpd": 50,
         "tpd": 50000
       },
-      "route": null
+      "route": "liquid"
     },
     {
       "provider": "Cerebras",
