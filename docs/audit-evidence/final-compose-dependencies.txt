@@ -1,0 +1,2 @@
+ Container behaviourlens-independent-audit-db-1 Starting 
+ Container behaviourlens-independent-audit-redis-1 Starting 
