@@ -143,6 +143,14 @@ def zero_price(row: dict) -> bool:
 
 def qualify(client: httpx.Client, entry: dict, now: float | None = None) -> dict:
     provider, model = entry["provider"], entry["model"]
+    think = entry.get("ollama_think")
+    if "ollama_think" in entry and (provider != "Ollama" or not isinstance(think, bool)):
+        raise Blocked("ollama_think must be a boolean on an Ollama model")
+    context = entry.get("ollama_num_ctx")
+    if "ollama_num_ctx" in entry and (
+        provider != "Ollama" or type(context) is not int or context < 512
+    ):
+        raise Blocked("ollama_num_ctx must be an Ollama context size of at least 512")
     if (
         not SAFE_MODEL.fullmatch(model)
         or ".." in model
@@ -198,9 +206,8 @@ def qualify(client: httpx.Client, entry: dict, now: float | None = None) -> dict
             raise Blocked(
                 "OpenRouter requires an exact zero-price free variant and a pinned provider"
             )
-        original = model.removesuffix(":free")
         endpoints = (
-            read_json(client, CATALOGS[provider] + "/" + original + "/endpoints")
+            read_json(client, CATALOGS[provider] + "/" + model + "/endpoints")
             .get("data", {})
             .get("endpoints", [])
         )
@@ -226,4 +233,6 @@ def qualify(client: httpx.Client, entry: dict, now: float | None = None) -> dict
         "route": entry.get("route"),
         "digest": row.get("digest"),
         "verified_at": now if now is not None else time.time(),
+        **({"ollama_think": think} if think is not None else {}),
+        **({"ollama_num_ctx": context} if context is not None else {}),
     }
