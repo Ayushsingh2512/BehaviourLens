@@ -344,3 +344,8 @@ Check the exact model in the provider catalog and verify the account’s free co
 
 It tests the production investigation graph against real responses and a known experimental change. The offline evaluator owns the labels and records where the harness injected a failure or altered a response. Use independent reference and confirmation panels and select the profile on validation before opening the held-out split. See [live methodology](LIVE_EXPERIMENT_METHODOLOGY.md).
 
+# Audit follow-up questions
+
+**Why can a nominally significant subtle effect remain inconclusive?** The 25-point Qwen3 change had raw p = 0.015 but corrected p = 0.030 exceeded the 0.0025 sequential threshold. Use prespecified power calculations, count independent blocks, and preserve inconclusive results. [Statistical audit](STATISTICAL_CORRECTNESS_AUDIT.md)
+
+**What prevents a free OpenRouter experiment from using the paid variant?** Exact variant lookup, a provider pin, fallback disabled, zero-price constraints, quota reservations, and operator-confirmed account coverage form separate checks. The audit observed a qualifying route reject dispatch with 429 and confirmed a different exact free route at $0. [Live evidence](LIVE_MODEL_VALIDATION.md)
