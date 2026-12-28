@@ -1,0 +1,22 @@
+Name                     Stmts   Miss Branch BrPart  Cover
+----------------------------------------------------------
+api.py                     254     29     86     11    87%
+archival.py                 25      2      6      2    87%
+benchmark.py                39     34     14      1    11%
+db.py                       58      2      4      1    95%
+detector.py                 63      5     30      3    89%
+jobs.py                     36      6     12      3    77%
+live_eval\__init__.py        0      0      0      0   100%
+live_eval\catalog.py       105     40     48     17    55%
+live_eval\ledger.py         46      0      6      0   100%
+live_eval\report.py         51     28     12      0    37%
+live_eval\runner.py        128     19     30     10    82%
+live_eval\transport.py     121     41     32     11    66%
+operations.py               91      5     14      2    93%
+probes.py                   91      6     32      2    93%
+providers.py               170     20     70     14    85%
+reliability.py             107      3     28      3    96%
+validate.py                170    145     54      1    12%
+workflow.py                239     17     96     18    89%
+----------------------------------------------------------
+TOTAL                     1794    402    574     99    75%
