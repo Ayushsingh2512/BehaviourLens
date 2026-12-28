@@ -1,0 +1,4 @@
+run_id,profile,scenario,magnitude,classification,delay_seconds,attempts,reported_cost_usd
+64fcf766868342d39d52308d9f279c7b,sensitivity,stable,0.0,HEALTHY,154.54619908332825,160,
+529ac6a67a9c48689664530d87d05cd9,sensitivity,stable,0,OPERATIONAL_DEGRADATION,427.78589367866516,160,
+4c8a16f502bc4af49fa2d2c28755f8a1,sensitivity,punctuation,0.25,CONFIRMED,377.03474736213684,160,
