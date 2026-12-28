@@ -1,29 +1,29 @@
 param(
     [ValidatePattern('^behaviourlens-[a-z0-9-]+$')]
-    [string]$Project = 'behaviourlens-engineering',
-    [ValidateRange(1024, 65535)]
-    [int]$Port = 18205
+    [string]$Project = 'behaviourlens-engineering'
 )
 $ErrorActionPreference = 'Stop'
 $container = "$Project-fault-api"
-$url = "http://127.0.0.1:$Port"
 function Invoke-VerificationCompose {
     docker compose -p $Project @args
     if ($LASTEXITCODE -ne 0) { throw "Compose verification command failed" }
 }
 function Wait-ForServiceStatus ([string]$Path, [int]$Expected) {
-    for ($attempt=0; $attempt -lt 90; $attempt++) {
-        try {
-            $response = Invoke-WebRequest -Uri "$url$Path" -UseBasicParsing -SkipHttpErrorCheck -TimeoutSec 3
-            if ([int]$response.StatusCode -eq $Expected) { return }
-        } catch {
-            Start-Sleep -Milliseconds 300
-        }
+    $probe = @'
+import http.client, sys
+connection = http.client.HTTPConnection("127.0.0.1", 8000, timeout=3)
+connection.request("GET", sys.argv[1])
+print(connection.getresponse().status)
+'@
+    for ($attempt=0; $attempt -lt 120; $attempt++) {
+        $status = docker exec $container python -c $probe $Path 2>$null
+        if ($LASTEXITCODE -eq 0 -and "$status".Trim() -eq "$Expected") { return }
         Start-Sleep -Seconds 1
     }
+    docker logs --tail 10 $container
     throw "Expected status $Expected from $Path"
 }
-Invoke-VerificationCompose run --rm --no-deps -d --name $container -p "127.0.0.1:${Port}:8000" api
+Invoke-VerificationCompose run --rm --no-deps -d --name $container api
 try {
     Wait-ForServiceStatus '/ready' 200
     Invoke-VerificationCompose stop redis
