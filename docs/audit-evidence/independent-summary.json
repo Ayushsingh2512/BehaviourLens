@@ -1,0 +1,213 @@
+{
+  "fixed": {
+    "stable": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "HEALTHY": 8,
+        "INCONCLUSIVE": 22
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 12000
+    },
+    "subtle": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "INCONCLUSIVE": 25,
+        "HEALTHY": 5
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 12000
+    },
+    "substantial": {
+      "n": 30,
+      "ever_confirmed": 17,
+      "final_outcomes": {
+        "CONFIRMED": 4,
+        "INCONCLUSIVE": 26
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 12780
+    },
+    "gradual": {
+      "n": 30,
+      "ever_confirmed": 8,
+      "final_outcomes": {
+        "INCONCLUSIVE": 22,
+        "CONFIRMED": 8
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 12280
+    },
+    "temporary": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "INCONCLUSIVE": 24,
+        "HEALTHY": 6
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 12180
+    },
+    "correlated": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "INCONCLUSIVE": 27,
+        "HEALTHY": 3
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 12000
+    },
+    "outage": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "OPERATIONAL_DEGRADATION": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 12000
+    },
+    "configuration": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "CONFIG_CHANGED": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 4800
+    },
+    "budget": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "INCONCLUSIVE": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 4800
+    },
+    "recovery": {
+      "n": 30,
+      "ever_confirmed": 7,
+      "final_outcomes": {
+        "HEALTHY": 7,
+        "INCONCLUSIVE": 23
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 12200
+    },
+    "latency": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "OPERATIONAL_DEGRADATION": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 19200
+    }
+  },
+  "sensitive": {
+    "stable": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "HEALTHY": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 48000
+    },
+    "subtle": {
+      "n": 30,
+      "ever_confirmed": 6,
+      "final_outcomes": {
+        "HEALTHY": 25,
+        "INCONCLUSIVE": 4,
+        "CONFIRMED": 1
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 49440
+    },
+    "substantial": {
+      "n": 30,
+      "ever_confirmed": 30,
+      "final_outcomes": {
+        "CONFIRMED": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 62400
+    },
+    "gradual": {
+      "n": 30,
+      "ever_confirmed": 30,
+      "final_outcomes": {
+        "CONFIRMED": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 56400
+    },
+    "temporary": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "HEALTHY": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 50400
+    },
+    "correlated": {
+      "n": 30,
+      "ever_confirmed": 1,
+      "final_outcomes": {
+        "HEALTHY": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 49040
+    },
+    "outage": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "OPERATIONAL_DEGRADATION": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 48000
+    },
+    "configuration": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "CONFIG_CHANGED": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 19200
+    },
+    "budget": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "INCONCLUSIVE": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 19200
+    },
+    "recovery": {
+      "n": 30,
+      "ever_confirmed": 30,
+      "final_outcomes": {
+        "HEALTHY": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 52800
+    },
+    "latency": {
+      "n": 30,
+      "ever_confirmed": 0,
+      "final_outcomes": {
+        "OPERATIONAL_DEGRADATION": 30
+      },
+      "pre_onset_confirmed": 0,
+      "simulated_calls": 76800
+    }
+  }
+}
