@@ -27,6 +27,7 @@ MODES = {
     "style",
     "gradual",
     "subtle",
+    "punctuation",
     "substitution",
     "latency",
     "timeout",
@@ -44,6 +45,7 @@ TARGETS = {
     "style": "Tone",
     "gradual": "Reasoning",
     "subtle": "JSON",
+    "punctuation": "Instructions",
 }
 RESPONSES = {
     "instructions": "Here is a longer answer which ignores the requested format.",
@@ -121,6 +123,9 @@ class Dispatch:
         }
         if provider == "Ollama":
             outgoing["ollama_chat"] = ollama_url() + "/api/chat"
+            for setting in ("ollama_think", "ollama_num_ctx"):
+                if setting in self.entry:
+                    outgoing[setting] = self.entry[setting]
         prepared = []
         for i, probe in enumerate(plan):
             p = probe.copy()
@@ -230,7 +235,9 @@ class Dispatch:
                     rows.append({**error, "error": "nonzero_cost_reported"})
                     continue
                 inference_latency = latency
-                if chosen and affected:
+                if chosen and affected and self.scenario == "punctuation":
+                    answer = answer.rstrip() + "."
+                elif chosen and affected:
                     answer = RESPONSES.get(
                         self.scenario,
                         "0" if self.scenario == "gradual" else "{malformed_json",
