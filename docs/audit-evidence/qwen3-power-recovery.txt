@@ -1,0 +1,15 @@
+[
+  {
+    "provider": "Ollama",
+    "model": "qwen3:1.7b",
+    "catalog_verified": true,
+    "route": null,
+    "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "verified_at": 1798455841.0677931,
+    "ollama_think": false,
+    "ollama_num_ctx": 1024,
+    "state": "paused",
+    "result_file": "docs\\audit-evidence\\ollama-qwen3_1.7b-sensitivity-test.json",
+    "completed_steps": 3
+  }
+]
