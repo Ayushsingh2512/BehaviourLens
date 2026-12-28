@@ -8,4 +8,6 @@ Custom network endpoints must use approved HTTPS hosts. Resolution rejects non-p
 
 Webhook HMAC binds timestamp, event ID and raw body. Receivers must check expiration and deduplicate IDs. API workload admission is process-local. Project monetary and call limits are transactional reservations across workers, with only estimated pricing guarantees.
 
+Live evaluation adds a separate proof-of-eligibility gate and application quota ledger before the production adapter. The provider account must enforce zero overage independently. See [provider compatibility](PROVIDER_COMPATIBILITY.md).
+
 No external penetration test was performed. See [threat model](THREAT_MODEL.md), [provider validation](PROVIDER_VALIDATION.md), [database](DATABASE_DESIGN.md) and [final engineering report](FINAL_ENGINEERING_REPORT.md).
