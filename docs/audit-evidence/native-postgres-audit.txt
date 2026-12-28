@@ -1,0 +1,4 @@
+Native PostgreSQL 17.12 audit. Windows user and process metadata omitted.
+Upgrade from 002 preserved the existing row
+Backup/restore retained revision 003 and the sentinel row
+Database accepted scoped traffic after native restart
