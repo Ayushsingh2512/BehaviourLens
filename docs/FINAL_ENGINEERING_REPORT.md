@@ -49,6 +49,11 @@ The scenarios include stable, correlated, bursty, missing, outage, latency, subs
 - The native Next.js production build and isolated recorded Chromium workflow passed. The walkthrough captures a baseline, simulator intervention, confirmed incident, and evidence inspection.
 - Tests cover atomic quota reservations, expired lease recovery, duplicate and ambiguous phases, webhook retries and signatures, provider HTTP 429s, readiness error paths, archive retrieval and project-scoped history.
 
+- PostgreSQL migration 003 and archive read-through passed against a real PostgreSQL service. The lower-privilege role denied unfiltered cross-tenant reads and cross-tenant inserts. Both the built API image and a read-only source mount passed the same policy smoke test. The direct SQL check independently confirmed migration 003 and rolled back its test rows.
+
+- Dashboard container packaging remained unverified in this environment. The first build exceeded the default prerender timeout. A retry with a 240-second prerender allowance hit a Docker engine deadline. The alternate builder stalled creating its first intermediate container. The native production build and recorded Chromium test completed.
+- Real Redis and database stop/restart and worker-kill drills did not complete. Docker stalled launching the isolated fault-test API. The 503 readiness response paths, archived evidence access, checkpoint resume, quota contention, notification retry and upstream 429 handling were exercised in automated tests. The fault drill is scripted for execution on a responsive Docker engine.
+
 ## Reproduce
 
 ```sh
