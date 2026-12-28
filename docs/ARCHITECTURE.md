@@ -30,6 +30,7 @@ The API accepts scoped operations and writes an immediately due run. Beat delive
 | workflow.py | Reservations, graph nodes, checkpointing, evidence and delivery |
 | jobs.py | Dispatch and periodic schedule processing |
 | benchmark.py and validate*.py | Quick simulator check, split experiments and semantic evaluation |
+| live_eval/ | Read-only account qualification, provider quota ledger, and guarded transport over the production graph |
 | web | Client, charts, operator workflows and browser tests |
 
 SQLite mode removes the broker and runs the same sweep in a thread. It is a single-process development option. Separate production workers use Redis and PostgreSQL. Monitoring and investigation calls share the same per-run budget.
