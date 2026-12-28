@@ -64,3 +64,6 @@ sequenceDiagram
 ```
 
 An expiry can delay retries. The system cannot know whether an upstream provider accepted a call between phase reservation and observation commit.
+# Audit invariants
+
+Routine scheduling cannot enqueue a campaign endpoint. PostgreSQL default suite creation relies on primary-key conflict handling. The first reference and the confirmation reference occupy distinct `Batch` phases, and comparison evidence records block counts and corrected p-values. On recovery the graph reuses a recorded phase and treats an unrecorded dispatch as ambiguous. [Recovery checks](FAILURE_RECOVERY_REPORT.md)
