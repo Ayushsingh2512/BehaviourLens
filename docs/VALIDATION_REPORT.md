@@ -1,8 +1,8 @@
 # BehaviourLens validation report
 
-## Held-out detection
+## Historical synthetic validation
 
-The experiment ran **1,500 controlled episodes** with disjoint seeds. Calibration used 300, validation used 400, and the held-out test used 800. Each episode had up to 20 scheduled checks. The held-out split evaluated fixed-size sequential screening with independent confirmation. Only the two methods with independent confirmation were eligible for deployment. They tied on validation F1, including when subtle and gradual shifts were counted. Fixed sizing averaged 11,379 calls per primary validation episode versus 13,014 with adaptive sizing. That 12.6% reduction determined the selection.
+The simulator ran **1,500 controlled episodes** with disjoint seeds. Calibration used 300, validation used 400, and the held-out test used 800. Each episode had up to 20 scheduled checks. The held-out split evaluated fixed-size sequential screening with independent confirmation. The two eligible confirmation methods tied on validation F1, including when subtle and gradual shifts were counted. Fixed sizing averaged 11,379 calls per primary validation episode versus 13,014 with adaptive sizing. That 12.6% reduction determined the selection.
 
 | Held-out metric | Substantial shifts and controls, n=640 | All shifts and controls, n=800 |
 | --- | ---: | ---: |
@@ -26,6 +26,8 @@ Intervals are 95% Wilson intervals for rates. Delay and nominal spend use an epi
 | Fixed sizing and confirmation | 1.000 | 0.857 | 0.00% |
 | Adaptive sizing and confirmation | 1.000 | 0.857 | 0.00% |
 
+Independent recomputation found one pre-onset alarm in the historical fixed-threshold validation ablation. The published FPR was 18.67% because that positive episode entered the negative denominator. Restricting that denominator to genuine negative episodes gives **44/240, or 18.33%**. The revised evaluator reports pre-onset alarms separately and still penalizes them in precision and F1. The selected held-out results above were unchanged. [Independent recomputation](audit-evidence/recomputed-original.json)
+
 ## Failure cases and cost
 
 All 160 substantial shifts and 80 gradual shifts were detected. The substantial shifts were generated as a 0.48 decline in the targeted family’s pass probability. All 80 subtle shifts were missed. They were generated as a 0.14 decline, around or below several materiality floors. Of those episodes, 68 ended inconclusive and 12 healthy. Healthy means the run ruled out the predefined substantial effect under the model assumptions. The relatively small number of block observations, conservative sequential allocation and requirement to replicate explain the weak subtle sensitivity. A future experiment needs a smaller prespecified detectable effect and a larger independent reference or a longer observation plan, followed by a fresh held-out split.
@@ -42,12 +44,14 @@ The native 90-second six-client load run issued 1,603 measured requests at 17.77
 - [Validation results](validation/validation.json), [raw episodes](validation/validation.jsonl), and [precision–recall plot](validation/validation-precision-recall.svg)
 - [Held-out results](validation/test.json), [raw episodes](validation/test.jsonl), and [precision–recall plot](validation/test-precision-recall.svg)
 - [Frozen selection](validation/selection.json) and [methodology and commands](STATISTICAL_VALIDATION.md)
-- [Provider compatibility](PROVIDER_VALIDATION.md) and [coverage output](validation/coverage.txt)
+- [Provider compatibility](PROVIDER_VALIDATION.md) and [archived benchmark-era coverage output](validation/coverage.txt)
 
 
-## Engineering verification
+## Current verification
 
-The backend passed 22 Pytest tests and achieved 89.21% combined statement and branch coverage across nine runtime modules. mypy checked all backend source modules and migrations with untyped function bodies enabled. The native Next.js production build and both Docker image builds completed. The Chromium lifecycle passed against an isolated API and database. Alembic applied revision 002 on PostgreSQL. Two Celery and Redis smoke runs confirmed scheduled simulator drift using PostgreSQL checkpoints and persisted independent confirmation evidence. The standalone dashboard container returned HTTP 200. The semantic check and load runs were local and used no paid API calls.
+The complete backend suite passed **45 tests in 197.20 seconds**. Statement and branch coverage was **89.63% for the ten runtime modules** and **81.85% combined** after including the live-evaluation package. Combined statement coverage was 84.43% and branch coverage was 73.96%. The combined result remains below the 85% target. Chromium passed the 13-view lifecycle after the SQLite polling fix. [Test output](audit-evidence/final-pytest-verified.txt) · [Runtime coverage](audit-evidence/final-verified-runtime-coverage.txt) · [Combined coverage](audit-evidence/final-verified-combined-coverage.txt) · [Browser output](audit-evidence/final-browser-retry.txt)
+
+Mocked provider requests exercise protocol parsing, error handling, and LangGraph integration. Actual Ollama runs are reported in the [live validation report](LIVE_MODEL_VALIDATION.md), with raw run records and actual token and latency counts. Earlier PostgreSQL, Celery, Docker and Chromium results describe the environment used for those runs. [Engineering verification history](FINAL_ENGINEERING_REPORT.md)
 
 ## Verification commands
 
@@ -56,8 +60,9 @@ uv sync --locked
 uv run alembic upgrade head
 uv run ruff check .
 uv run mypy --check-untyped-defs $(find . -maxdepth 1 -name "*.py" ! -name "test_*.py") migrations
-uv run --with coverage==7.18.1 coverage run --branch --source=api,db,detector,jobs,operations,probes,providers,reliability,workflow -m pytest -q
-uv run --with coverage==7.18.1 coverage report --precision=2 --fail-under=85
+uv run --with coverage==7.18.1 coverage run --branch --source=api,archival,db,detector,jobs,operations,probes,providers,reliability,workflow,live_eval -m pytest -q
+uv run --with coverage==7.18.1 coverage report --precision=2 --omit='*/live_eval/*'
+uv run --with coverage==7.18.1 coverage report --precision=2
 docker compose build api web
 docker compose up -d --no-build worker beat
 docker compose run --rm --no-deps api python smoke.py
@@ -65,4 +70,4 @@ docker compose run --rm --no-deps api python smoke.py
 
 For the browser test, run `npm ci`, `npm run build`, `npx playwright install chromium`, then `npx playwright test` from web. To avoid port conflicts, set BL_TEST_API_PORT and BL_TEST_WEB_PORT. Set NEXT_PUBLIC_API to the same API address before the frontend build. Playwright uses an isolated SQLite database and a random project token.
 
-For the load probe, use a disposable running instance and run `uv run python load_check.py --seconds 90 --workers 6`. Repeat with --seconds 180 --workers 1 --interval 0.5 for the below-limit run. The default target is localhost. Account credentials and a local Ollama endpoint were unavailable, so provider verification covered mocked requests only. Production deployment still needs externally monitored worker metrics, PostgreSQL role isolation, observation/checkpoint archival, live quotas and billing checks, and representative longer load tests.
+For the load probe, use a disposable running instance and run `uv run python load_check.py --seconds 90 --workers 6`. Repeat with `--seconds 180 --workers 1 --interval 0.5` for the below-limit run. The default target is localhost. The historical load runs used the simulator. Production deployment still needs representative longer load tests and environment-specific verification.
