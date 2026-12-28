@@ -20,6 +20,7 @@ from prometheus_client import Counter as Metric
 from prometheus_client import generate_latest
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import and_, or_, text
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 
 from archival import read_rows
@@ -100,7 +101,9 @@ async def invalid(req, exc):
 
 
 def auth(req: Request):
-    token = req.headers.get("authorization", "").removeprefix("Bearer ")
+    scheme, _, token = req.headers.get("authorization", "").partition(" ")
+    if scheme.lower() != "bearer" or not token:
+        raise HTTPException(401, "Invalid project token")
     keys = {
         os.environ["BL_TOKEN"]: ["default", "admin"],
         **json.loads(os.getenv("BL_ACCESS", "{}")),
@@ -137,7 +140,10 @@ def ready():
 
 
 @app.get("/metrics")
-def metrics(project=Depends(auth)):
+def metrics(req: Request, project=Depends(auth)):
+    token = req.headers["authorization"].partition(" ")[2]
+    if not hmac.compare_digest(token.encode(), os.environ["BL_TOKEN"].encode()):
+        raise HTTPException(403, "Operator token required")
     return Response(generate_latest(), media_type="text/plain")
 
 
@@ -154,18 +160,26 @@ def public(x):
 
 @app.get("/state")
 def state(project=Depends(auth)):
-    with tenant_session(project, write=True) as s:
-        default = "core-" + digest(project)[:24]
-        if not s.get(Record, default):
-            s.add(
-                Record(
-                    project=project,
-                    kind="suite",
-                    id=default,
-                    data=dict(name="Core behaviors", version=1, probes=standard()),
-                )
+    default = "core-" + digest(project)[:24]
+    with tenant_session(project) as s:
+        initialized = s.get(Record, default) is not None
+    if not initialized:
+        with tenant_session(project, write=True) as s:
+            suite = dict(
+                project=project,
+                kind="suite",
+                id=default,
+                data=dict(name="Core behaviors", version=1, probes=standard()),
             )
-            s.flush()
+            if s.get_bind().dialect.name == "postgresql":
+                s.execute(
+                    pg_insert(Record)
+                    .values(**suite)
+                    .on_conflict_do_nothing(index_elements=[Record.id])
+                )
+            elif not s.get(Record, default):
+                s.add(Record(**suite))
+    with tenant_session(project) as s:
         result = {
             "project": project,
             "providers": [
@@ -410,6 +424,9 @@ def action(op: str, a: Action, project=Depends(auth)):
         elif op in ("schedule", "baseline", "monitor", "simulate"):
             e = item(s, project, "endpoint", a.endpoint)
             s.refresh(e, with_for_update=True)
+            require(
+                not e.data.get("campaign"), "Use the campaign runner for this endpoint"
+            )
             if op == "simulate":
                 require(e.data["provider"] == "Simulator" and a.mode in MODES)
                 save(e, mode=a.mode, step=0)
